@@ -41,3 +41,10 @@ node scripts/check.mjs
 ## 音源について
 
 音源や分離したステムは、このリポジトリに置きません（`.gitignore` で除外しています）。公開するのは推定と根拠のテキスト、数値、コードだけです。
+
+## ライセンス / License
+
+- コード（`index.html`、`assets/`、`scripts/`、`schema/`、`.github/`）: [MIT](LICENSE)
+- データ（`data/`）と `METHODOLOGY.md`: [CC BY 4.0](data/LICENSE)。使うときは「Beatles Vocal Attribution, dim7.jp/beatles (CC BY 4.0)」とクレジットしてください。
+
+PR を送った時点で、その変更をこのライセンスで公開することに同意したものとします。
