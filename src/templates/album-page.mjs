@@ -1,0 +1,119 @@
+// Dedicated album page: breadcrumb, 2-column header, side-by-side tracklists, and chronological album pager.
+import { html, safeUrl } from "../lib/html.mjs";
+import { adjacentAlbums, longDate, pad2 } from "../lib/data.mjs";
+import { microBar, stamp } from "./bands.mjs";
+import { sleeve } from "./discography.mjs";
+import { breadcrumb, legend } from "./layout.mjs";
+
+const spotifyAlbum = (id) => `https://open.spotify.com/album/${id}`;
+
+function groupBySide(album) {
+  const groups = [];
+  for (const track of album.tracks) {
+    const key = `${track.disc}-${track.side ?? "cd"}`;
+    let g = groups.find((x) => x.key === key);
+    if (!g) groups.push((g = { key, disc: track.disc, side: track.side, tracks: [] }));
+    g.tracks.push(track);
+  }
+  return groups;
+}
+
+function sideHeading(album, g) {
+  if (!g.side) return "CD";
+  const hasMultipleDiscs = album.tracks.some((t) => t.disc > 1);
+  return hasMultipleDiscs ? `Disc ${g.disc} · Side ${g.side}` : `Side ${g.side}`;
+}
+
+function trackRow(track, songs, prefix) {
+  const song = songs.get(track.song_id);
+  const no = html`<span class="track__no mono">${pad2(track.track_number)}</span>`;
+  if (track.is_instrumental) {
+    return html`<li class="track track--instrumental">
+      <div class="track__row">
+        ${no}
+        <span class="track__body"><span class="track__title">${track.title}</span></span>
+        <span class="track__state"><span class="track__muted">Instrumental</span></span>
+      </div>
+    </li>`;
+  }
+  const href = `${prefix}songs/${track.song_id}/`;
+  const origin = track.origin_note ? html`<span class="track__origin">${track.origin_note}</span>` : "";
+  if (song.summary) {
+    const s = song.summary;
+    return html`<li class="track" data-state="${s.status}">
+      <a class="track__row track__row--link" href="${href}">
+        ${no}
+        <span class="track__body"><span class="track__title">${track.title}</span>${origin}</span>
+        <span class="track__state">${microBar(s.mean, s.status)}${stamp(s.status)}</span>
+      </a>
+    </li>`;
+  }
+  return html`<li class="track" data-state="uncharted">
+    <a class="track__row track__row--link" href="${href}">
+      ${no}
+      <span class="track__body"><span class="track__title">${track.title}</span>${origin}</span>
+      <span class="track__state"><span class="track__uncharted">Uncharted</span></span>
+    </a>
+  </li>`;
+}
+
+export function albumPage(album, { albums, songs }, prefix, cover) {
+  const spotify = album.external_ids.spotify_album_id;
+  const vocalTracks = album.tracks.filter((tr) => !tr.is_instrumental);
+  const charted = vocalTracks.filter((tr) => songs.get(tr.song_id).summary).length;
+  const { prev, next } = adjacentAlbums(albums, album.id);
+  const groups = groupBySide(album);
+
+  return html`<main id="main" class="album-page">
+  <div class="page-top">
+    ${breadcrumb([
+      { label: "Home", href: prefix },
+      { label: "Discography", href: `${prefix}#discography` },
+      { label: album.title },
+    ])}
+    <a class="back-link" href="${prefix}#discography">← All releases</a>
+  </div>
+
+  <header class="album-hero">
+    <div class="album-hero__cover">
+      ${sleeve(album, cover, { eager: true })}
+    </div>
+    <div class="album-hero__info">
+      <h1 class="album-hero__title">${album.title}</h1>
+      <p class="album-hero__meta mono">${longDate(album.release_date)} · ${album.label} · ${album.catalog_number}</p>
+      ${album.note ? html`<p class="album-hero__note">${album.note}</p>` : ""}
+      <p class="album-hero__progress mono">${charted} of ${vocalTracks.length} vocal tracks charted · ${album.tracks.length} total tracks</p>
+      ${spotify
+        ? html`<div class="album-hero__actions"><a class="btn" href="${safeUrl(spotifyAlbum(spotify))}" rel="noopener noreferrer">Listen on Spotify</a></div>`
+        : ""}
+    </div>
+  </header>
+
+  <section class="tracklist-section" aria-labelledby="tracklist-h">
+    <div class="section-bar">
+      <h2 class="section-bar__title" id="tracklist-h">Tracks</h2>
+      ${charted > 0 ? legend() : ""}
+    </div>
+    <div class="album-sides">
+      ${groups.map(
+        (g) => html`<section class="side">
+        <h3 class="side__head">${sideHeading(album, g)}${album.side_notes?.[g.side] ? html` <span class="side__note">— ${album.side_notes[g.side]}</span>` : ""}</h3>
+        <ol class="tracks">${g.tracks.map((tr) => trackRow(tr, songs, prefix))}</ol>
+      </section>`,
+      )}
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="Adjacent releases">
+    <div class="pager__prev">
+      ${prev ? html`<a class="pager__link" href="${prefix}albums/${prev.id}/">← ${prev.title} <span class="pager__meta mono">(${prev.year})</span></a>` : ""}
+    </div>
+    <div class="pager__center">
+      <a class="pager__hub" href="${prefix}#discography">All releases</a>
+    </div>
+    <div class="pager__next">
+      ${next ? html`<a class="pager__link" href="${prefix}albums/${next.id}/">${next.title} <span class="pager__meta mono">(${next.year})</span> →</a>` : ""}
+    </div>
+  </nav>
+</main>`;
+}

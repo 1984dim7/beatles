@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/song.schema.json",
   "id": "example-song",
-  "title": "Example Song（書き方の見本。実在の曲ではありません）",
+  "title": "Example Song (format example, not a real song)",
   "album": "Example Album",
   "album_id": "example-album",
   "side": "A",
@@ -16,7 +16,7 @@
     "source_mix": "2009-stereo-remaster",
     "breaker_version": "v0.1"
   },
-  "notes": "data/songs/<id>.json にこの形で置き、data/index.json に id を足す。id は data/albums.json の song_id と同じにする。歌詞は載せない。",
+  "notes": "Save as data/songs/<id>.json and add the id to data/index.json. The id must match the song_id in data/albums.json. Never include lyrics.",
   "sections": [
     {
       "id": "verse-1",
@@ -48,7 +48,7 @@
               "id": "model-v0-1",
               "created_at": "2026-12-01",
               "kind": "model",
-              "summary": "分離した上声部の話者埋め込みが、ソロ曲から作った Paul の参照に最も近い",
+              "summary": "The speaker embedding of the separated upper voice is closest to Paul’s reference built from his solo recordings.",
               "supports": "paul",
               "weight": 0.6,
               "scores": { "john": 0.21, "paul": 0.64, "george": 0.13, "ringo": 0.02 },
@@ -59,23 +59,23 @@
                 "reference_set": "refs-v0.1",
                 "si_sdr_db": 9.4
               },
-              "source": "model-name v0.1 / 参照セット v0.1",
+              "source": "model-name v0.1 / reference set v0.1",
               "contributor": "github-username"
             },
             {
               "id": "doc-book",
               "kind": "documentary",
-              "summary": "書籍にこのパートは Paul との記述がある",
+              "summary": "A published book credits this part to Paul.",
               "supports": "paul",
               "weight": 0.5,
-              "source": "書名, 版, ページ",
+              "source": "Book title, edition, page",
               "source_url": "https://example.com/book",
               "contributor": "github-username"
             },
             {
               "id": "ear-unison",
               "kind": "listening",
-              "summary": "サビ頭の2小節は John と Paul のユニゾンに聞こえる",
+              "summary": "The first two bars of the chorus sound like John and Paul singing in unison.",
               "supports": ["john", "paul"],
               "weight": 0.2,
               "contributor": "github-username"

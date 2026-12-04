@@ -1,79 +1,9 @@
-// Progressive enhancement only. Every page works without this file.
-// No innerHTML: the DOM is pre-rendered at build time; this script toggles attributes and text.
+// Progressive enhancement only. Every page works without this script.
+// No innerHTML or inline style mutations: the DOM is pre-rendered at build time.
 const root = document.documentElement;
 root.classList.add("js");
 
-/* ── language ─────────────────────────────────────────────── */
-const LANG_KEY = "bva-lang";
-function setLang(lang) {
-  root.dataset.lang = lang;
-  root.lang = lang;
-  try { localStorage.setItem(LANG_KEY, lang); } catch {}
-}
-(function initLang() {
-  let stored = null;
-  try { stored = localStorage.getItem(LANG_KEY); } catch {}
-  const preferred = stored ?? ((navigator.language || "ja").toLowerCase().startsWith("ja") ? "ja" : "en");
-  if (preferred !== root.dataset.lang) setLang(preferred);
-  for (const btn of document.querySelectorAll("[data-lang-toggle]")) {
-    btn.hidden = false;
-    btn.addEventListener("click", () => setLang(root.dataset.lang === "ja" ? "en" : "ja"));
-  }
-})();
-
-/* ── gatefold (album → track list) ────────────────────────── */
-const toggles = new Map([...document.querySelectorAll("[data-album-toggle]")].map((a) => [a.dataset.albumToggle, a]));
-const panels = new Map([...document.querySelectorAll("[data-gatefold]")].map((p) => [p.dataset.gatefold, p]));
-
-function setOpen(id, open, { scroll = false, updateHash = true } = {}) {
-  for (const [other, panel] of panels) {
-    const isTarget = other === id && open;
-    panel.hidden = !isTarget;
-    toggles.get(other)?.setAttribute("aria-expanded", String(isTarget));
-  }
-  if (updateHash) history.replaceState(null, "", open ? `#album-${id}` : location.pathname + location.search);
-  if (open && scroll) {
-    const card = document.getElementById(`album-${id}`);
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    card?.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
-  }
-}
-
-for (const [id, link] of toggles) {
-  link.addEventListener("click", (e) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; // new tab etc.
-    if (!panels.has(id)) return;
-    e.preventDefault();
-    const willOpen = link.getAttribute("aria-expanded") !== "true";
-    setOpen(id, willOpen);
-    if (willOpen) panels.get(id).querySelector(".gatefold__title a")?.focus({ preventScroll: true });
-  });
-}
-for (const btn of document.querySelectorAll("[data-gatefold-close]")) {
-  btn.hidden = false;
-  btn.addEventListener("click", () => {
-    const id = btn.dataset.gatefoldClose;
-    setOpen(id, false);
-    toggles.get(id)?.focus();
-  });
-}
-document.addEventListener("keydown", (e) => {
-  if (e.key !== "Escape") return;
-  for (const [id, panel] of panels) {
-    if (!panel.hidden) {
-      setOpen(id, false);
-      toggles.get(id)?.focus();
-    }
-  }
-});
-function openFromHash() {
-  const m = /^#album-([a-z0-9-]+)$/.exec(location.hash);
-  if (m && panels.has(m[1])) setOpen(m[1], true, { scroll: true, updateHash: false });
-}
-openFromHash();
-addEventListener("hashchange", openFromHash);
-
-/* ── filter ──────────────────────────────────────────────── */
+/* ── discography filter ─────────────────────────────────── */
 const catalogue = document.querySelector("[data-catalogue]");
 const filterGroup = document.querySelector("[data-filter-group]");
 if (catalogue && filterGroup) {
@@ -87,7 +17,7 @@ if (catalogue && filterGroup) {
   }
 }
 
-/* ── covers: Spotify (build-time URL) → Spotify oEmbed again → Cover Art Archive → typographic sleeve ── */
+/* ── covers: Spotify (build-time URL) → Spotify oEmbed refetch → Cover Art Archive → typographic sleeve ── */
 const COVER_HOSTS = [/^i\.scdn\.co$/, /^[a-z0-9-]+\.spotifycdn\.com$/, /^coverartarchive\.org$/, /^([a-z0-9-]+\.)*archive\.org$/];
 function allowedImage(url) {
   try {
@@ -119,7 +49,7 @@ async function refetchSpotify(id) {
 function giveUp(img) {
   img.dataset.layer = "none";
   img.closest("[data-sleeve]")?.classList.add("is-fallback");
-  img.remove(); // the typographic sleeve underneath is the final layer
+  img.remove();
 }
 
 async function nextLayer(img) {
@@ -127,7 +57,10 @@ async function nextLayer(img) {
   if (layer === "spotify" && spotify) {
     img.dataset.layer = "spotify-refetch";
     const fresh = await refetchSpotify(spotify);
-    if (fresh && fresh !== img.src) { img.src = fresh; return; }
+    if (fresh && fresh !== img.src) {
+      img.src = fresh;
+      return;
+    }
   }
   if ((layer === "spotify" || layer === "spotify-refetch") && mbid) {
     img.dataset.layer = "caa";
@@ -144,25 +77,26 @@ for (const img of document.querySelectorAll(".sleeve__img")) {
   img.addEventListener("error", () => nextLayer(img));
   if (img.complete) {
     if (img.naturalWidth > 0) loaded();
-    else if (img.getAttribute("src")) nextLayer(img); // failed before this script ran
+    else if (img.getAttribute("src")) nextLayer(img);
   }
 }
 
-/* ── copy section / part links ───────────────────────────── */
+/* ── copy section / part links ──────────────────────────── */
 for (const btn of document.querySelectorAll("[data-copy-hash]")) {
   if (!navigator.clipboard) continue;
   btn.hidden = false;
   btn.addEventListener("click", async () => {
     const url = new URL(btn.dataset.copyHash, location.href).href;
+    const label = btn.querySelector("[data-copy-label]");
+    if (!label) return;
     try {
       await navigator.clipboard.writeText(url);
       btn.dataset.copied = "";
-      for (const label of btn.querySelectorAll("[data-copy-label] .l-ja, [data-copy-label] .l-en")) {
-        label.dataset.original ??= label.textContent;
-        label.textContent = label.lang === "ja" ? "コピーしました" : "Copied";
-      }
+      label.dataset.original ??= label.textContent;
+      label.textContent = "Copied";
       setTimeout(() => {
-        for (const label of btn.querySelectorAll("[data-copy-label] [data-original]")) label.textContent = label.dataset.original;
+        delete btn.dataset.copied;
+        if (label.dataset.original) label.textContent = label.dataset.original;
       }, 1600);
     } catch {}
   });

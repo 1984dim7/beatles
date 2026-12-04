@@ -1,9 +1,8 @@
-// 第3階層: EMI 録音シート風の楽曲詳細
+// Song analysis page: vocal attribution first, cited evidence, and recording/provenance metadata below.
 import { html, safeUrl } from "../lib/html.mjs";
-import { t, both } from "../lib/i18n.mjs";
-import { MEMBER_NAME, MEMBERS, clock, issueUrl, positionLabel, percent, longDate } from "../lib/data.mjs";
+import { MEMBER_NAME, MEMBERS, adjacentTracks, clock, issueUrl, positionLabel, percent, longDate } from "../lib/data.mjs";
 import { band, stamp } from "./bands.mjs";
-import { langToggle } from "./layout.mjs";
+import { breadcrumb, legend } from "./layout.mjs";
 
 const MIX_LABEL = {
   "stereo-original": "Original stereo",
@@ -16,49 +15,28 @@ const MIX_LABEL = {
   other: "Other",
 };
 
-const none = () => html`<span class="sheet__none">${t("notRecorded")}</span>`;
+const KIND_LABEL = {
+  model: "Model",
+  documentary: "Documentary",
+  "session-record": "Session record",
+  listening: "Listening",
+};
 
-function sheetRow(label, value) {
-  return html`<tr><th scope="row">${label}</th><td>${value}</td></tr>`;
-}
-
-function recordingSheet(song, prefix) {
-  const d = song.data ?? {};
-  const home = song.home;
-  const spotifyTrack = d.external_links?.spotify_track_id;
-  const spotifyAlbum = home?.album.external_ids.spotify_album_id;
-  const listen = spotifyTrack
-    ? `https://open.spotify.com/track/${spotifyTrack}`
-    : spotifyAlbum
-      ? `https://open.spotify.com/album/${spotifyAlbum}`
-      : null;
-  const others = song.appearances.filter((a) => a.album.id !== home?.album.id);
-  const p = d.provenance ?? {};
-  return html`<table class="sheet">
-  <caption class="sheet__caption mono"><span class="sheet__caption-inner"><span>EMI STUDIOS · ${t("recordingSheet")}</span><span class="sheet__ref">SONG REF. ${song.id.toUpperCase()}</span></span></caption>
-  <tbody>
-    ${home ? sheetRow(t("album"), html`<a href="${prefix}albums/${home.album.id}/#album-${home.album.id}">${home.album.title}</a> <span class="mono sheet__muted">${home.album.catalog_number}</span>`) : ""}
-    ${home ? sheetRow(t("position"), html`<span class="mono">${positionLabel(home.track)}</span>`) : ""}
-    ${home ? sheetRow(t("firstIssued"), html`<span class="mono">${home.track.year}</span>${home.track.origin_note ? html` — ${home.track.origin_note}` : ""}`) : ""}
-    ${others.length ? sheetRow(t("alsoOn"), html`${others.map((a, i) => html`${i ? ", " : ""}<a href="${prefix}albums/${a.album.id}/#album-${a.album.id}">${a.album.title}</a> <span class="mono sheet__muted">${positionLabel(a.track)}</span>`)}`) : ""}
-    ${sheetRow(t("recordingDates"), d.recording_dates?.length ? html`<span class="mono">${d.recording_dates.map(longDate).join(" · ")}</span>` : none())}
-    ${sheetRow(t("studio"), d.studio ?? none())}
-    ${sheetRow(t("referenceMix"), p.source_mix ? MIX_LABEL[p.source_mix] : none())}
-    ${sheetRow(t("audioHash"), p.audio_sha256 ? html`<code class="mono sheet__hash">${p.audio_sha256}</code>${p.sample_rate_hz ? html` <span class="mono sheet__muted">${p.sample_rate_hz} Hz</span>` : ""}` : none())}
-    ${sheetRow(t("analysis"), p.breaker_version ? html`<span class="mono">Breaker ${p.breaker_version}</span>` : none())}
-    ${sheetRow(t("listen"), listen ? html`<a href="${safeUrl(listen)}" rel="noopener noreferrer">${t("listenSpotify")}</a>` : none())}
-    ${d.external_links?.instagram_reel_url ? sheetRow(t("reel"), html`<a href="${safeUrl(d.external_links.instagram_reel_url)}" rel="noopener noreferrer">Instagram</a>`) : ""}
-  </tbody>
-</table>`;
-}
+const MODE_LABEL = {
+  single: "Single voice",
+  "double-tracked": "Double-tracked",
+  "multi-singer-unison": "Multi-singer unison",
+  unresolved: "Unresolved",
+};
 
 function minimap(song) {
   const sections = song.data.sections;
-  return html`<nav class="minimap" aria-label="${both("structure")}">
-  <h2 class="minimap__head mono">${t("structure")}</h2>
+  return html`<nav class="minimap" aria-label="Song structure">
+  <h2 class="minimap__head">Structure</h2>
   <ol class="minimap__list">
     ${sections.map(
-      (s, i) => html`<li><a class="minimap__item" href="#sec-${s.id ?? i + 1}"><span class="minimap__name">${s.name}</span><span class="minimap__time mono">${clock(s.start)}</span>${partsDots(s)}</a></li>`,
+      (s, i) =>
+        html`<li><a class="minimap__item" href="#sec-${s.id ?? i + 1}"><span class="minimap__name">${s.name}</span><span class="minimap__time mono">${clock(s.start)}</span>${partsDots(s)}</a></li>`,
     )}
   </ol>
 </nav>`;
@@ -73,16 +51,21 @@ const supportsLabel = (s) => (Array.isArray(s) ? s.map((m) => MEMBER_NAME[m]).jo
 function evidenceCard(ev) {
   const sourceText = ev.source ?? (ev.source_url ? new URL(ev.source_url).hostname : null);
   return html`<li class="ev ev--${ev.kind}">
-  <p class="ev__head mono"><span class="ev__kind">[${t(`kind_${ev.kind}`)}]</span>${ev.supports ? html`<span class="ev__supports">→ ${supportsLabel(ev.supports)}</span>` : ""}${ev.weight != null ? html`<span class="ev__weight">${t("weight")} ${ev.weight}</span>` : ""}${ev.created_at ? html`<span class="ev__date">${ev.created_at}</span>` : ""}</p>
+  <p class="ev__head">
+    <span class="ev__kind">${KIND_LABEL[ev.kind] ?? ev.kind}</span>
+    ${ev.supports ? html`<span class="ev__supports">→ ${supportsLabel(ev.supports)}</span>` : ""}
+    ${ev.weight != null ? html`<span class="ev__weight mono">Weight ${ev.weight}</span>` : ""}
+    ${ev.created_at ? html`<span class="ev__date mono">${ev.created_at}</span>` : ""}
+  </p>
   <p class="ev__summary">${ev.summary}</p>
   ${ev.scores
-    ? html`<dl class="ev__scores mono" aria-label="${both("rawScores")}">${MEMBERS.map((m) => html`<div><dt>${MEMBER_NAME[m]}</dt><dd>${ev.scores[m].toFixed(2)}</dd></div>`)}</dl>`
+    ? html`<dl class="ev__scores mono" aria-label="Raw model scores">${MEMBERS.map((m) => html`<div><dt>${MEMBER_NAME[m]}</dt><dd>${ev.scores[m].toFixed(2)}</dd></div>`)}</dl>`
     : ""}
   ${ev.model_meta
     ? html`<p class="ev__meta mono">${[ev.model_meta.engine, ev.model_meta.version, ev.model_meta.speaker_model, ev.model_meta.reference_set, ev.model_meta.si_sdr_db != null ? `SI-SDR ${ev.model_meta.si_sdr_db} dB` : null].filter(Boolean).join(" · ")}</p>`
     : ""}
   ${sourceText || ev.contributor
-    ? html`<p class="ev__source">${sourceText ? html`<span class="mono">${t("source")}:</span> ${ev.source_url ? html`<a href="${safeUrl(ev.source_url)}" rel="noopener noreferrer">${sourceText}</a>` : sourceText}` : ""}${ev.contributor ? html` <span class="ev__by mono">— <a href="${safeUrl(`https://github.com/${ev.contributor}`)}" rel="noopener noreferrer">@${ev.contributor}</a></span>` : ""}</p>`
+    ? html`<p class="ev__source">${sourceText ? html`<span class="ev__label">Source:</span> ${ev.source_url ? html`<a href="${safeUrl(ev.source_url)}" rel="noopener noreferrer">${sourceText}</a>` : sourceText}` : ""}${ev.contributor ? html` <span class="ev__by mono">— <a href="${safeUrl(`https://github.com/${ev.contributor}`)}" rel="noopener noreferrer">@${ev.contributor}</a></span>` : ""}</p>`
     : ""}
 </li>`;
 }
@@ -94,7 +77,7 @@ function partBlock(song, section, part, sid, index) {
   <header class="part__head">
     <h3 class="part__role">${part.role}</h3>
     <p class="part__meta mono">
-      ${part.vocal_mode ? html`<span>${t(`mode_${part.vocal_mode}`)}</span>` : ""}
+      ${part.vocal_mode ? html`<span>${MODE_LABEL[part.vocal_mode] ?? part.vocal_mode}</span>` : ""}
       ${part.pitch_range ? html`<span>${part.pitch_range}</span>` : ""}
       ${part.voice_id ? html`<span>voice ${part.voice_id}</span>` : ""}
       ${part.uncertainty != null ? html`<span>σ ${part.uncertainty}</span>` : ""}
@@ -104,10 +87,10 @@ function partBlock(song, section, part, sid, index) {
   ${band(part.probabilities, part.status)}
   ${part.evidence?.length
     ? html`<ol class="evidence">${part.evidence.map(evidenceCard)}</ol>`
-    : html`<p class="part__empty">${t("noEvidence")}</p>`}
+    : html`<p class="part__empty">No evidence yet</p>`}
   <footer class="part__foot">
-    <a class="btn btn--submit" href="${safeUrl(issueUrl({ song: song.data, section, part }))}" rel="noopener noreferrer">+ ${t("submitEvidencePart")}</a>
-    <button class="btn btn--copy mono" type="button" data-copy-hash="#${anchor}" hidden><span data-copy-label>${t("copyLink")}</span></button>
+    <a class="btn btn--submit" href="${safeUrl(issueUrl({ song: song.data, section, part }))}" rel="noopener noreferrer">+ Submit evidence for this part</a>
+    <button class="btn btn--copy" type="button" data-copy-hash="#${anchor}" hidden><span data-copy-label>Copy link</span></button>
   </footer>
 </article>`;
 }
@@ -118,7 +101,7 @@ function sectionBlock(song, section, index) {
   <header class="section__head">
     <h2 class="section__name" id="sec-${sid}-h">${section.name}</h2>
     <p class="section__time mono">${clock(section.start)}–${clock(section.end)}${section.source_mix ? html` · ${MIX_LABEL[section.source_mix]}` : ""}</p>
-    <button class="btn btn--copy mono" type="button" data-copy-hash="#sec-${sid}" hidden><span data-copy-label>${t("copyLink")}</span></button>
+    <button class="btn btn--copy" type="button" data-copy-hash="#sec-${sid}" hidden><span data-copy-label>Copy link</span></button>
   </header>
   ${section.parts.map((part, i) => partBlock(song, section, part, sid, i))}
 </section>`;
@@ -126,42 +109,149 @@ function sectionBlock(song, section, index) {
 
 function uncharted(song) {
   return html`<section class="uncharted" aria-labelledby="uncharted-h">
-  <h2 class="uncharted__title" id="uncharted-h">${t("unchartedTitle")}</h2>
-  <p class="uncharted__body">${t("unchartedBody")}</p>
+  <h2 class="uncharted__title" id="uncharted-h">No one has charted this song yet</h2>
+  <p class="uncharted__body">Every estimate starts from a uniform prior (25% each) per section and part. One piece of evidence — a document, session record, careful listening, or model output — is enough to get it moving.</p>
   ${band({ john: 0.25, paul: 0.25, george: 0.25, ringo: 0.25 }, "open")}
-  <p class="uncharted__cta"><a class="btn btn--submit" href="${safeUrl(issueUrl({ song }))}" rel="noopener noreferrer">+ ${t("submitEvidence")}</a></p>
+  <p class="uncharted__cta"><a class="btn btn--submit" href="${safeUrl(issueUrl({ song }))}" rel="noopener noreferrer">+ Submit evidence</a></p>
 </section>`;
 }
 
-export function dossierMasthead(song, prefix) {
+function provenanceSection(song, prefix) {
+  const d = song.data ?? {};
   const home = song.home;
-  return html`<header class="masthead masthead--compact">
-  <div class="masthead__inner">
-    <div class="masthead__top">
-      <p class="masthead__ref mono"><a href="${prefix}">← ${t("backToDiscography")}</a>${home ? html` · <a href="${prefix}albums/${home.album.id}/#album-${home.album.id}">${home.album.title}</a>` : ""}</p>
-      ${langToggle()}
-    </div>
-  </div>
-</header>`;
+  const others = song.appearances.filter((a) => a.album.id !== home?.album.id);
+  const p = d.provenance ?? {};
+  const items = [];
+
+  if (home) {
+    items.push({
+      label: "Album",
+      value: html`<a href="${prefix}albums/${home.album.id}/">${home.album.title}</a> <span class="mono provenance__muted">${home.album.catalog_number}</span>`,
+    });
+    items.push({
+      label: "Position",
+      value: html`<span class="mono">${positionLabel(home.track)}</span>`,
+    });
+    items.push({
+      label: "First issued",
+      value: html`<span class="mono">${home.track.year}</span>${home.track.origin_note ? html` — ${home.track.origin_note}` : ""}`,
+    });
+  }
+  if (others.length) {
+    items.push({
+      label: "Also on",
+      value: html`${others.map(
+        (a, i) =>
+          html`${i ? ", " : ""}<a href="${prefix}albums/${a.album.id}/">${a.album.title}</a> <span class="mono provenance__muted">${positionLabel(a.track)}</span>`,
+      )}`,
+    });
+  }
+  if (d.recording_dates?.length) {
+    items.push({
+      label: "Recording dates",
+      value: html`<span class="mono">${d.recording_dates.map(longDate).join(" · ")}</span>`,
+    });
+  }
+  if (d.studio) {
+    items.push({ label: "Studio", value: d.studio });
+  }
+  if (p.source_mix) {
+    items.push({ label: "Reference mix", value: MIX_LABEL[p.source_mix] ?? p.source_mix });
+  }
+  if (p.audio_sha256) {
+    items.push({
+      label: "Audio SHA-256",
+      value: html`<code class="mono provenance__hash">${p.audio_sha256}</code>${p.sample_rate_hz ? html` <span class="mono provenance__muted">${p.sample_rate_hz} Hz</span>` : ""}`,
+    });
+  }
+  if (p.breaker_version) {
+    items.push({ label: "Analysis", value: html`<span class="mono">Breaker ${p.breaker_version}</span>` });
+  }
+
+  if (!items.length) return "";
+
+  return html`<section class="provenance" aria-labelledby="provenance-h">
+  <h2 class="provenance__title" id="provenance-h">Recording &amp; Provenance</h2>
+  <dl class="provenance__grid">
+    ${items.map((item) => html`<div class="provenance__item"><dt>${item.label}</dt><dd>${item.value}</dd></div>`)}
+  </dl>
+</section>`;
 }
 
 export function dossier(song, prefix) {
   const home = song.home;
+  const d = song.data ?? {};
   const charted = Boolean(song.data);
   const summary = song.summary;
+  const spotifyTrack = d.external_links?.spotify_track_id;
+  const spotifyAlbum = home?.album.external_ids.spotify_album_id;
+  const listen = spotifyTrack
+    ? `https://open.spotify.com/track/${spotifyTrack}`
+    : spotifyAlbum
+      ? `https://open.spotify.com/album/${spotifyAlbum}`
+      : null;
+  const reelUrl = d.external_links?.instagram_reel_url;
+  const { prev, next } = adjacentTracks(home?.album, song.id);
+
+  const crumbs = [{ label: "Home", href: prefix }];
+  if (home) crumbs.push({ label: home.album.title, href: `${prefix}albums/${home.album.id}/` });
+  crumbs.push({ label: song.title });
+
+  const kicker = home
+    ? `${home.album.title} · ${positionLabel(home.track)} · ${home.track.year}`
+    : d.album
+      ? `${d.album}${d.year ? ` · ${d.year}` : ""}`
+      : "";
+
   return html`<main id="main" class="dossier">
-  ${song.isExample ? html`<p class="banner">${t("exampleBanner")}</p>` : ""}
+  ${song.isExample ? html`<p class="banner">Format example, not a real song. Built only with --with-example for local review.</p>` : ""}
+
+  <div class="page-top">
+    ${breadcrumb(crumbs)}
+    ${home
+      ? html`<a class="back-link" href="${prefix}albums/${home.album.id}/">← Back to ${home.album.title}</a>`
+      : html`<a class="back-link" href="${prefix}">← Back to home</a>`}
+  </div>
+
   <header class="dossier__head">
-    <p class="dossier__kicker mono">${home ? positionLabel(home.track) : "—"}${home ? html` · ${home.track.year}` : ""}</p>
+    ${kicker ? html`<p class="dossier__kicker mono">${kicker}</p>` : ""}
     <h1 class="dossier__title">${song.title}</h1>
     ${summary
-      ? html`<p class="dossier__status">${stamp(summary.status)}<span class="mono dossier__parts">${summary.parts} parts · ${MEMBERS.map((m) => `${m[0].toUpperCase()} ${percent(summary.mean[m])}`).join(" / ")}</span></p>
-      <p class="dossier__note">${t("averageNote")}</p>`
+      ? html`<div class="dossier__summary">
+        ${stamp(summary.status)}
+        <span class="dossier__parts mono">${summary.parts} ${summary.parts === 1 ? "part" : "parts"} · ${MEMBERS.map((m) => `${MEMBER_NAME[m]} ${percent(summary.mean[m])}`).join(" · ")}</span>
+      </div>
+      <p class="dossier__note">Weighted mean across all parts by section duration</p>`
       : ""}
+    <div class="dossier__actions">
+      ${listen ? html`<a class="btn" href="${safeUrl(listen)}" rel="noopener noreferrer">Listen on Spotify</a>` : ""}
+      <a class="btn btn--submit" href="${safeUrl(issueUrl({ song: song.data ?? song }))}" rel="noopener noreferrer">Submit evidence</a>
+      ${reelUrl ? html`<a class="btn" href="${safeUrl(reelUrl)}" rel="noopener noreferrer">Watch explainer reel</a>` : ""}
+    </div>
+    ${charted && d.notes ? html`<p class="dossier__notes">${d.notes}</p>` : ""}
   </header>
-  ${recordingSheet(song, prefix)}
-  ${charted && song.data.notes ? html`<p class="dossier__notes">${song.data.notes}</p>` : ""}
+
   ${charted ? minimap(song) : ""}
-  ${charted ? song.data.sections.map((s, i) => sectionBlock(song, s, i)) : uncharted(song)}
+
+  <div class="dossier__analysis">
+    <div class="dossier__legend">${legend()}</div>
+    ${charted ? d.sections.map((s, i) => sectionBlock(song, s, i)) : uncharted(song)}
+  </div>
+
+  ${provenanceSection(song, prefix)}
+
+  ${home
+    ? html`<nav class="pager" aria-label="Adjacent vocal tracks">
+      <div class="pager__prev">
+        ${prev ? html`<a class="pager__link" href="${prefix}songs/${prev.song_id}/">← ${prev.title}</a>` : ""}
+      </div>
+      <div class="pager__center">
+        <a class="pager__hub" href="${prefix}albums/${home.album.id}/">↑ ${home.album.title}</a>
+      </div>
+      <div class="pager__next">
+        ${next ? html`<a class="pager__link" href="${prefix}songs/${next.song_id}/">${next.title} →</a>` : ""}
+      </div>
+    </nav>`
+    : ""}
 </main>`;
 }

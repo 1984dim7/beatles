@@ -1,10 +1,9 @@
-// 全ページ共通の外枠: CSP、OGP、マストヘッド、凡例ストリップ、フッター
+// Shared page shell: CSP, OGP metadata, sticky site nav, breadcrumb, member legend, and footer.
 import { html, toString, safeUrl } from "../lib/html.mjs";
-import { t, both } from "../lib/i18n.mjs";
 import { MEMBERS, MEMBER_NAME, MEMBER_INITIAL, REPO, SITE } from "../lib/data.mjs";
 
-// SVG の確率帯は属性で描くので style-src に 'unsafe-inline' は要らない。
-// ジャケットは Spotify の CDN と Cover Art Archive（archive.org へリダイレクト）だけ。
+// Probability bands use SVG attributes (x/width %), so style-src does not need 'unsafe-inline'.
+// Album sleeves are loaded only from Spotify CDN and Cover Art Archive (redirects to archive.org).
 export const CSP = [
   "default-src 'none'",
   "script-src 'self'",
@@ -18,27 +17,47 @@ export const CSP = [
 ].join("; ");
 
 const FONTS =
-  "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho:wght@400;600&display=swap";
+  "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap";
 
 export function legend() {
-  return html`<ul class="legend" aria-label="${both("legendLabel")}">
+  return html`<ul class="legend" aria-label="Vocalist legend">
     ${MEMBERS.map(
-      (m) => html`<li class="legend__item"><span class="chip chip--${m}" aria-hidden="true">${MEMBER_INITIAL[m]}</span><span class="legend__name">${MEMBER_NAME[m]}</span></li>`,
+      (m) =>
+        html`<li class="legend__item"><span class="chip chip--${m}" aria-hidden="true">${MEMBER_INITIAL[m]}</span><span class="legend__name">${MEMBER_NAME[m]}</span></li>`,
     )}
   </ul>`;
 }
 
-export function langToggle() {
-  return html`<button class="lang-toggle mono" type="button" data-lang-toggle hidden aria-label="Language / 言語">
-    <span class="lang-toggle__opt" data-lang-opt="ja">日本語</span><span class="lang-toggle__sep" aria-hidden="true">/</span><span class="lang-toggle__opt" data-lang-opt="en">English</span>
-  </button>`;
+export function siteNav({ prefix, home = false }) {
+  const discHref = home ? "#discography" : `${prefix}#discography`;
+  return html`<header class="site-nav">
+  <div class="site-nav__inner">
+    <a class="site-nav__brand" href="${prefix}">Beatles Vocal Attribution</a>
+    <nav class="site-nav__links" aria-label="Primary">
+      <a href="${discHref}">Discography</a>
+      <a href="${safeUrl(`${REPO}/blob/main/METHODOLOGY.md`)}" rel="noopener noreferrer">Methodology</a>
+      <a href="${safeUrl(`${REPO}/blob/main/CONTRIBUTING.md`)}" rel="noopener noreferrer">Contribute</a>
+    </nav>
+  </div>
+</header>`;
 }
 
-export function page({ prefix, path, title, description, ogImage, masthead, body, strip, noindex = false, bodyClass = "" }) {
+export function breadcrumb(items) {
+  return html`<nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol class="breadcrumb__list">
+    ${items.map((item, i) => {
+      const last = i === items.length - 1;
+      return html`<li class="breadcrumb__item">${item.href && !last ? html`<a href="${item.href}">${item.label}</a>` : html`<span aria-current="page">${item.label}</span>`}</li>`;
+    })}
+  </ol>
+</nav>`;
+}
+
+export function page({ prefix, path, title, description, ogImage, body, noindex = false, bodyClass = "", home = false }) {
   const url = SITE + path;
   return (
     "<!DOCTYPE html>\n" +
-    toString(html`<html lang="ja" data-lang="ja">
+    toString(html`<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="${CSP}">
@@ -57,7 +76,7 @@ ${noindex ? html`<meta name="robots" content="noindex">` : ""}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F5F1E6">
+<meta name="theme-color" content="#F8F6F1">
 <link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,19 +85,20 @@ ${noindex ? html`<meta name="robots" content="noindex">` : ""}
 <script type="module" src="${prefix}assets/app.js"></script>
 </head>
 <body class="${bodyClass}">
-<a class="skip-link" href="#main">${t("skipToContent")}</a>
-${masthead ?? ""}
-${strip ?? ""}
+<a class="skip-link" href="#main">Skip to content</a>
+${siteNav({ prefix, home })}
 ${body}
 <footer class="colophon">
   <div class="colophon__inner">
-    <p class="colophon__mark mono">BVA · dim7.jp/beatles · 1962–1970</p>
-    <p class="colophon__license">${t("license")}</p>
+    <div class="colophon__main">
+      <p class="colophon__brand">Beatles Vocal Attribution — <a href="https://dim7.jp/">dim7.jp</a></p>
+      <p class="colophon__license">Code under MIT; data and evidence text under CC BY 4.0. No cover art is hosted here — sleeves are loaded from Spotify and the Cover Art Archive.</p>
+    </div>
     <ul class="colophon__links">
-      <li><a href="${prefix}data/albums.json">${t("openData")}</a></li>
-      <li><a href="${safeUrl(`${REPO}/blob/main/METHODOLOGY.md`)}" rel="noopener noreferrer">${t("methodology")}</a></li>
-      <li><a href="${safeUrl(`${REPO}/blob/main/CONTRIBUTING.md`)}" rel="noopener noreferrer">${t("contributing")}</a></li>
-      <li><a href="${safeUrl(REPO)}" rel="noopener noreferrer">${t("source_code")}</a></li>
+      <li><a href="${prefix}data/albums.json">Open data (JSON)</a></li>
+      <li><a href="${safeUrl(`${REPO}/blob/main/METHODOLOGY.md`)}" rel="noopener noreferrer">Methodology</a></li>
+      <li><a href="${safeUrl(`${REPO}/blob/main/CONTRIBUTING.md`)}" rel="noopener noreferrer">Contributing</a></li>
+      <li><a href="${safeUrl(REPO)}" rel="noopener noreferrer">Source code</a></li>
     </ul>
   </div>
 </footer>
@@ -86,20 +106,4 @@ ${body}
 </html>
 `)
   );
-}
-
-export function strip({ prefix, yearLinks = true, home = false }) {
-  return html`<nav class="strip" aria-label="${both("stripLabel")}">
-  <div class="strip__inner">
-    ${legend()}
-    ${yearLinks
-      ? html`<ol class="years mono">
-      ${["1963", "1964", "1965", "1966", "1967", "1968", "1969", "1970"].map(
-        (y) => html`<li><a href="${home ? "" : prefix}#y${y}">’${y.slice(2)}</a></li>`,
-      )}
-      <li><a href="${home ? "" : prefix}#era-pm">PM</a></li>
-    </ol>`
-      : ""}
-  </div>
-</nav>`;
 }

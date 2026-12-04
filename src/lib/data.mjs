@@ -65,11 +65,13 @@ export function summarize(song) {
   let total = 0;
   const statuses = [];
   let disputedParts = 0;
+  let evidenceCount = 0;
   for (const section of song.sections) {
     const len = Math.max(section.end - section.start, 0.001);
     for (const part of section.parts) {
       statuses.push(part.status);
       if (part.status === "disputed") disputedParts++;
+      evidenceCount += part.evidence?.length ?? 0;
       for (const m of MEMBERS) acc[m] += part.probabilities[m] * len;
       total += len;
     }
@@ -79,7 +81,27 @@ export function summarize(song) {
   if (statuses.includes("disputed")) status = "disputed";
   else if (statuses.every((s) => s === "consensus")) status = "consensus";
   else if (statuses.some((s) => s === "leaning" || s === "consensus")) status = "leaning";
-  return { status, mean, parts: statuses.length, disputedParts };
+  return { status, mean, parts: statuses.length, disputedParts, evidenceCount };
+}
+
+export function adjacentAlbums(albums, albumId) {
+  const idx = albums.findIndex((a) => a.id === albumId);
+  if (idx === -1) return { prev: null, next: null };
+  return {
+    prev: idx > 0 ? albums[idx - 1] : null,
+    next: idx < albums.length - 1 ? albums[idx + 1] : null,
+  };
+}
+
+export function adjacentTracks(album, songId) {
+  if (!album) return { prev: null, next: null };
+  const vocal = album.tracks.filter((t) => !t.is_instrumental);
+  const idx = vocal.findIndex((t) => t.song_id === songId);
+  if (idx === -1) return { prev: null, next: null };
+  return {
+    prev: idx > 0 ? vocal[idx - 1] : null,
+    next: idx < vocal.length - 1 ? vocal[idx + 1] : null,
+  };
 }
 
 const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
