@@ -37,7 +37,7 @@
   /* Typography */
   --font-display: "Newsreader", Georgia, serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --font-code: ui-monospace, "SF Mono", Menlo, monospace; /* SHA-256 only */
 
   /* Radii */
   --radius-sm: 3px;
@@ -83,7 +83,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 [hidden] { display: none !important; }
 
 .mono {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-variant-numeric: tabular-nums lining-nums;
 }
 
@@ -237,7 +237,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   height: 1.2rem;
   flex: none;
   border-radius: var(--radius-sm);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.68rem;
   font-weight: 500;
   line-height: 1;
@@ -937,7 +937,7 @@ html:not(.js) .sleeve__img { opacity: 1; }
 .seg--ringo { fill: var(--ringo); }
 .seg-rule { stroke: var(--bg-surface); stroke-width: 1.5; }
 .seg-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 500;
   fill: #FFFFFF;
@@ -1075,7 +1075,7 @@ html:not(.js) .sleeve__img { opacity: 1; }
   overflow-wrap: anywhere;
 }
 .provenance__muted { color: var(--ink-muted); font-size: 0.8rem; }
-.provenance__hash { font-size: 0.76rem; word-break: break-all; }
+.provenance__hash { font-family: var(--font-code); font-size: 0.76rem; word-break: break-all; }
 
 /* ── 404 page ───────────────────────────────────────────── */
 .not-found {

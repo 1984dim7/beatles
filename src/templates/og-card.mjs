@@ -18,7 +18,6 @@ const C = {
 };
 const SERIF = "Newsreader, Georgia, Liberation Serif, DejaVu Serif, serif";
 const SANS = "Inter, -apple-system, Helvetica Neue, Liberation Sans, DejaVu Sans, sans-serif";
-const MONO = "IBM Plex Mono, Menlo, DejaVu Sans Mono, Liberation Mono, monospace";
 const LABEL_INK = { john: "#FFFFFF", paul: "#FFFFFF", george: "#FFFFFF", ringo: C.ink };
 
 const CHAR_EM = 0.56;
@@ -48,7 +47,7 @@ function bandSvg(p, x, y, w, h) {
     if (sw <= 0) continue;
     out += `<rect x="${cx.toFixed(1)}" y="${y}" width="${sw.toFixed(1)}" height="${h}" fill="${C[m]}"/>`;
     if (sw >= 110) {
-      out += `<text x="${(cx + sw / 2).toFixed(1)}" y="${y + h / 2 + 7}" text-anchor="middle" font-family="${MONO}" font-size="20" font-weight="500" fill="${LABEL_INK[m]}">${MEMBER_INITIAL[m]} ${percent(p[m])}</text>`;
+      out += `<text x="${(cx + sw / 2).toFixed(1)}" y="${y + h / 2 + 7}" text-anchor="middle" font-family="${SANS}" font-size="20" font-weight="500" fill="${LABEL_INK[m]}">${MEMBER_INITIAL[m]} ${percent(p[m])}</text>`;
     }
     cx += sw;
   }
@@ -67,11 +66,11 @@ function frame(inner) {
   <rect width="1200" height="630" fill="${C.bg}"/>
   <rect x="36" y="36" width="1128" height="558" fill="${C.surface}" stroke="${C.border}" stroke-width="1"/>
   <text x="72" y="80" font-family="${SANS}" font-size="20" font-weight="500" fill="${C.ink2}">Beatles Vocal Attribution</text>
-  <text x="1128" y="80" text-anchor="end" font-family="${MONO}" font-size="18" fill="${C.muted}">dim7.jp/beatles</text>
+  <text x="1128" y="80" text-anchor="end" font-family="${SANS}" font-size="18" fill="${C.muted}">dim7.jp/beatles</text>
   <line x1="72" y1="102" x2="1128" y2="102" stroke="${C.border}" stroke-width="1"/>
   ${inner}
   <line x1="72" y1="530" x2="1128" y2="530" stroke="${C.border}" stroke-width="1"/>
-  ${MEMBERS.map((m, i) => `<rect x="${72 + i * 145}" y="550" width="24" height="24" rx="3" fill="${C[m]}"/><text x="${72 + i * 145 + 12}" y="567" text-anchor="middle" font-family="${MONO}" font-size="14" font-weight="500" fill="${LABEL_INK[m]}">${MEMBER_INITIAL[m]}</text><text x="${72 + i * 145 + 34}" y="568" font-family="${SANS}" font-size="18" fill="${C.ink2}">${MEMBER_NAME[m]}</text>`).join("")}
+  ${MEMBERS.map((m, i) => `<rect x="${72 + i * 145}" y="550" width="24" height="24" rx="3" fill="${C[m]}"/><text x="${72 + i * 145 + 12}" y="567" text-anchor="middle" font-family="${SANS}" font-size="14" font-weight="500" fill="${LABEL_INK[m]}">${MEMBER_INITIAL[m]}</text><text x="${72 + i * 145 + 34}" y="568" font-family="${SANS}" font-size="18" fill="${C.ink2}">${MEMBER_NAME[m]}</text>`).join("")}
   <text x="1128" y="568" text-anchor="end" font-family="${SERIF}" font-size="24" font-weight="500" fill="${C.ink}">Who’s Singing?</text>
 </svg>`;
 }
@@ -83,7 +82,7 @@ export function songCard(song) {
   const meta = home
     ? `${home.album.title} · ${catalogueShort(home.album)} · ${positionLabel(home.track)} · ${home.track.year}`
     : "Song Analysis";
-  let body = `<text x="72" y="152" font-family="${MONO}" font-size="19" fill="${C.muted}">${esc(meta)}</text>`;
+  let body = `<text x="72" y="152" font-family="${SANS}" font-size="19" fill="${C.muted}">${esc(meta)}</text>`;
   body += lines
     .map((l, i) => `<text x="70" y="${titleY + i * size * 1.1}" font-family="${SERIF}" font-weight="600" font-size="${size}" fill="${C.ink}">${esc(l)}</text>`)
     .join("");
@@ -94,7 +93,7 @@ export function songCard(song) {
       const part = s.parts.find((x) => x.status !== "open") ?? s.parts[0];
       const y = top + i * 58;
       body += `<text x="72" y="${y + 23}" font-family="${SANS}" font-size="17" font-weight="500" fill="${C.ink}">${esc(s.name.slice(0, 20))}</text>`;
-      body += `<text x="72" y="${y + 43}" font-family="${MONO}" font-size="14" fill="${C.muted}">${esc(part.role.slice(0, 22))}</text>`;
+      body += `<text x="72" y="${y + 43}" font-family="${SANS}" font-size="14" fill="${C.muted}">${esc(part.role.slice(0, 22))}</text>`;
       if (part.status === "open") {
         body += `<rect x="300" y="${y + 6}" width="828" height="40" fill="${C.subtle}" stroke="${C.borderStrong}" stroke-width="1"/><text x="714" y="${y + 32}" text-anchor="middle" font-family="${SANS}" font-size="16" fill="${C.muted}">Unverified prior</text>`;
       } else {
@@ -112,11 +111,11 @@ export function songCard(song) {
 export function albumCard(album, chartedCount) {
   const { size, lines } = fitTitle(album.title);
   const titleY = lines.length === 1 ? 266 : 228;
-  let body = `<text x="72" y="152" font-family="${MONO}" font-size="19" fill="${C.muted}">${esc(`${album.catalog_number} · ${album.label} · ${monthYear(album.release_date)}`)}</text>`;
+  let body = `<text x="72" y="152" font-family="${SANS}" font-size="19" fill="${C.muted}">${esc(`${album.catalog_number} · ${album.label} · ${monthYear(album.release_date)}`)}</text>`;
   body += lines
     .map((l, i) => `<text x="70" y="${titleY + i * size * 1.1}" font-family="${SERIF}" font-weight="600" font-size="${size}" fill="${C.ink}">${esc(l)}</text>`)
     .join("");
-  body += `<text x="72" y="408" font-family="${MONO}" font-size="22" fill="${C.ink}">${album.tracks.length} tracks · ${chartedCount} charted</text>`;
+  body += `<text x="72" y="408" font-family="${SANS}" font-size="22" fill="${C.ink}">${album.tracks.length} tracks · ${chartedCount} charted</text>`;
   body += `<text x="72" y="454" font-family="${SANS}" font-size="20" fill="${C.ink2}">Vocal attribution probabilities and cited evidence</text>`;
   return frame(body);
 }
@@ -124,7 +123,7 @@ export function albumCard(album, chartedCount) {
 export function siteCard(stats) {
   let body = `<text x="70" y="250" font-family="${SERIF}" font-weight="600" font-size="88" fill="${C.ink}">Who’s Singing?</text>`;
   body += `<text x="72" y="316" font-family="${SANS}" font-size="24" fill="${C.ink2}">Beatles Vocal Attribution — probabilities and cited evidence</text>`;
-  body += `<text x="72" y="372" font-family="${MONO}" font-size="20" fill="${C.muted}">${stats.releases} releases · ${stats.songs} vocal tracks · ${stats.charted} charted</text>`;
+  body += `<text x="72" y="372" font-family="${SANS}" font-size="20" fill="${C.muted}">${stats.releases} releases · ${stats.songs} vocal tracks · ${stats.charted} charted</text>`;
   body += bandSvg({ john: 0.25, paul: 0.25, george: 0.25, ringo: 0.25 }, 72, 422, 1056, 52);
   body += `<rect x="72" y="422" width="1056" height="52" fill="none" stroke="${C.borderStrong}" stroke-width="1"/>`;
   return frame(body);
