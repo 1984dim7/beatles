@@ -1,17 +1,18 @@
-// 静的サイトを dist/ に書き出す: npm run build
-//   --offline       外部への通信をしない（Spotify oEmbed を引かず、キャッシュも使わない）
-//   --with-example  examples/song.example.json を dist/songs/example-song/ に出す（ローカル確認用、noindex）
-//   --no-og         OGP 画像を作らない
+// Build the static site into dist/: npm run build
+//   --offline       Skip network requests (do not query Spotify oEmbed or read cover cache)
+//   --with-example  Emit examples/song.example.json at dist/songs/example-song/ (local preview, noindex)
+//   --no-og         Skip OGP PNG generation
 //
-// 出力: index.html, albums/<id>/, songs/<id>/, og/*.png, assets/, data/, schema/, sitemap.xml, 404.html
+// Output: index.html, albums/<id>/, songs/<id>/, og/*.png, assets/, data/, schema/, sitemap.xml, 404.html
 import { mkdirSync, rmSync, writeFileSync, readFileSync, cpSync, existsSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadCatalogue, SITE } from "../src/lib/data.mjs";
 import { html } from "../src/lib/html.mjs";
-import { page, strip } from "../src/templates/layout.mjs";
-import { discography, masthead } from "../src/templates/discography.mjs";
-import { dossier, dossierMasthead } from "../src/templates/song-dossier.mjs";
+import { page } from "../src/templates/layout.mjs";
+import { discography } from "../src/templates/discography.mjs";
+import { albumPage } from "../src/templates/album-page.mjs";
+import { dossier } from "../src/templates/song-dossier.mjs";
 import { songCard, albumCard, siteCard } from "../src/templates/og-card.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -24,7 +25,7 @@ const t0 = Date.now();
 
 const cat = loadCatalogue(root, { withExample: WITH_EXAMPLE });
 
-// ─── ジャケット第1層: Spotify oEmbed の thumbnail_url をビルド時に解決 ───
+// ─── Cover layer 1: resolve Spotify oEmbed thumbnail_url at build time ───
 const COVER_HOST = /^(i\.scdn\.co|[a-z0-9-]+\.spotifycdn\.com)$/;
 const CACHE_FILE = join(root, ".cache/oembed.json");
 const CACHE_TTL = 7 * 24 * 3600 * 1000;
@@ -59,7 +60,7 @@ async function oembed(spotifyId) {
 
 async function resolveCovers() {
   const covers = new Map();
-  if (OFFLINE) return { covers, note: "offline: Spotify を引かず Cover Art Archive / 代替ジャケットのみ" };
+  if (OFFLINE) return { covers, note: "offline: skipped Spotify oEmbed (Cover Art Archive / typographic sleeve)" };
   let cache = {};
   try {
     cache = JSON.parse(readFileSync(CACHE_FILE, "utf8"));
@@ -77,16 +78,15 @@ async function resolveCovers() {
         covers.set(a.id, url);
       }
     });
-  // 同時 4 本まで
   const queue = [...jobs];
   await Promise.all(Array.from({ length: 4 }, async () => { while (queue.length) await queue.shift()(); }));
   mkdirSync(dirname(CACHE_FILE), { recursive: true });
   writeFileSync(CACHE_FILE, JSON.stringify(cache, null, 2));
   const want = jobs.length;
-  return { covers, note: `Spotify oEmbed: ${covers.size}/${want} 解決（残りは Cover Art Archive → 代替ジャケット）` };
+  return { covers, note: `Spotify oEmbed: ${covers.size}/${want} resolved (fallback: Cover Art Archive → typographic sleeve)` };
 }
 
-// ─── 書き出し ────────────────────────────────────────────────
+// ─── Emit pages ──────────────────────────────────────────────────
 const write = (rel, content) => {
   const p = join(dist, rel);
   mkdirSync(dirname(p), { recursive: true });
@@ -98,63 +98,58 @@ rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist, { recursive: true });
 
 const siteDescription =
-  "ビートルズの各パートを誰が歌っているのか。音源分離と機械学習、文献、セッション記録、耳の分析を合わせて確率で検証する公開プロジェクト。 / Which Beatle sings which part, with probabilities and cited evidence.";
+  "Which Beatle sings which part? Model output, documentary sources, session records, and close listening—laid side by side and published as probabilities.";
 
-// トップ
+// Home
 write(
   "index.html",
   page({
     prefix: "./",
     path: "",
-    title: "結局誰が歌ってるの？ — Beatles Vocal Attribution | dim7.jp",
+    title: "Who’s Singing? — Beatles Vocal Attribution | dim7.jp",
     description: siteDescription,
     ogImage: "og/site.png",
-    masthead: masthead(cat.stats),
-    strip: strip({ prefix: "./", home: true }),
     body: discography(cat, "./", covers),
     bodyClass: "page-home",
+    home: true,
   }),
 );
 
-// アルバムのパーマリンク（そのアルバムが開いた状態）
+// Dedicated album pages
 for (const album of cat.albums) {
   const prefix = "../../";
-  const charted = album.tracks.filter((tr) => cat.songs.get(tr.song_id).summary).length;
+  const charted = album.tracks.filter((tr) => !tr.is_instrumental && cat.songs.get(tr.song_id).summary).length;
   write(
     `albums/${album.id}/index.html`,
     page({
       prefix,
       path: `albums/${album.id}/`,
-      title: `${album.title} (${album.year}) — 誰が歌ってる？ | Beatles Vocal Attribution`,
-      description: `${album.title}（${album.catalog_number}）全${album.tracks.length}曲の、各パートを誰が歌っているかの推定と根拠。${charted}曲を解析済み。`,
+      title: `${album.title} (${album.year}) — Beatles Vocal Attribution`,
+      description: `${album.title} (${album.catalog_number}) — vocal attribution probabilities and cited evidence across ${album.tracks.length} tracks (${charted} charted).`,
       ogImage: `og/albums/${album.id}.png`,
-      masthead: masthead(cat.stats),
-      strip: strip({ prefix, home: true }),
-      body: discography(cat, prefix, covers, { openAlbum: album.id }),
+      body: albumPage(album, cat, prefix, covers.get(album.id)),
       bodyClass: "page-album",
     }),
   );
 }
 
-// 曲ページ（インストゥルメンタルを除く全曲。未解析の曲も根拠の入口として出す）
+// Song pages (all non-instrumental tracks; uncharted songs invite evidence)
 const songPages = [...cat.songs.values()].filter((s) => !s.home.track.is_instrumental);
 if (cat.example) songPages.push(cat.example);
 for (const song of songPages) {
   const prefix = "../../";
-  const albumTitle = song.home?.album.title ?? "Example";
+  const albumTitle = song.home?.album.title ?? song.data?.album ?? "Example";
   const description = song.data
-    ? `${song.title}（${albumTitle}）の各パートを誰が歌っているか: ${song.summary.parts}パートの確率と根拠。`
-    : `${song.title}（${albumTitle}）はまだ未解析です。どのパートを誰が歌っているか、根拠を募集しています。`;
+    ? `${song.title} (${albumTitle}): vocal attribution probabilities and cited evidence across ${song.summary.parts} ${song.summary.parts === 1 ? "part" : "parts"}.`
+    : `${song.title} (${albumTitle}) is currently uncharted. Submit documentary, session, or listening evidence to attribute each vocal part.`;
   write(
     `songs/${song.id}/index.html`,
     page({
       prefix,
       path: `songs/${song.id}/`,
-      title: `${song.title} — 誰が歌ってる？ | Beatles Vocal Attribution`,
+      title: `${song.title} — Beatles Vocal Attribution`,
       description,
       ogImage: `og/${song.id}.png`,
-      masthead: dossierMasthead(song, prefix),
-      strip: strip({ prefix }),
       body: dossier(song, prefix),
       noindex: Boolean(song.isExample),
       bodyClass: "page-song",
@@ -162,21 +157,22 @@ for (const song of songPages) {
   );
 }
 
-// 404（どの深さでも開かれるので絶対パス）
+// 404 (served from any depth, so use absolute base /beatles/)
 write(
   "404.html",
   page({
     prefix: "/beatles/",
     path: "404.html",
-    title: "Not found — Beatles Vocal Attribution",
+    title: "Page not found — Beatles Vocal Attribution",
     description: siteDescription,
     ogImage: "og/site.png",
     noindex: true,
-    body: html`<main id="main" class="dossier"><header class="dossier__head"><p class="dossier__kicker mono">404 · NO SUCH TAKE</p><h1 class="dossier__title">This take was never recorded.</h1></header><p><a class="btn" href="/beatles/">← Discography</a></p></main>`,
+    body: html`<main id="main" class="not-found"><p class="not-found__code mono">404</p><h1 class="not-found__title">Page not found</h1><p class="not-found__body">The requested release or song page could not be found.</p><p class="not-found__cta"><a class="btn" href="/beatles/">← Back to home</a></p></main>`,
+    bodyClass: "page-404",
   }),
 );
 
-// 静的ファイルと公開データ
+// Static assets & open data
 cpSync(join(root, "assets"), join(dist, "assets"), { recursive: true });
 mkdirSync(join(dist, "data/songs"), { recursive: true });
 for (const f of ["albums.json", "index.json", "LICENSE"]) cpSync(join(root, "data", f), join(dist, "data", f));
@@ -193,23 +189,22 @@ write(
 );
 write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
 
-// ─── OGP 画像 ────────────────────────────────────────────────
+// ─── OGP PNG cards ───────────────────────────────────────────────
 let ogCount = 0;
 if (!NO_OG) {
   const { Resvg } = await import("@resvg/resvg-js");
-  // システムフォントの全走査は1枚ごとに重いので、見つかったフォントファイルだけを渡す
   const FONT_CANDIDATES = [
     "/System/Library/Fonts/Supplemental/Georgia.ttf",
-    "/System/Library/Fonts/Supplemental/Georgia Italic.ttf",
-    "/System/Library/Fonts/Supplemental/Georgia Bold Italic.ttf",
-    "/System/Library/Fonts/Supplemental/Times New Roman Italic.ttf",
+    "/System/Library/Fonts/Supplemental/Georgia Bold.ttf",
+    "/System/Library/Fonts/HelveticaNeue.ttc",
     "/System/Library/Fonts/Menlo.ttc",
     "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf",
-    "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf",
-    "/usr/share/fonts/truetype/dejavu/DejaVuSerif-BoldItalic.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
-    "/usr/share/fonts/truetype/liberation/LiberationSerif-Italic.ttf",
-    "/usr/share/fonts/truetype/liberation/LiberationSerif-BoldItalic.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
     "/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf",
   ];
   const fontFiles = FONT_CANDIDATES.filter((f) => existsSync(f));
@@ -223,7 +218,10 @@ if (!NO_OG) {
   };
   png("og/site.png", siteCard(cat.stats));
   for (const album of cat.albums) {
-    png(`og/albums/${album.id}.png`, albumCard(album, album.tracks.filter((tr) => cat.songs.get(tr.song_id).summary).length));
+    png(
+      `og/albums/${album.id}.png`,
+      albumCard(album, album.tracks.filter((tr) => !tr.is_instrumental && cat.songs.get(tr.song_id).summary).length),
+    );
   }
   for (const song of songPages) png(`og/${song.id}.png`, songCard(song));
 }

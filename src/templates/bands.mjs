@@ -1,9 +1,14 @@
-// 4色の確率帯（SVG）とステータス印。
-// 幅は SVG の属性（%）で指定するため、インライン style も 'unsafe-inline' も要らない。
-// viewBox を使わないので文字が横に引き伸ばされない。
+// Four-member probability bands (SVG) and clean status pill badges.
+// Segment widths use SVG % attributes so no inline styles or 'unsafe-inline' CSP are needed.
 import { html } from "../lib/html.mjs";
-import { t, both } from "../lib/i18n.mjs";
 import { MEMBERS, MEMBER_NAME, MEMBER_INITIAL, percent } from "../lib/data.mjs";
+
+const STATUS_LABEL = {
+  open: "Unverified",
+  leaning: "Leaning",
+  consensus: "Consensus",
+  disputed: "Disputed",
+};
 
 const fmt = (n) => `${Number(n.toFixed(3))}%`;
 
@@ -24,17 +29,17 @@ function hatch(height) {
   const id = `hatch-${++hatchSeq}`;
   return {
     id,
-    defs: html`<defs><pattern id="${id}" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><rect class="hatch__bg" width="7" height="7"/><line class="hatch__line" x1="0" y1="0" x2="0" y2="7" stroke-width="2"/></pattern></defs>`,
+    defs: html`<defs><pattern id="${id}" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><rect class="hatch__bg" width="7" height="7"/><line class="hatch__line" x1="0" y1="0" x2="0" y2="7" stroke-width="1.5"/></pattern></defs>`,
     fill: html`<rect x="0" y="0" width="100%" height="${height}" fill="url(#${id})"/>`,
   };
 }
 
-// 楽曲詳細の帯（高さ 28px、セグメント内にイニシャルと % を刻印）
+// Song detail probability band (28px tall, initials & percentages on segments >= 13%)
 export function band(probabilities, status) {
   if (status === "open") {
     const h = hatch(28);
     return html`<figure class="band band--open">
-  <svg class="band__svg" width="100%" height="28" role="img" aria-label="${both("unverifiedPrior")}">${h.defs}${h.fill}<rect class="band__plate" x="12%" y="6" width="76%" height="16"/><text class="band__plate-text" x="50%" y="18" text-anchor="middle">UNVERIFIED PRIOR (25% × 4)</text></svg>
+  <svg class="band__svg" width="100%" height="28" role="img" aria-label="Unverified prior (25% × 4)">${h.defs}${h.fill}<rect class="band__plate" x="14%" y="5" width="72%" height="18" rx="3"/><text class="band__plate-text" x="50%" y="18" text-anchor="middle">Unverified prior (25% × 4)</text></svg>
   ${values(probabilities)}
 </figure>`;
   }
@@ -56,16 +61,17 @@ export function band(probabilities, status) {
 </figure>`;
 }
 
-// ホバーなしで読める4人分の数値
+// Four-member numeric readout directly below the band (readable without hover)
 function values(p) {
-  return html`<dl class="band__values mono">
+  return html`<dl class="band__values">
     ${MEMBERS.map(
-      (m) => html`<div class="band__value band__value--${m}"><dt><span class="chip chip--${m}" aria-hidden="true">${MEMBER_INITIAL[m]}</span>${MEMBER_NAME[m]}</dt><dd>${percent(p[m])}</dd></div>`,
+      (m) =>
+        html`<div class="band__value band__value--${m}"><dt><span class="chip chip--${m}" aria-hidden="true">${MEMBER_INITIAL[m]}</span>${MEMBER_NAME[m]}</dt><dd class="mono">${percent(p[m])}</dd></div>`,
     )}
   </dl>`;
 }
 
-// トラックリスト用の細い帯
+// Compact bar for album track rows and home charted cards
 export function microBar(probabilities, status) {
   if (status === "open") {
     const h = hatch(8);
@@ -77,5 +83,5 @@ export function microBar(probabilities, status) {
 }
 
 export function stamp(status) {
-  return html`<span class="stamp stamp--${status} mono">${t(`status_${status}`)}</span>`;
+  return html`<span class="stamp stamp--${status}">${STATUS_LABEL[status] ?? status}</span>`;
 }
