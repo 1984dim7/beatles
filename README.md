@@ -11,40 +11,67 @@ https://dim7.jp/beatles/
 
 MusicBlueprint のショート動画シリーズと連動しています。
 
-Which Beatle sings which part? This is an open, data-driven attempt to answer that, with probabilities and cited evidence. Contributions in English are welcome.
+Which Beatle sings which part? This is an open, data-driven attempt to answer that, with probabilities and cited evidence. The site and the contribution guide are bilingual, and contributions in English are welcome.
 
-## 構成
+## 構成 / Layout
 
 | パス | 中身 |
 |---|---|
-| `index.html`, `assets/` | サイト（ビルド不要の静的ページ。GitHub Pages で配信） |
-| `data/index.json` | 掲載する曲の id 一覧 |
-| `data/songs/<id>.json` | 1曲ぶんの推定と根拠 |
-| `schema/song.schema.json` | データの形式 |
+| `data/albums.json` | ディスコグラフィ: 15リリース・226トラック（UK オリジナル LP 12作、*Magical Mystery Tour*、*Past Masters* Vol. 1・2）。Side ごとの曲順と外部 ID（Spotify / MusicBrainz）を持つ。画像は持たない |
+| `data/index.json` | 解析を公開している曲の id 一覧 |
+| `data/songs/<id>.json` | 1曲ぶんの推定と根拠。`<id>` は `albums.json` の `song_id` |
+| `schema/*.schema.json` | データの形式 |
 | `examples/song.example.json` | 書き方の見本 |
-| `scripts/check.mjs` | 整合性チェック（確率の合計など） |
+| `scripts/check.mjs` | 検査（ファイル全体・スキーマ・確率・歌詞の転載・クライアントコード） |
+| `scripts/build.mjs` | 静的サイトを `dist/` に書き出す（曲ごとの OGP 画像も） |
+| `src/` | ビルド用のテンプレート |
+| `assets/` | CSS・クライアント JS・ファビコン |
 | `METHODOLOGY.md` | 確率の出し方 |
 | `CONTRIBUTING.md` | 参加のしかた |
 
-## 手元で見る
+## 手元で動かす / Run locally
+
+Node.js 20 以上が要ります。
 
 ```bash
-python3 -m http.server 8000
+npm ci
 ```
-
-ブラウザで http://localhost:8000 を開きます。
 
 ```bash
-node scripts/check.mjs
+npm run check
 ```
 
-## 音源について
+```bash
+npm run dev
+```
 
-音源や分離したステムは、このリポジトリに置きません（`.gitignore` で除外しています）。公開するのは推定と根拠のテキスト、数値、コードだけです。
+`npm run dev` はビルドしてから http://localhost:8000/ で `dist/` を配信します（`/beatles/` 以下でも同じものが見えます）。
+
+- `npm run build:offline` は外部と通信せずにビルドします。ジャケットは Cover Art Archive か代替ジャケットになります。
+- `node scripts/build.mjs --with-example` は見本の曲を `dist/songs/example-song/` に出します（確率帯の見た目を確かめる用。公開はしません）。
+- `node scripts/serve.mjs --port 8001 --block-external` は外部の画像と通信を止めて配信します。Spotify や Cover Art Archive が落ちたときの表示を確かめられます。
+
+## 公開 / Deploy
+
+`main` に push すると `.github/workflows/deploy.yml` が `npm run check` と `npm run build` を走らせ、`dist/` を GitHub Pages に出します。リポジトリの Settings → Pages → Source を **GitHub Actions** にしておく必要があります。
+
+## ジャケット画像について / Cover art
+
+このリポジトリにも公開サイトにも、ジャケット画像のファイルは置いていません。次の順に表示します。
+
+1. ビルド時に Spotify oEmbed で引いた画像 URL（Spotify の CDN）
+2. それが読めなければ、ブラウザで oEmbed を引き直し、だめなら Cover Art Archive（MusicBrainz の release group ID）
+3. どちらも読めなければ、CSS で組んだ EMI テープ箱風の代替ジャケット
+
+外部 ID は実在を確かめたものだけを入れ、確かめられないものは `null` にしています（いまは *Help!*、*Yellow Submarine*、*Past Masters* の Spotify ID が `null`）。
+
+## 音源について / Audio
+
+音源や分離したステムは、このリポジトリに置きません。`npm run check` が音声・動画・MIDI・無断の画像を、拡張子を偽装したものも含めて弾きます。公開するのは推定と根拠のテキスト、数値、コードだけです。
 
 ## ライセンス / License
 
-- コード（`index.html`、`assets/`、`scripts/`、`schema/`、`.github/`）: [MIT](LICENSE)
+- コード（`assets/`、`scripts/`、`src/`、`schema/`、`.github/`）: [MIT](LICENSE)
 - データ（`data/`）と `METHODOLOGY.md`: [CC BY 4.0](data/LICENSE)。使うときは「Beatles Vocal Attribution, dim7.jp/beatles (CC BY 4.0)」とクレジットしてください。
 
 PR を送った時点で、その変更をこのライセンスで公開することに同意したものとします。

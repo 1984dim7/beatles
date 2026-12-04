@@ -1,0 +1,22 @@
+{
+  "name": "beatles-vocal-attribution",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Which Beatle sings which part — probabilities with cited evidence. https://dim7.jp/beatles/",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "build": "node scripts/build.mjs",
+    "build:offline": "node scripts/build.mjs --offline",
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1"
+  }
+}
