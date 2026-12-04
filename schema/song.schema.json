@@ -2,21 +2,51 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://dim7.jp/beatles/schema/song.schema.json",
   "title": "Song vocal attribution",
-  "description": "1曲ぶんの「どのパートを誰が歌っているか」の推定と、その根拠。",
+  "description": "1曲ぶんの「どのパートを誰が歌っているか」の推定と、その根拠。v0.1 のデータはそのまま通る（追加項目はすべて任意）。 / One song: who sings each part, with evidence. v0.1 files remain valid; every new field is optional.",
   "type": "object",
   "required": ["id", "title", "album", "year", "sections"],
   "additionalProperties": false,
   "properties": {
     "$schema": { "type": "string" },
     "id": {
-      "type": "string",
-      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
-      "description": "ファイル名と同じスラッグ。例: if-i-fell"
+      "$ref": "#/definitions/slug",
+      "description": "ファイル名と同じスラッグ。data/albums.json の song_id と一致させる。例: if-i-fell"
     },
-    "title": { "type": "string" },
-    "album": { "type": "string" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "album": { "type": "string", "maxLength": 120, "description": "表示用のアルバム名（後方互換）。結合には album_id を使う" },
+    "album_id": { "$ref": "#/definitions/slug", "description": "data/albums.json の albums[].id" },
+    "disc": { "type": "integer", "minimum": 1, "maximum": 4 },
+    "side": { "enum": ["A", "B", "C", "D"] },
+    "track_number": { "type": "integer", "minimum": 1, "maximum": 30 },
     "year": { "type": "integer", "minimum": 1958, "maximum": 1970 },
-    "notes": { "type": "string" },
+    "recording_dates": {
+      "type": "array",
+      "items": { "type": "string", "format": "date" },
+      "description": "セッション記録の日付（EMI 録音シート表示用）"
+    },
+    "studio": { "type": "string", "maxLength": 120 },
+    "recording_family_id": { "$ref": "#/definitions/slug", "description": "Breaker の recording_family_id" },
+    "duration_sec": { "type": "number", "exclusiveMinimum": 0 },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "原音は公開しない。同じ音源で解析したことを SHA-256 で照合する",
+      "properties": {
+        "audio_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "sample_rate_hz": { "type": "integer", "minimum": 8000, "maximum": 384000 },
+        "source_mix": { "$ref": "#/definitions/sourceMix" },
+        "breaker_version": { "type": "string", "maxLength": 40 }
+      }
+    },
+    "external_links": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "spotify_track_id": { "type": "string", "pattern": "^[A-Za-z0-9]{22}$" },
+        "instagram_reel_url": { "type": "string", "pattern": "^https://(www\\.)?instagram\\.com/" }
+      }
+    },
+    "notes": { "type": "string", "maxLength": 1000 },
     "sections": {
       "type": "array",
       "minItems": 1,
@@ -24,16 +54,44 @@
     }
   },
   "definitions": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
     "member": { "enum": ["john", "paul", "george", "ringo"] },
+    "sourceMix": {
+      "enum": [
+        "stereo-original",
+        "mono-original",
+        "2009-remaster",
+        "2009-stereo-remaster",
+        "2009-mono-remaster",
+        "2017-plus-remix",
+        "2022-plus-mal-remix",
+        "other"
+      ],
+      "description": "2009-remaster は旧値（stereo/mono の区別がない）。新しく書くときは 2009-stereo-remaster か 2009-mono-remaster を使う"
+    },
+    "memberScores": {
+      "type": "object",
+      "required": ["john", "paul", "george", "ringo"],
+      "additionalProperties": false,
+      "properties": {
+        "john": { "type": "number", "minimum": 0, "maximum": 1 },
+        "paul": { "type": "number", "minimum": 0, "maximum": 1 },
+        "george": { "type": "number", "minimum": 0, "maximum": 1 },
+        "ringo": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
     "section": {
       "type": "object",
       "required": ["name", "start", "end", "parts"],
       "additionalProperties": false,
       "properties": {
-        "name": { "type": "string", "description": "例: Verse 1, Bridge" },
-        "start": { "type": "number", "minimum": 0, "description": "秒（オリジナル・ステレオ/モノのどちらかを source_mix で明記）" },
+        "id": { "$ref": "#/definitions/slug", "description": "直リンク #sec-<id> と再エクスポート突合のキー。例: bridge-1" },
+        "name": { "type": "string", "maxLength": 60, "description": "例: Verse 1, Bridge" },
+        "start": { "type": "number", "minimum": 0, "description": "秒（source_mix の音源での時刻）" },
         "end": { "type": "number", "minimum": 0 },
-        "source_mix": { "enum": ["stereo-original", "mono-original", "2009-remaster", "2017-plus-remix", "other"] },
+        "start_sample": { "type": "integer", "minimum": 0, "description": "Breaker の半開区間 [start_sample, end_sample)" },
+        "end_sample": { "type": "integer", "minimum": 0 },
+        "source_mix": { "$ref": "#/definitions/sourceMix" },
         "parts": {
           "type": "array",
           "minItems": 1,
@@ -46,21 +104,20 @@
       "required": ["role", "probabilities", "status"],
       "additionalProperties": false,
       "properties": {
+        "id": { "$ref": "#/definitions/slug", "description": "セクション内で一意。#part-<section_id>-<part_id> と Issue 事前入力に使う" },
         "role": {
           "type": "string",
-          "description": "例: lead, upper-harmony, lower-harmony, double-track, backing"
+          "maxLength": 40,
+          "description": "例: lead, upper-harmony, middle-harmony, lower-harmony, double-track, backing"
         },
+        "voice_id": { "type": "string", "maxLength": 60, "description": "Breaker の旋律継続 ID（声部交差の追跡）" },
+        "layer_id": { "type": "string", "maxLength": 60, "description": "Breaker の重ね録り ID" },
+        "vocal_mode": { "enum": ["single", "double-tracked", "multi-singer-unison", "unresolved"] },
+        "pitch_range": { "type": "string", "maxLength": 20, "description": "例: G4–C5" },
+        "uncertainty": { "type": "number", "minimum": 0, "maximum": 1 },
         "probabilities": {
-          "type": "object",
-          "description": "誰が歌っているかの確率。合計1。根拠が無いうちは 0.25 ずつ。",
-          "required": ["john", "paul", "george", "ringo"],
-          "additionalProperties": false,
-          "properties": {
-            "john": { "type": "number", "minimum": 0, "maximum": 1 },
-            "paul": { "type": "number", "minimum": 0, "maximum": 1 },
-            "george": { "type": "number", "minimum": 0, "maximum": 1 },
-            "ringo": { "type": "number", "minimum": 0, "maximum": 1 }
-          }
+          "$ref": "#/definitions/memberScores",
+          "description": "誰が歌っているかの確率。合計1。根拠が無いうちは 0.25 ずつ。"
         },
         "status": {
           "enum": ["open", "leaning", "consensus", "disputed"],
@@ -77,15 +134,37 @@
       "required": ["kind", "summary"],
       "additionalProperties": false,
       "properties": {
+        "id": { "$ref": "#/definitions/slug" },
+        "created_at": { "type": "string", "format": "date" },
         "kind": {
           "enum": ["model", "documentary", "listening", "session-record"],
           "description": "model=分離+機械学習の出力 / documentary=書籍・インタビュー / listening=耳による分析 / session-record=セッション記録"
         },
-        "summary": { "type": "string" },
-        "supports": { "$ref": "#/definitions/member" },
+        "summary": { "type": "string", "maxLength": 600 },
+        "supports": {
+          "oneOf": [
+            { "$ref": "#/definitions/member" },
+            { "type": "array", "minItems": 2, "maxItems": 4, "uniqueItems": true, "items": { "$ref": "#/definitions/member" } }
+          ],
+          "description": "1人なら \"paul\"、ユニゾンや候補の絞り込みなら [\"john\", \"paul\"]"
+        },
         "weight": { "type": "number", "minimum": 0, "maximum": 1 },
-        "source": { "type": "string", "description": "書名とページ、URL、モデル名とバージョンなど" },
-        "contributor": { "type": "string", "description": "GitHub ユーザー名" }
+        "scores": { "$ref": "#/definitions/memberScores", "description": "kind: model のときの4人分の生スコア" },
+        "model_meta": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "engine": { "type": "string", "maxLength": 60 },
+            "version": { "type": "string", "maxLength": 40 },
+            "speaker_model": { "type": "string", "maxLength": 80 },
+            "reference_set": { "type": "string", "maxLength": 80 },
+            "si_sdr_db": { "type": "number" },
+            "condition_number": { "type": "number", "minimum": 0 }
+          }
+        },
+        "source": { "type": "string", "maxLength": 300, "description": "書名とページ、モデル名とバージョンなど" },
+        "source_url": { "type": "string", "pattern": "^https://[^\\s]+$", "maxLength": 400 },
+        "contributor": { "type": "string", "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$", "description": "GitHub ユーザー名" }
       }
     }
   }

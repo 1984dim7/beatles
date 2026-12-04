@@ -1,26 +1,33 @@
-name: validate data
+name: validate
 
+# paths で絞らない: どこに音声や画像が置かれても必ず検査する
 on:
   pull_request:
-    paths: ["data/**", "schema/**", "examples/**", "scripts/**"]
   push:
     branches: [main]
-    paths: ["data/**", "schema/**", "examples/**", "scripts/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Schema
-        run: |
-          files=$(ls data/songs/*.json 2>/dev/null || true)
-          npx --yes ajv-cli@5 validate --strict=false -s schema/song.schema.json -d examples/song.example.json
-          for f in $files; do
-            npx --yes ajv-cli@5 validate --strict=false -s schema/song.schema.json -d "$f"
-          done
-      - name: Consistency
-        run: node scripts/check.mjs
+          cache: npm
+      - name: Install (lockfile only)
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check (files, schema, data, client code)
+        run: npm run check
+      - name: Build (offline, no external requests)
+        run: npm run build:offline

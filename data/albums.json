@@ -1,0 +1,2314 @@
+{
+  "$schema": "../schema/album.schema.json",
+  "albums": [
+    {
+      "id": "please-please-me",
+      "title": "Please Please Me",
+      "release_date": "1963-03-22",
+      "year": 1963,
+      "catalog_number": "PMC 1202 / PCS 3042",
+      "label": "Parlophone",
+      "category": "studio-album",
+      "external_ids": {
+        "spotify_album_id": "3KzAvEXcqJKBF97HrXwlgf",
+        "musicbrainz_release_group_id": "de208292-8db5-3aed-a14a-b37a84d8c521"
+      },
+      "tracks": [
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 1,
+          "song_id": "i-saw-her-standing-there",
+          "title": "I Saw Her Standing There",
+          "year": 1963,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 2,
+          "song_id": "misery",
+          "title": "Misery",
+          "year": 1963,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 3,
+          "song_id": "anna-go-to-him",
+          "title": "Anna (Go to Him)",
+          "year": 1963,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 4,
+          "song_id": "chains",
+          "title": "Chains",
+          "year": 1963,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 5,
+          "song_id": "boys",
+          "title": "Boys",
+          "year": 1963,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 6,
+          "song_id": "ask-me-why",
+          "title": "Ask Me Why",
+          "year": 1963,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 7,
+          "song_id": "please-please-me",
+          "title": "Please Please Me",
+          "year": 1963,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 1,
+          "song_id": "love-me-do",
+          "title": "Love Me Do",
+          "year": 1963,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 2,
+          "song_id": "p-s-i-love-you",
+          "title": "P.S. I Love You",
+          "year": 1963,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 3,
+          "song_id": "baby-its-you",
+          "title": "Baby It’s You",
+          "year": 1963,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 4,
+          "song_id": "do-you-want-to-know-a-secret",
+          "title": "Do You Want to Know a Secret",
+          "year": 1963,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 5,
+          "song_id": "a-taste-of-honey",
+          "title": "A Taste of Honey",
+          "year": 1963,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 6,
+          "song_id": "theres-a-place",
+          "title": "There’s a Place",
+          "year": 1963,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 7,
+          "song_id": "twist-and-shout",
+          "title": "Twist and Shout",
+          "year": 1963,
+          "is_instrumental": false
+        }
+      ]
+    },
+    {
+      "id": "with-the-beatles",
+      "title": "With the Beatles",
+      "release_date": "1963-11-22",
+      "year": 1963,
+      "catalog_number": "PMC 1206 / PCS 3045",
+      "label": "Parlophone",
+      "category": "studio-album",
+      "external_ids": {
+        "spotify_album_id": "1aYdiJk6XKeHWGO3FzHHTr",
+        "musicbrainz_release_group_id": "a63dc65f-09f2-359b-a10e-648f00ecd96c"
+      },
+      "tracks": [
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 1,
+          "song_id": "it-wont-be-long",
+          "title": "It Won’t Be Long",
+          "year": 1963,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 2,
+          "song_id": "all-ive-got-to-do",
+          "title": "All I’ve Got to Do",
+          "year": 1963,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 3,
+          "song_id": "all-my-loving",
+          "title": "All My Loving",
+          "year": 1963,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 4,
+          "song_id": "dont-bother-me",
+          "title": "Don’t Bother Me",
+          "year": 1963,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 5,
+          "song_id": "little-child",
+          "title": "Little Child",
+          "year": 1963,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 6,
+          "song_id": "till-there-was-you",
+          "title": "Till There Was You",
+          "year": 1963,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 7,
+          "song_id": "please-mister-postman",
+          "title": "Please Mister Postman",
+          "year": 1963,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 1,
+          "song_id": "roll-over-beethoven",
+          "title": "Roll Over Beethoven",
+          "year": 1963,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 2,
+          "song_id": "hold-me-tight",
+          "title": "Hold Me Tight",
+          "year": 1963,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 3,
+          "song_id": "you-really-got-a-hold-on-me",
+          "title": "You Really Got a Hold on Me",
+          "year": 1963,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 4,
+          "song_id": "i-wanna-be-your-man",
+          "title": "I Wanna Be Your Man",
+          "year": 1963,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 5,
+          "song_id": "devil-in-her-heart",
+          "title": "Devil in Her Heart",
+          "year": 1963,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 6,
+          "song_id": "not-a-second-time",
+          "title": "Not a Second Time",
+          "year": 1963,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 7,
+          "song_id": "money-thats-what-i-want",
+          "title": "Money (That’s What I Want)",
+          "year": 1963,
+          "is_instrumental": false
+        }
+      ]
+    },
+    {
+      "id": "a-hard-days-night",
+      "title": "A Hard Day’s Night",
+      "release_date": "1964-07-10",
+      "year": 1964,
+      "catalog_number": "PMC 1230 / PCS 3058",
+      "label": "Parlophone",
+      "category": "soundtrack-album",
+      "external_ids": {
+        "spotify_album_id": "6wCttLq0ADzkPgtRnUihLV",
+        "musicbrainz_release_group_id": "06281c4d-112d-33b0-a25b-df63b420eae7"
+      },
+      "tracks": [
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 1,
+          "song_id": "a-hard-days-night",
+          "title": "A Hard Day’s Night",
+          "year": 1964,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 2,
+          "song_id": "i-should-have-known-better",
+          "title": "I Should Have Known Better",
+          "year": 1964,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 3,
+          "song_id": "if-i-fell",
+          "title": "If I Fell",
+          "year": 1964,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 4,
+          "song_id": "im-happy-just-to-dance-with-you",
+          "title": "I’m Happy Just to Dance with You",
+          "year": 1964,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 5,
+          "song_id": "and-i-love-her",
+          "title": "And I Love Her",
+          "year": 1964,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 6,
+          "song_id": "tell-me-why",
+          "title": "Tell Me Why",
+          "year": 1964,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 7,
+          "song_id": "cant-buy-me-love",
+          "title": "Can’t Buy Me Love",
+          "year": 1964,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 1,
+          "song_id": "any-time-at-all",
+          "title": "Any Time at All",
+          "year": 1964,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 2,
+          "song_id": "ill-cry-instead",
+          "title": "I’ll Cry Instead",
+          "year": 1964,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 3,
+          "song_id": "things-we-said-today",
+          "title": "Things We Said Today",
+          "year": 1964,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 4,
+          "song_id": "when-i-get-home",
+          "title": "When I Get Home",
+          "year": 1964,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 5,
+          "song_id": "you-cant-do-that",
+          "title": "You Can’t Do That",
+          "year": 1964,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 6,
+          "song_id": "ill-be-back",
+          "title": "I’ll Be Back",
+          "year": 1964,
+          "is_instrumental": false
+        }
+      ]
+    },
+    {
+      "id": "beatles-for-sale",
+      "title": "Beatles for Sale",
+      "release_date": "1964-12-04",
+      "year": 1964,
+      "catalog_number": "PMC 1240 / PCS 3062",
+      "label": "Parlophone",
+      "category": "studio-album",
+      "external_ids": {
+        "spotify_album_id": "1vANZV20H5B4Fk6yf7Ot9a",
+        "musicbrainz_release_group_id": "f50a3b6f-27f0-3832-bd3f-3568dc557d95"
+      },
+      "tracks": [
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 1,
+          "song_id": "no-reply",
+          "title": "No Reply",
+          "year": 1964,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 2,
+          "song_id": "im-a-loser",
+          "title": "I’m a Loser",
+          "year": 1964,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 3,
+          "song_id": "babys-in-black",
+          "title": "Baby’s in Black",
+          "year": 1964,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 4,
+          "song_id": "rock-and-roll-music",
+          "title": "Rock and Roll Music",
+          "year": 1964,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 5,
+          "song_id": "ill-follow-the-sun",
+          "title": "I’ll Follow the Sun",
+          "year": 1964,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 6,
+          "song_id": "mr-moonlight",
+          "title": "Mr. Moonlight",
+          "year": 1964,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 7,
+          "song_id": "kansas-city-hey-hey-hey-hey",
+          "title": "Kansas City / Hey-Hey-Hey-Hey!",
+          "year": 1964,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 1,
+          "song_id": "eight-days-a-week",
+          "title": "Eight Days a Week",
+          "year": 1964,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 2,
+          "song_id": "words-of-love",
+          "title": "Words of Love",
+          "year": 1964,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 3,
+          "song_id": "honey-dont",
+          "title": "Honey Don’t",
+          "year": 1964,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 4,
+          "song_id": "every-little-thing",
+          "title": "Every Little Thing",
+          "year": 1964,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 5,
+          "song_id": "i-dont-want-to-spoil-the-party",
+          "title": "I Don’t Want to Spoil the Party",
+          "year": 1964,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 6,
+          "song_id": "what-youre-doing",
+          "title": "What You’re Doing",
+          "year": 1964,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 7,
+          "song_id": "everybodys-trying-to-be-my-baby",
+          "title": "Everybody’s Trying to Be My Baby",
+          "year": 1964,
+          "is_instrumental": false
+        }
+      ]
+    },
+    {
+      "id": "help",
+      "title": "Help!",
+      "release_date": "1965-08-06",
+      "year": 1965,
+      "catalog_number": "PMC 1255 / PCS 3071",
+      "label": "Parlophone",
+      "category": "soundtrack-album",
+      "external_ids": {
+        "spotify_album_id": null,
+        "musicbrainz_release_group_id": "0d44e1cb-c6e0-3453-8b68-4d2082f05421"
+      },
+      "tracks": [
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 1,
+          "song_id": "help",
+          "title": "Help!",
+          "year": 1965,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 2,
+          "song_id": "the-night-before",
+          "title": "The Night Before",
+          "year": 1965,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 3,
+          "song_id": "youve-got-to-hide-your-love-away",
+          "title": "You’ve Got to Hide Your Love Away",
+          "year": 1965,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 4,
+          "song_id": "i-need-you",
+          "title": "I Need You",
+          "year": 1965,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 5,
+          "song_id": "another-girl",
+          "title": "Another Girl",
+          "year": 1965,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 6,
+          "song_id": "youre-going-to-lose-that-girl",
+          "title": "You’re Going to Lose That Girl",
+          "year": 1965,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 7,
+          "song_id": "ticket-to-ride",
+          "title": "Ticket to Ride",
+          "year": 1965,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 1,
+          "song_id": "act-naturally",
+          "title": "Act Naturally",
+          "year": 1965,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 2,
+          "song_id": "its-only-love",
+          "title": "It’s Only Love",
+          "year": 1965,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 3,
+          "song_id": "you-like-me-too-much",
+          "title": "You Like Me Too Much",
+          "year": 1965,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 4,
+          "song_id": "tell-me-what-you-see",
+          "title": "Tell Me What You See",
+          "year": 1965,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 5,
+          "song_id": "ive-just-seen-a-face",
+          "title": "I’ve Just Seen a Face",
+          "year": 1965,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 6,
+          "song_id": "yesterday",
+          "title": "Yesterday",
+          "year": 1965,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 7,
+          "song_id": "dizzy-miss-lizzy",
+          "title": "Dizzy Miss Lizzy",
+          "year": 1965,
+          "is_instrumental": false
+        }
+      ]
+    },
+    {
+      "id": "rubber-soul",
+      "title": "Rubber Soul",
+      "release_date": "1965-12-03",
+      "year": 1965,
+      "catalog_number": "PMC 1267 / PCS 3075",
+      "label": "Parlophone",
+      "category": "studio-album",
+      "external_ids": {
+        "spotify_album_id": "50o7kf2wLwVmOTVYJOTplm",
+        "musicbrainz_release_group_id": "dca03435-8adb-30a5-ba82-5a162267ff38"
+      },
+      "tracks": [
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 1,
+          "song_id": "drive-my-car",
+          "title": "Drive My Car",
+          "year": 1965,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 2,
+          "song_id": "norwegian-wood-this-bird-has-flown",
+          "title": "Norwegian Wood (This Bird Has Flown)",
+          "year": 1965,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 3,
+          "song_id": "you-wont-see-me",
+          "title": "You Won’t See Me",
+          "year": 1965,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 4,
+          "song_id": "nowhere-man",
+          "title": "Nowhere Man",
+          "year": 1965,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 5,
+          "song_id": "think-for-yourself",
+          "title": "Think for Yourself",
+          "year": 1965,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 6,
+          "song_id": "the-word",
+          "title": "The Word",
+          "year": 1965,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 7,
+          "song_id": "michelle",
+          "title": "Michelle",
+          "year": 1965,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 1,
+          "song_id": "what-goes-on",
+          "title": "What Goes On",
+          "year": 1965,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 2,
+          "song_id": "girl",
+          "title": "Girl",
+          "year": 1965,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 3,
+          "song_id": "im-looking-through-you",
+          "title": "I’m Looking Through You",
+          "year": 1965,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 4,
+          "song_id": "in-my-life",
+          "title": "In My Life",
+          "year": 1965,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 5,
+          "song_id": "wait",
+          "title": "Wait",
+          "year": 1965,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 6,
+          "song_id": "if-i-needed-someone",
+          "title": "If I Needed Someone",
+          "year": 1965,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 7,
+          "song_id": "run-for-your-life",
+          "title": "Run for Your Life",
+          "year": 1965,
+          "is_instrumental": false
+        }
+      ]
+    },
+    {
+      "id": "revolver",
+      "title": "Revolver",
+      "release_date": "1966-08-05",
+      "year": 1966,
+      "catalog_number": "PMC 7009 / PCS 7009",
+      "label": "Parlophone",
+      "category": "studio-album",
+      "external_ids": {
+        "spotify_album_id": "3PRoXYsngSwjEQWR5PsHWR",
+        "musicbrainz_release_group_id": "72d15666-99a7-321e-b1f3-a3f8c09dff9f"
+      },
+      "tracks": [
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 1,
+          "song_id": "taxman",
+          "title": "Taxman",
+          "year": 1966,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 2,
+          "song_id": "eleanor-rigby",
+          "title": "Eleanor Rigby",
+          "year": 1966,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 3,
+          "song_id": "im-only-sleeping",
+          "title": "I’m Only Sleeping",
+          "year": 1966,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 4,
+          "song_id": "love-you-to",
+          "title": "Love You To",
+          "year": 1966,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 5,
+          "song_id": "here-there-and-everywhere",
+          "title": "Here, There and Everywhere",
+          "year": 1966,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 6,
+          "song_id": "yellow-submarine",
+          "title": "Yellow Submarine",
+          "year": 1966,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 7,
+          "song_id": "she-said-she-said",
+          "title": "She Said She Said",
+          "year": 1966,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 1,
+          "song_id": "good-day-sunshine",
+          "title": "Good Day Sunshine",
+          "year": 1966,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 2,
+          "song_id": "and-your-bird-can-sing",
+          "title": "And Your Bird Can Sing",
+          "year": 1966,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 3,
+          "song_id": "for-no-one",
+          "title": "For No One",
+          "year": 1966,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 4,
+          "song_id": "doctor-robert",
+          "title": "Doctor Robert",
+          "year": 1966,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 5,
+          "song_id": "i-want-to-tell-you",
+          "title": "I Want to Tell You",
+          "year": 1966,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 6,
+          "song_id": "got-to-get-you-into-my-life",
+          "title": "Got to Get You into My Life",
+          "year": 1966,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 7,
+          "song_id": "tomorrow-never-knows",
+          "title": "Tomorrow Never Knows",
+          "year": 1966,
+          "is_instrumental": false
+        }
+      ]
+    },
+    {
+      "id": "sgt-pepper",
+      "title": "Sgt. Pepper’s Lonely Hearts Club Band",
+      "release_date": "1967-05-26",
+      "year": 1967,
+      "catalog_number": "PMC 7027 / PCS 7027",
+      "label": "Parlophone",
+      "category": "studio-album",
+      "external_ids": {
+        "spotify_album_id": "6QaVfG1pHYl1z15ZxkvVDW",
+        "musicbrainz_release_group_id": "9f7a4c28-8fa2-3113-929c-c47a9f7982c3"
+      },
+      "tracks": [
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 1,
+          "song_id": "sgt-peppers-lonely-hearts-club-band",
+          "title": "Sgt. Pepper’s Lonely Hearts Club Band",
+          "year": 1967,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 2,
+          "song_id": "with-a-little-help-from-my-friends",
+          "title": "With a Little Help from My Friends",
+          "year": 1967,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 3,
+          "song_id": "lucy-in-the-sky-with-diamonds",
+          "title": "Lucy in the Sky with Diamonds",
+          "year": 1967,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 4,
+          "song_id": "getting-better",
+          "title": "Getting Better",
+          "year": 1967,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 5,
+          "song_id": "fixing-a-hole",
+          "title": "Fixing a Hole",
+          "year": 1967,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 6,
+          "song_id": "shes-leaving-home",
+          "title": "She’s Leaving Home",
+          "year": 1967,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 7,
+          "song_id": "being-for-the-benefit-of-mr-kite",
+          "title": "Being for the Benefit of Mr. Kite!",
+          "year": 1967,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 1,
+          "song_id": "within-you-without-you",
+          "title": "Within You Without You",
+          "year": 1967,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 2,
+          "song_id": "when-im-sixty-four",
+          "title": "When I’m Sixty-Four",
+          "year": 1967,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 3,
+          "song_id": "lovely-rita",
+          "title": "Lovely Rita",
+          "year": 1967,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 4,
+          "song_id": "good-morning-good-morning",
+          "title": "Good Morning Good Morning",
+          "year": 1967,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 5,
+          "song_id": "sgt-peppers-lonely-hearts-club-band-reprise",
+          "title": "Sgt. Pepper’s Lonely Hearts Club Band (Reprise)",
+          "year": 1967,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 6,
+          "song_id": "a-day-in-the-life",
+          "title": "A Day in the Life",
+          "year": 1967,
+          "is_instrumental": false
+        }
+      ]
+    },
+    {
+      "id": "magical-mystery-tour",
+      "title": "Magical Mystery Tour",
+      "release_date": "1967-11-27",
+      "year": 1967,
+      "catalog_number": "MAL 2835 / SMAL 2835",
+      "label": "Capitol",
+      "category": "us-lp-core-catalogue",
+      "note": "US Capitol LP; adopted into the core catalogue on CD in 1987.",
+      "external_ids": {
+        "spotify_album_id": "2BtE7qm1qzM80p9vLSiXkj",
+        "musicbrainz_release_group_id": "6e514645-fbee-34ac-97e0-c2120a4a5644"
+      },
+      "tracks": [
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 1,
+          "song_id": "magical-mystery-tour",
+          "title": "Magical Mystery Tour",
+          "year": 1967,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 2,
+          "song_id": "the-fool-on-the-hill",
+          "title": "The Fool on the Hill",
+          "year": 1967,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 3,
+          "song_id": "flying",
+          "title": "Flying",
+          "year": 1967,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 4,
+          "song_id": "blue-jay-way",
+          "title": "Blue Jay Way",
+          "year": 1967,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 5,
+          "song_id": "your-mother-should-know",
+          "title": "Your Mother Should Know",
+          "year": 1967,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 6,
+          "song_id": "i-am-the-walrus",
+          "title": "I Am the Walrus",
+          "year": 1967,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 1,
+          "song_id": "hello-goodbye",
+          "title": "Hello, Goodbye",
+          "year": 1967,
+          "origin_note": "Single A-side, Nov 1967",
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 2,
+          "song_id": "strawberry-fields-forever",
+          "title": "Strawberry Fields Forever",
+          "year": 1967,
+          "origin_note": "Double A-side single, Feb 1967",
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 3,
+          "song_id": "penny-lane",
+          "title": "Penny Lane",
+          "year": 1967,
+          "origin_note": "Double A-side single, Feb 1967",
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 4,
+          "song_id": "baby-youre-a-rich-man",
+          "title": "Baby, You’re a Rich Man",
+          "year": 1967,
+          "origin_note": "Single B-side to ‘All You Need Is Love’, Jul 1967",
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 5,
+          "song_id": "all-you-need-is-love",
+          "title": "All You Need Is Love",
+          "year": 1967,
+          "origin_note": "Single A-side, Jul 1967",
+          "is_instrumental": false
+        }
+      ]
+    },
+    {
+      "id": "the-beatles",
+      "title": "The Beatles (White Album)",
+      "release_date": "1968-11-22",
+      "year": 1968,
+      "catalog_number": "PMC 7067-8 / PCS 7067-8",
+      "label": "Apple",
+      "category": "studio-album",
+      "external_ids": {
+        "spotify_album_id": "1klALx0u4AavZNEvC4LrTL",
+        "musicbrainz_release_group_id": "055be730-dcad-31bf-b550-45ba9c202aa3"
+      },
+      "tracks": [
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 1,
+          "song_id": "back-in-the-u-s-s-r",
+          "title": "Back in the U.S.S.R.",
+          "year": 1968,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 2,
+          "song_id": "dear-prudence",
+          "title": "Dear Prudence",
+          "year": 1968,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 3,
+          "song_id": "glass-onion",
+          "title": "Glass Onion",
+          "year": 1968,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 4,
+          "song_id": "ob-la-di-ob-la-da",
+          "title": "Ob-La-Di, Ob-La-Da",
+          "year": 1968,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 5,
+          "song_id": "wild-honey-pie",
+          "title": "Wild Honey Pie",
+          "year": 1968,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 6,
+          "song_id": "the-continuing-story-of-bungalow-bill",
+          "title": "The Continuing Story of Bungalow Bill",
+          "year": 1968,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 7,
+          "song_id": "while-my-guitar-gently-weeps",
+          "title": "While My Guitar Gently Weeps",
+          "year": 1968,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 8,
+          "song_id": "happiness-is-a-warm-gun",
+          "title": "Happiness Is a Warm Gun",
+          "year": 1968,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 1,
+          "song_id": "martha-my-dear",
+          "title": "Martha My Dear",
+          "year": 1968,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 2,
+          "song_id": "im-so-tired",
+          "title": "I’m So Tired",
+          "year": 1968,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 3,
+          "song_id": "blackbird",
+          "title": "Blackbird",
+          "year": 1968,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 4,
+          "song_id": "piggies",
+          "title": "Piggies",
+          "year": 1968,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 5,
+          "song_id": "rocky-raccoon",
+          "title": "Rocky Raccoon",
+          "year": 1968,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 6,
+          "song_id": "dont-pass-me-by",
+          "title": "Don’t Pass Me By",
+          "year": 1968,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 7,
+          "song_id": "why-dont-we-do-it-in-the-road",
+          "title": "Why Don’t We Do It in the Road?",
+          "year": 1968,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 8,
+          "song_id": "i-will",
+          "title": "I Will",
+          "year": 1968,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 9,
+          "song_id": "julia",
+          "title": "Julia",
+          "year": 1968,
+          "is_instrumental": false
+        },
+        {
+          "disc": 2,
+          "side": "C",
+          "track_number": 1,
+          "song_id": "birthday",
+          "title": "Birthday",
+          "year": 1968,
+          "is_instrumental": false
+        },
+        {
+          "disc": 2,
+          "side": "C",
+          "track_number": 2,
+          "song_id": "yer-blues",
+          "title": "Yer Blues",
+          "year": 1968,
+          "is_instrumental": false
+        },
+        {
+          "disc": 2,
+          "side": "C",
+          "track_number": 3,
+          "song_id": "mother-natures-son",
+          "title": "Mother Nature’s Son",
+          "year": 1968,
+          "is_instrumental": false
+        },
+        {
+          "disc": 2,
+          "side": "C",
+          "track_number": 4,
+          "song_id": "everybodys-got-something-to-hide-except-me-and-my-monkey",
+          "title": "Everybody’s Got Something to Hide Except Me and My Monkey",
+          "year": 1968,
+          "is_instrumental": false
+        },
+        {
+          "disc": 2,
+          "side": "C",
+          "track_number": 5,
+          "song_id": "sexy-sadie",
+          "title": "Sexy Sadie",
+          "year": 1968,
+          "is_instrumental": false
+        },
+        {
+          "disc": 2,
+          "side": "C",
+          "track_number": 6,
+          "song_id": "helter-skelter",
+          "title": "Helter Skelter",
+          "year": 1968,
+          "is_instrumental": false
+        },
+        {
+          "disc": 2,
+          "side": "C",
+          "track_number": 7,
+          "song_id": "long-long-long",
+          "title": "Long, Long, Long",
+          "year": 1968,
+          "is_instrumental": false
+        },
+        {
+          "disc": 2,
+          "side": "D",
+          "track_number": 1,
+          "song_id": "revolution-1",
+          "title": "Revolution 1",
+          "year": 1968,
+          "is_instrumental": false
+        },
+        {
+          "disc": 2,
+          "side": "D",
+          "track_number": 2,
+          "song_id": "honey-pie",
+          "title": "Honey Pie",
+          "year": 1968,
+          "is_instrumental": false
+        },
+        {
+          "disc": 2,
+          "side": "D",
+          "track_number": 3,
+          "song_id": "savoy-truffle",
+          "title": "Savoy Truffle",
+          "year": 1968,
+          "is_instrumental": false
+        },
+        {
+          "disc": 2,
+          "side": "D",
+          "track_number": 4,
+          "song_id": "cry-baby-cry",
+          "title": "Cry Baby Cry",
+          "year": 1968,
+          "is_instrumental": false
+        },
+        {
+          "disc": 2,
+          "side": "D",
+          "track_number": 5,
+          "song_id": "revolution-9",
+          "title": "Revolution 9",
+          "year": 1968,
+          "is_instrumental": false
+        },
+        {
+          "disc": 2,
+          "side": "D",
+          "track_number": 6,
+          "song_id": "good-night",
+          "title": "Good Night",
+          "year": 1968,
+          "is_instrumental": false
+        }
+      ]
+    },
+    {
+      "id": "yellow-submarine",
+      "title": "Yellow Submarine",
+      "release_date": "1969-01-17",
+      "year": 1969,
+      "catalog_number": "PMC 7070 / PCS 7070",
+      "label": "Apple",
+      "category": "soundtrack-album",
+      "note": "Side A: the Beatles. Side B: George Martin’s orchestral film score (no Beatles vocals).",
+      "side_notes": {
+        "A": "The Beatles",
+        "B": "Original film score — George Martin Orchestra"
+      },
+      "external_ids": {
+        "spotify_album_id": null,
+        "musicbrainz_release_group_id": "8d5f4b07-7e2e-4ffa-ac90-e4772c4d8525"
+      },
+      "tracks": [
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 1,
+          "song_id": "yellow-submarine",
+          "title": "Yellow Submarine",
+          "year": 1969,
+          "origin_note": "Same recording as on Revolver (1966)",
+          "canonical": false,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 2,
+          "song_id": "only-a-northern-song",
+          "title": "Only a Northern Song",
+          "year": 1969,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 3,
+          "song_id": "all-together-now",
+          "title": "All Together Now",
+          "year": 1969,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 4,
+          "song_id": "hey-bulldog",
+          "title": "Hey Bulldog",
+          "year": 1969,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 5,
+          "song_id": "its-all-too-much",
+          "title": "It’s All Too Much",
+          "year": 1969,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 6,
+          "song_id": "all-you-need-is-love",
+          "title": "All You Need Is Love",
+          "year": 1969,
+          "origin_note": "Same recording as on Magical Mystery Tour (1967)",
+          "canonical": false,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 1,
+          "song_id": "pepperland",
+          "title": "Pepperland",
+          "year": 1969,
+          "is_instrumental": true
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 2,
+          "song_id": "sea-of-time",
+          "title": "Sea of Time",
+          "year": 1969,
+          "is_instrumental": true
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 3,
+          "song_id": "sea-of-holes",
+          "title": "Sea of Holes",
+          "year": 1969,
+          "is_instrumental": true
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 4,
+          "song_id": "sea-of-monsters",
+          "title": "Sea of Monsters",
+          "year": 1969,
+          "is_instrumental": true
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 5,
+          "song_id": "march-of-the-meanies",
+          "title": "March of the Meanies",
+          "year": 1969,
+          "is_instrumental": true
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 6,
+          "song_id": "pepperland-laid-waste",
+          "title": "Pepperland Laid Waste",
+          "year": 1969,
+          "is_instrumental": true
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 7,
+          "song_id": "yellow-submarine-in-pepperland",
+          "title": "Yellow Submarine in Pepperland",
+          "year": 1969,
+          "is_instrumental": true
+        }
+      ]
+    },
+    {
+      "id": "abbey-road",
+      "title": "Abbey Road",
+      "release_date": "1969-09-26",
+      "year": 1969,
+      "catalog_number": "PCS 7088",
+      "label": "Apple",
+      "category": "studio-album",
+      "external_ids": {
+        "spotify_album_id": "0ETFjACtuP2ADo6LFhL6HN",
+        "musicbrainz_release_group_id": "9162580e-5df4-32de-80cc-f45a8d8a9b1d"
+      },
+      "tracks": [
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 1,
+          "song_id": "come-together",
+          "title": "Come Together",
+          "year": 1969,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 2,
+          "song_id": "something",
+          "title": "Something",
+          "year": 1969,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 3,
+          "song_id": "maxwells-silver-hammer",
+          "title": "Maxwell’s Silver Hammer",
+          "year": 1969,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 4,
+          "song_id": "oh-darling",
+          "title": "Oh! Darling",
+          "year": 1969,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 5,
+          "song_id": "octopuss-garden",
+          "title": "Octopus’s Garden",
+          "year": 1969,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 6,
+          "song_id": "i-want-you-shes-so-heavy",
+          "title": "I Want You (She’s So Heavy)",
+          "year": 1969,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 1,
+          "song_id": "here-comes-the-sun",
+          "title": "Here Comes the Sun",
+          "year": 1969,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 2,
+          "song_id": "because",
+          "title": "Because",
+          "year": 1969,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 3,
+          "song_id": "you-never-give-me-your-money",
+          "title": "You Never Give Me Your Money",
+          "year": 1969,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 4,
+          "song_id": "sun-king",
+          "title": "Sun King",
+          "year": 1969,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 5,
+          "song_id": "mean-mr-mustard",
+          "title": "Mean Mr. Mustard",
+          "year": 1969,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 6,
+          "song_id": "polythene-pam",
+          "title": "Polythene Pam",
+          "year": 1969,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 7,
+          "song_id": "she-came-in-through-the-bathroom-window",
+          "title": "She Came In Through the Bathroom Window",
+          "year": 1969,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 8,
+          "song_id": "golden-slumbers",
+          "title": "Golden Slumbers",
+          "year": 1969,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 9,
+          "song_id": "carry-that-weight",
+          "title": "Carry That Weight",
+          "year": 1969,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 10,
+          "song_id": "the-end",
+          "title": "The End",
+          "year": 1969,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 11,
+          "song_id": "her-majesty",
+          "title": "Her Majesty",
+          "year": 1969,
+          "is_instrumental": false
+        }
+      ]
+    },
+    {
+      "id": "let-it-be",
+      "title": "Let It Be",
+      "release_date": "1970-05-08",
+      "year": 1970,
+      "catalog_number": "PCS 7096",
+      "label": "Apple",
+      "category": "studio-album",
+      "external_ids": {
+        "spotify_album_id": "0jTGHV5xqHPvEcwL8f6YU5",
+        "musicbrainz_release_group_id": "bff544a7-56e0-3ed6-9e0f-3b676cca9111"
+      },
+      "tracks": [
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 1,
+          "song_id": "two-of-us",
+          "title": "Two of Us",
+          "year": 1970,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 2,
+          "song_id": "dig-a-pony",
+          "title": "Dig a Pony",
+          "year": 1970,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 3,
+          "song_id": "across-the-universe",
+          "title": "Across the Universe",
+          "year": 1970,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 4,
+          "song_id": "i-me-mine",
+          "title": "I Me Mine",
+          "year": 1970,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 5,
+          "song_id": "dig-it",
+          "title": "Dig It",
+          "year": 1970,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 6,
+          "song_id": "let-it-be",
+          "title": "Let It Be",
+          "year": 1970,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "A",
+          "track_number": 7,
+          "song_id": "maggie-mae",
+          "title": "Maggie Mae",
+          "year": 1970,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 1,
+          "song_id": "ive-got-a-feeling",
+          "title": "I’ve Got a Feeling",
+          "year": 1970,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 2,
+          "song_id": "one-after-909",
+          "title": "One After 909",
+          "year": 1970,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 3,
+          "song_id": "the-long-and-winding-road",
+          "title": "The Long and Winding Road",
+          "year": 1970,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 4,
+          "song_id": "for-you-blue",
+          "title": "For You Blue",
+          "year": 1970,
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": "B",
+          "track_number": 5,
+          "song_id": "get-back",
+          "title": "Get Back",
+          "year": 1970,
+          "is_instrumental": false
+        }
+      ]
+    },
+    {
+      "id": "past-masters-1",
+      "title": "Past Masters, Volume One",
+      "release_date": "1988-03-07",
+      "year": 1988,
+      "era_label": "Non-album singles & EP tracks, 1962–1965",
+      "catalog_number": "BPM 1 / CDP 7 90043 2",
+      "label": "Parlophone",
+      "category": "singles-compilation",
+      "external_ids": {
+        "spotify_album_id": null,
+        "musicbrainz_release_group_id": "1e5fc38e-f11b-39ca-b8aa-04132962ec15"
+      },
+      "tracks": [
+        {
+          "disc": 1,
+          "side": null,
+          "track_number": 1,
+          "song_id": "love-me-do-original-single",
+          "title": "Love Me Do",
+          "year": 1962,
+          "origin_note": "Original single version with Ringo on drums, Oct 1962",
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": null,
+          "track_number": 2,
+          "song_id": "from-me-to-you",
+          "title": "From Me to You",
+          "year": 1963,
+          "origin_note": "Single A-side, Apr 1963",
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": null,
+          "track_number": 3,
+          "song_id": "thank-you-girl",
+          "title": "Thank You Girl",
+          "year": 1963,
+          "origin_note": "Single B-side, Apr 1963",
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": null,
+          "track_number": 4,
+          "song_id": "she-loves-you",
+          "title": "She Loves You",
+          "year": 1963,
+          "origin_note": "Single A-side, Aug 1963",
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": null,
+          "track_number": 5,
+          "song_id": "ill-get-you",
+          "title": "I’ll Get You",
+          "year": 1963,
+          "origin_note": "Single B-side, Aug 1963",
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": null,
+          "track_number": 6,
+          "song_id": "i-want-to-hold-your-hand",
+          "title": "I Want to Hold Your Hand",
+          "year": 1963,
+          "origin_note": "Single A-side, Nov 1963",
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": null,
+          "track_number": 7,
+          "song_id": "this-boy",
+          "title": "This Boy",
+          "year": 1963,
+          "origin_note": "Single B-side, Nov 1963",
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": null,
+          "track_number": 8,
+          "song_id": "komm-gib-mir-deine-hand",
+          "title": "Komm, gib mir deine Hand",
+          "year": 1964,
+          "origin_note": "German-language single, 1964",
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": null,
+          "track_number": 9,
+          "song_id": "sie-liebt-dich",
+          "title": "Sie liebt dich",
+          "year": 1964,
+          "origin_note": "German-language single, 1964",
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": null,
+          "track_number": 10,
+          "song_id": "long-tall-sally",
+          "title": "Long Tall Sally",
+          "year": 1964,
+          "origin_note": "Long Tall Sally EP, Jun 1964",
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": null,
+          "track_number": 11,
+          "song_id": "i-call-your-name",
+          "title": "I Call Your Name",
+          "year": 1964,
+          "origin_note": "Long Tall Sally EP, Jun 1964",
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": null,
+          "track_number": 12,
+          "song_id": "slow-down",
+          "title": "Slow Down",
+          "year": 1964,
+          "origin_note": "Long Tall Sally EP, Jun 1964",
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": null,
+          "track_number": 13,
+          "song_id": "matchbox",
+          "title": "Matchbox",
+          "year": 1964,
+          "origin_note": "Long Tall Sally EP, Jun 1964",
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": null,
+          "track_number": 14,
+          "song_id": "i-feel-fine",
+          "title": "I Feel Fine",
+          "year": 1964,
+          "origin_note": "Single A-side, Nov 1964",
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": null,
+          "track_number": 15,
+          "song_id": "shes-a-woman",
+          "title": "She’s a Woman",
+          "year": 1964,
+          "origin_note": "Single B-side, Nov 1964",
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": null,
+          "track_number": 16,
+          "song_id": "bad-boy",
+          "title": "Bad Boy",
+          "year": 1965,
+          "origin_note": "US Beatles VI (1965); UK on A Collection of Beatles Oldies (1966)",
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": null,
+          "track_number": 17,
+          "song_id": "yes-it-is",
+          "title": "Yes It Is",
+          "year": 1965,
+          "origin_note": "Single B-side to ‘Ticket to Ride’, Apr 1965",
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": null,
+          "track_number": 18,
+          "song_id": "im-down",
+          "title": "I’m Down",
+          "year": 1965,
+          "origin_note": "Single B-side to ‘Help!’, Jul 1965",
+          "is_instrumental": false
+        }
+      ]
+    },
+    {
+      "id": "past-masters-2",
+      "title": "Past Masters, Volume Two",
+      "release_date": "1988-03-07",
+      "year": 1988,
+      "era_label": "Non-album singles, 1965–1970",
+      "catalog_number": "BPM 2 / CDP 7 90044 2",
+      "label": "Parlophone",
+      "category": "singles-compilation",
+      "external_ids": {
+        "spotify_album_id": null,
+        "musicbrainz_release_group_id": "73c61a5d-9623-3d00-afbf-b3c6dc5e8b92"
+      },
+      "tracks": [
+        {
+          "disc": 1,
+          "side": null,
+          "track_number": 1,
+          "song_id": "day-tripper",
+          "title": "Day Tripper",
+          "year": 1965,
+          "origin_note": "Double A-side single, Dec 1965",
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": null,
+          "track_number": 2,
+          "song_id": "we-can-work-it-out",
+          "title": "We Can Work It Out",
+          "year": 1965,
+          "origin_note": "Double A-side single, Dec 1965",
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": null,
+          "track_number": 3,
+          "song_id": "paperback-writer",
+          "title": "Paperback Writer",
+          "year": 1966,
+          "origin_note": "Single A-side, Jun 1966",
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": null,
+          "track_number": 4,
+          "song_id": "rain",
+          "title": "Rain",
+          "year": 1966,
+          "origin_note": "Single B-side, Jun 1966",
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": null,
+          "track_number": 5,
+          "song_id": "lady-madonna",
+          "title": "Lady Madonna",
+          "year": 1968,
+          "origin_note": "Single A-side, Mar 1968",
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": null,
+          "track_number": 6,
+          "song_id": "the-inner-light",
+          "title": "The Inner Light",
+          "year": 1968,
+          "origin_note": "Single B-side, Mar 1968",
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": null,
+          "track_number": 7,
+          "song_id": "hey-jude",
+          "title": "Hey Jude",
+          "year": 1968,
+          "origin_note": "Single A-side, Aug 1968",
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": null,
+          "track_number": 8,
+          "song_id": "revolution",
+          "title": "Revolution",
+          "year": 1968,
+          "origin_note": "Single B-side, Aug 1968 (fast version; distinct from ‘Revolution 1’)",
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": null,
+          "track_number": 9,
+          "song_id": "get-back-single",
+          "title": "Get Back",
+          "year": 1969,
+          "origin_note": "Single version, Apr 1969",
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": null,
+          "track_number": 10,
+          "song_id": "dont-let-me-down",
+          "title": "Don’t Let Me Down",
+          "year": 1969,
+          "origin_note": "Single B-side, Apr 1969",
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": null,
+          "track_number": 11,
+          "song_id": "the-ballad-of-john-and-yoko",
+          "title": "The Ballad of John and Yoko",
+          "year": 1969,
+          "origin_note": "Single A-side, May 1969",
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": null,
+          "track_number": 12,
+          "song_id": "old-brown-shoe",
+          "title": "Old Brown Shoe",
+          "year": 1969,
+          "origin_note": "Single B-side, May 1969",
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": null,
+          "track_number": 13,
+          "song_id": "across-the-universe-wildlife",
+          "title": "Across the Universe",
+          "year": 1969,
+          "origin_note": "Wildlife version, from ‘No One’s Gonna Change Our World’, Dec 1969",
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": null,
+          "track_number": 14,
+          "song_id": "let-it-be-single",
+          "title": "Let It Be",
+          "year": 1970,
+          "origin_note": "Single version, Mar 1970",
+          "is_instrumental": false
+        },
+        {
+          "disc": 1,
+          "side": null,
+          "track_number": 15,
+          "song_id": "you-know-my-name-look-up-the-number",
+          "title": "You Know My Name (Look Up the Number)",
+          "year": 1970,
+          "origin_note": "Single B-side to ‘Let It Be’, Mar 1970",
+          "is_instrumental": false
+        }
+      ]
+    }
+  ]
+}

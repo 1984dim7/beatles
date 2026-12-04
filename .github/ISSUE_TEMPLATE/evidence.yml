@@ -1,35 +1,78 @@
 name: 根拠を出す / Submit evidence
-description: あるパートを誰が歌っているかの根拠（文献・耳・モデル出力）を出す
+description: あるパートを誰が歌っているかの根拠（文献・セッション記録・耳・モデル出力）を出す / Evidence for who sings a part
 title: "[evidence] 曲名 / セクション / パート"
 labels: ["evidence"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        サイトの「根拠を出す」ボタンから来た場合、曲・セクション・時刻・パートは入力済みです。音声ファイルや歌詞の全文は貼らないでください（時刻で場所を示してください）。
+        If you came from a "Submit evidence" button, song, section, time and part are already filled in. Please do not attach audio or paste full lyrics — point to a time instead.
   - type: input
     id: song
     attributes:
       label: 曲 / Song
-      placeholder: "If I Fell"
+      description: 曲名と id（サイトの URL の songs/<id>/ の部分） / Title and id from the page URL
+      placeholder: "If I Fell (if-i-fell)"
     validations:
       required: true
   - type: input
-    id: where
+    id: section
     attributes:
-      label: セクションと時刻 / Section and time
-      description: どの音源（オリジナル・ステレオ、モノ、リミックスなど）の何秒か
-      placeholder: "Verse 1, 0:08–0:31, stereo original"
+      label: セクション / Section
+      placeholder: "Verse 1 (#sec-verse-1)"
     validations:
       required: true
   - type: input
+    id: time
+    attributes:
+      label: 時刻 / Time
+      description: 下で選んだ音源での時刻 / Time in the mix chosen below
+      placeholder: "0:08–0:31"
+    validations:
+      required: true
+  - type: dropdown
+    id: mix
+    attributes:
+      label: 音源 / Mix
+      description: ミックスによって秒数も声の聞こえ方も違います / Timings and balance differ between mixes
+      options:
+        - stereo-original
+        - mono-original
+        - 2009-stereo-remaster
+        - 2009-mono-remaster
+        - 2017-plus-remix
+        - 2022-plus-mal-remix
+        - other
+    validations:
+      required: true
+  - type: dropdown
     id: part
     attributes:
       label: パート / Part
-      placeholder: "upper harmony"
+      options:
+        - lead
+        - upper-harmony
+        - middle-harmony
+        - lower-harmony
+        - double-track
+        - backing
+        - ad-lib
+        - spoken
+        - other
     validations:
       required: true
   - type: dropdown
     id: member
     attributes:
       label: 誰だと思うか / Who
-      options: [John, Paul, George, Ringo, 複数 / multiple, わからない / unsure]
+      options:
+        - John
+        - Paul
+        - George
+        - Ringo
+        - 複数人のユニゾン / multi-singer unison
+        - わからない / unsure
     validations:
       required: true
   - type: dropdown
@@ -47,6 +90,6 @@ body:
     id: detail
     attributes:
       label: 根拠 / Evidence
-      description: 書名と版とページ、URL、聴きどころの説明、モデル名と設定など。音声ファイルは貼らないでください。
+      description: 書名と版とページ、URL、聴きどころの説明、モデル名と設定など / Book, edition and page; URL; what to listen for; model name and settings
     validations:
       required: true

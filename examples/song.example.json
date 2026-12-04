@@ -3,40 +3,81 @@
   "id": "example-song",
   "title": "Example Song（書き方の見本。実在の曲ではありません）",
   "album": "Example Album",
+  "album_id": "example-album",
+  "side": "A",
+  "track_number": 3,
   "year": 1965,
-  "notes": "data/songs/<id>.json にこの形で置き、data/index.json に id を足す。",
+  "recording_dates": ["1965-02-16"],
+  "studio": "EMI Studios, Studio Two",
+  "duration_sec": 142.6,
+  "provenance": {
+    "audio_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "sample_rate_hz": 44100,
+    "source_mix": "2009-stereo-remaster",
+    "breaker_version": "v0.1"
+  },
+  "notes": "data/songs/<id>.json にこの形で置き、data/index.json に id を足す。id は data/albums.json の song_id と同じにする。歌詞は載せない。",
   "sections": [
     {
+      "id": "verse-1",
       "name": "Verse 1",
       "start": 8.2,
       "end": 31.5,
-      "source_mix": "stereo-original",
+      "start_sample": 361620,
+      "end_sample": 1389150,
+      "source_mix": "2009-stereo-remaster",
       "parts": [
         {
+          "id": "lead",
           "role": "lead",
+          "vocal_mode": "double-tracked",
           "probabilities": { "john": 0.25, "paul": 0.25, "george": 0.25, "ringo": 0.25 },
           "status": "open",
           "evidence": []
         },
         {
+          "id": "upper-harmony",
           "role": "upper-harmony",
+          "voice_id": "v2",
+          "vocal_mode": "single",
+          "pitch_range": "E4–A4",
           "probabilities": { "john": 0.1, "paul": 0.75, "george": 0.15, "ringo": 0 },
           "status": "leaning",
           "evidence": [
             {
+              "id": "model-v0-1",
+              "created_at": "2026-12-01",
               "kind": "model",
               "summary": "分離した上声部の話者埋め込みが、ソロ曲から作った Paul の参照に最も近い",
               "supports": "paul",
               "weight": 0.6,
+              "scores": { "john": 0.21, "paul": 0.64, "george": 0.13, "ringo": 0.02 },
+              "model_meta": {
+                "engine": "Breaker",
+                "version": "v0.1",
+                "speaker_model": "speaker-embedding-model",
+                "reference_set": "refs-v0.1",
+                "si_sdr_db": 9.4
+              },
               "source": "model-name v0.1 / 参照セット v0.1",
               "contributor": "github-username"
             },
             {
+              "id": "doc-book",
               "kind": "documentary",
               "summary": "書籍にこのパートは Paul との記述がある",
               "supports": "paul",
               "weight": 0.5,
               "source": "書名, 版, ページ",
+              "source_url": "https://example.com/book",
+              "contributor": "github-username"
+            },
+            {
+              "id": "ear-unison",
+              "kind": "listening",
+              "summary": "サビ頭の2小節は John と Paul のユニゾンに聞こえる",
+              "supports": ["john", "paul"],
+              "weight": 0.2,
               "contributor": "github-username"
             }
           ]
