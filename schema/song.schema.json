@@ -1,0 +1,92 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://dim7.jp/beatles/schema/song.schema.json",
+  "title": "Song vocal attribution",
+  "description": "1曲ぶんの「どのパートを誰が歌っているか」の推定と、その根拠。",
+  "type": "object",
+  "required": ["id", "title", "album", "year", "sections"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "ファイル名と同じスラッグ。例: if-i-fell"
+    },
+    "title": { "type": "string" },
+    "album": { "type": "string" },
+    "year": { "type": "integer", "minimum": 1958, "maximum": 1970 },
+    "notes": { "type": "string" },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/section" }
+    }
+  },
+  "definitions": {
+    "member": { "enum": ["john", "paul", "george", "ringo"] },
+    "section": {
+      "type": "object",
+      "required": ["name", "start", "end", "parts"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "description": "例: Verse 1, Bridge" },
+        "start": { "type": "number", "minimum": 0, "description": "秒（オリジナル・ステレオ/モノのどちらかを source_mix で明記）" },
+        "end": { "type": "number", "minimum": 0 },
+        "source_mix": { "enum": ["stereo-original", "mono-original", "2009-remaster", "2017-plus-remix", "other"] },
+        "parts": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/part" }
+        }
+      }
+    },
+    "part": {
+      "type": "object",
+      "required": ["role", "probabilities", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "type": "string",
+          "description": "例: lead, upper-harmony, lower-harmony, double-track, backing"
+        },
+        "probabilities": {
+          "type": "object",
+          "description": "誰が歌っているかの確率。合計1。根拠が無いうちは 0.25 ずつ。",
+          "required": ["john", "paul", "george", "ringo"],
+          "additionalProperties": false,
+          "properties": {
+            "john": { "type": "number", "minimum": 0, "maximum": 1 },
+            "paul": { "type": "number", "minimum": 0, "maximum": 1 },
+            "george": { "type": "number", "minimum": 0, "maximum": 1 },
+            "ringo": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
+        "status": {
+          "enum": ["open", "leaning", "consensus", "disputed"],
+          "description": "open=未検証 / leaning=傾いている / consensus=根拠が揃っている / disputed=根拠同士が矛盾"
+        },
+        "evidence": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/evidence" }
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["kind", "summary"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": ["model", "documentary", "listening", "session-record"],
+          "description": "model=分離+機械学習の出力 / documentary=書籍・インタビュー / listening=耳による分析 / session-record=セッション記録"
+        },
+        "summary": { "type": "string" },
+        "supports": { "$ref": "#/definitions/member" },
+        "weight": { "type": "number", "minimum": 0, "maximum": 1 },
+        "source": { "type": "string", "description": "書名とページ、URL、モデル名とバージョンなど" },
+        "contributor": { "type": "string", "description": "GitHub ユーザー名" }
+      }
+    }
+  }
+}

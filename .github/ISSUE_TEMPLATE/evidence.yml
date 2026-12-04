@@ -1,0 +1,52 @@
+name: 根拠を出す / Submit evidence
+description: あるパートを誰が歌っているかの根拠（文献・耳・モデル出力）を出す
+title: "[evidence] 曲名 / セクション / パート"
+labels: ["evidence"]
+body:
+  - type: input
+    id: song
+    attributes:
+      label: 曲 / Song
+      placeholder: "If I Fell"
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: セクションと時刻 / Section and time
+      description: どの音源（オリジナル・ステレオ、モノ、リミックスなど）の何秒か
+      placeholder: "Verse 1, 0:08–0:31, stereo original"
+    validations:
+      required: true
+  - type: input
+    id: part
+    attributes:
+      label: パート / Part
+      placeholder: "upper harmony"
+    validations:
+      required: true
+  - type: dropdown
+    id: member
+    attributes:
+      label: 誰だと思うか / Who
+      options: [John, Paul, George, Ringo, 複数 / multiple, わからない / unsure]
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 根拠の種類 / Kind of evidence
+      options:
+        - 文献・インタビュー / documentary
+        - セッション記録 / session record
+        - 耳による分析 / listening
+        - 分離・モデルの出力 / model output
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 根拠 / Evidence
+      description: 書名と版とページ、URL、聴きどころの説明、モデル名と設定など。音声ファイルは貼らないでください。
+    validations:
+      required: true

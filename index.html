@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>結局誰が歌ってるの？ — Beatles Vocal Attribution | dim7.jp</title>
+  <meta name="description" content="ビートルズの各パートを誰が歌っているのか。音源分離と機械学習、文献、耳の分析を合わせて確率で検証する公開プロジェクト。">
+  <meta property="og:title" content="結局誰が歌ってるの？ — Beatles Vocal Attribution">
+  <meta property="og:description" content="ビートルズの各パートを誰が歌っているのかを、確率で検証する公開プロジェクト。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dim7.jp/beatles/">
+  <link rel="canonical" href="https://dim7.jp/beatles/">
+  <link rel="icon" href="/images/favicon_xp.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="masthead">
+    <p class="kicker"><a href="/">dim7.jp</a> / beatles</p>
+    <h1>結局誰が歌ってるの？</h1>
+    <p class="dek">ビートルズの曲で、どのパートを誰が歌っているのか。はっきりしない箇所は多い。ここでは音源分離と機械学習、文献、耳の分析を根拠として並べ、確率として公開する。</p>
+    <ul class="legend" aria-label="凡例">
+      <li><span class="swatch john"></span>John</li>
+      <li><span class="swatch paul"></span>Paul</li>
+      <li><span class="swatch george"></span>George</li>
+      <li><span class="swatch ringo"></span>Ringo</li>
+    </ul>
+  </header>
+
+  <main>
+    <section id="songs" aria-live="polite">
+      <p class="loading">読み込み中…</p>
+    </section>
+
+    <section class="how">
+      <h2>参加のしかた</h2>
+      <ol>
+        <li>根拠（書籍のページ、セッション記録、聴きどころ、モデルの出力）があれば <a href="https://github.com/1984dim7/beatles/issues/new?template=evidence.yml">Issue で出す</a>。</li>
+        <li>データを直接直すなら <code>data/songs/</code> の JSON を編集して Pull Request を送る。書き方は <a href="https://github.com/1984dim7/beatles/blob/main/CONTRIBUTING.md">CONTRIBUTING</a>。</li>
+        <li>確率の出し方は <a href="https://github.com/1984dim7/beatles/blob/main/METHODOLOGY.md">METHODOLOGY</a> にまとめている。異論も Issue へ。</li>
+      </ol>
+      <p class="note">音源や分離したステムはこのサイトにもリポジトリにも置かない。公開するのは推定と根拠だけ。</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>MusicBlueprint / <a href="/">dim7.jp</a> · <a href="https://github.com/1984dim7/beatles">GitHub</a></p>
+  </footer>
+
+  <script src="assets/app.js" type="module"></script>
+</body>
+</html>

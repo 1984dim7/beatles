@@ -1,0 +1,15 @@
+# 音源・分離ステムはリポジトリに入れない（著作権）。解析は手元か Breaker 側で。
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.aif
+*.aiff
+*.ogg
+*.opus
+stems/
+audio/
+
+.DS_Store
+node_modules/

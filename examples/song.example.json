@@ -1,0 +1,47 @@
+{
+  "$schema": "../schema/song.schema.json",
+  "id": "example-song",
+  "title": "Example Song（書き方の見本。実在の曲ではありません）",
+  "album": "Example Album",
+  "year": 1965,
+  "notes": "data/songs/<id>.json にこの形で置き、data/index.json に id を足す。",
+  "sections": [
+    {
+      "name": "Verse 1",
+      "start": 8.2,
+      "end": 31.5,
+      "source_mix": "stereo-original",
+      "parts": [
+        {
+          "role": "lead",
+          "probabilities": { "john": 0.25, "paul": 0.25, "george": 0.25, "ringo": 0.25 },
+          "status": "open",
+          "evidence": []
+        },
+        {
+          "role": "upper-harmony",
+          "probabilities": { "john": 0.1, "paul": 0.75, "george": 0.15, "ringo": 0 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "kind": "model",
+              "summary": "分離した上声部の話者埋め込みが、ソロ曲から作った Paul の参照に最も近い",
+              "supports": "paul",
+              "weight": 0.6,
+              "source": "model-name v0.1 / 参照セット v0.1",
+              "contributor": "github-username"
+            },
+            {
+              "kind": "documentary",
+              "summary": "書籍にこのパートは Paul との記述がある",
+              "supports": "paul",
+              "weight": 0.5,
+              "source": "書名, 版, ページ",
+              "contributor": "github-username"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
