@@ -16,10 +16,12 @@ export const ERAS = [
   { id: "era-1967", label: "1967–1968", years: [1967, 1968] },
   { id: "era-1969", label: "1969–1970", years: [1969, 1970] },
   { id: "era-pm", label: "Past Masters", sub: "1962–1970 singles & EP tracks", categories: ["singles-compilation"] },
+  { id: "era-other", label: "Other", sub: "Anthology, BBC sessions & later singles", categories: ["other"] },
 ];
 
 export function eraOf(album) {
-  if (album.category === "singles-compilation") return "era-pm";
+  const byCategory = ERAS.find((e) => e.categories?.includes(album.category));
+  if (byCategory) return byCategory.id;
   return ERAS.find((e) => e.years?.includes(album.year)).id;
 }
 
@@ -50,7 +52,7 @@ export function loadCatalogue(root, { withExample = false } = {}) {
     example = { id: data.id, title: data.title, appearances: [], home: null, data, summary: summarize(data), isExample: true };
   }
   const stats = {
-    releases: albums.length,
+    releases: albums.filter((a) => a.category !== "other").length,
     tracks: albums.reduce((n, a) => n + a.tracks.length, 0),
     songs: [...songs.values()].filter((s) => !s.home.track.is_instrumental).length,
     charted: [...songs.values()].filter((s) => s.data).length,
@@ -108,7 +110,9 @@ const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "
 const MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 export const monthYear = (iso) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
 export const longDate = (iso) => `${Number(iso.slice(8, 10))} ${MONTHS_LONG[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
-export const catalogueShort = (album) => album.catalog_number.split("/")[0].trim();
+export const catalogueShort = (album) => album.catalog_number?.split("/")[0].trim() ?? "";
+// Year or span shown for a release: the "other" group has no single release date.
+export const albumYear = (album) => album.year ?? album.era_label ?? "";
 export const pad2 = (n) => String(n).padStart(2, "0");
 
 export function clock(sec) {
@@ -123,6 +127,7 @@ export function percent(p) {
 }
 
 export function positionLabel(track) {
+  if (track.group) return `${track.group} · ${pad2(track.track_number)}`;
   if (track.side) return `Side ${track.side} · ${pad2(track.track_number)}`;
   return `CD · ${pad2(track.track_number)}`;
 }

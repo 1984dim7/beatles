@@ -17,7 +17,7 @@ Which Beatle sings which part? This is an open, data-driven attempt to answer th
 
 | パス | 中身 |
 |---|---|
-| `data/albums.json` | ディスコグラフィ: 15リリース・226トラック（UK オリジナル LP 12作、*Magical Mystery Tour*、*Past Masters* Vol. 1・2）。Side ごとの曲順と外部 ID（Spotify / MusicBrainz）を持つ。画像は持たない |
+| `data/albums.json` | ディスコグラフィ: 15リリース・226トラック（UK オリジナル LP 12作、*Magical Mystery Tour*、*Past Masters* Vol. 1・2）と、どれにも入っていない68曲をまとめた「Other Recordings」（*Anthology* 1–3、BBC 音源、1995年以降のシングル。出典は `sources` に MusicBrainz ID で記録）。Side ごとの曲順と外部 ID（Spotify / MusicBrainz）を持つ。画像は持たない |
 | `data/index.json` | 解析を公開している曲の id 一覧 |
 | `data/songs/<id>.json` | 1曲ぶんの推定と根拠。`<id>` は `albums.json` の `song_id` |
 | `schema/*.schema.json` | データの形式 |

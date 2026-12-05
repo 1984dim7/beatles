@@ -7,7 +7,7 @@
 import { mkdirSync, rmSync, writeFileSync, readFileSync, cpSync, existsSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadCatalogue, SITE } from "../src/lib/data.mjs";
+import { loadCatalogue, albumYear, SITE } from "../src/lib/data.mjs";
 import { html } from "../src/lib/html.mjs";
 import { page } from "../src/templates/layout.mjs";
 import { discography } from "../src/templates/discography.mjs";
@@ -124,8 +124,8 @@ for (const album of cat.albums) {
     page({
       prefix,
       path: `albums/${album.id}/`,
-      title: `${album.title} (${album.year}) — Beatles Vocal Attribution`,
-      description: `${album.title} (${album.catalog_number}) — vocal attribution probabilities and cited evidence across ${album.tracks.length} tracks (${charted} charted).`,
+      title: `${album.title} (${albumYear(album)}) — Beatles Vocal Attribution`,
+      description: `${album.title}${album.catalog_number ? ` (${album.catalog_number})` : ""} — vocal attribution probabilities and cited evidence across ${album.tracks.length} tracks (${charted} charted).`,
       ogImage: `og/albums/${album.id}.png`,
       body: albumPage(album, cat, prefix, covers.get(album.id)),
       bodyClass: "page-album",

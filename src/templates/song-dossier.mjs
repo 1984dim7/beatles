@@ -125,8 +125,8 @@ function provenanceSection(song, prefix) {
 
   if (home) {
     items.push({
-      label: "Album",
-      value: html`<a href="${prefix}albums/${home.album.id}/">${home.album.title}</a> <span class="mono provenance__muted">${home.album.catalog_number}</span>`,
+      label: home.album.category === "other" ? "Listed under" : "Album",
+      value: html`<a href="${prefix}albums/${home.album.id}/">${home.album.title}</a>${home.album.catalog_number ? html` <span class="mono provenance__muted">${home.album.catalog_number}</span>` : ""}`,
     });
     items.push({
       label: "Position",

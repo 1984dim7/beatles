@@ -80,7 +80,7 @@ export function songCard(song) {
   const { size, lines } = fitTitle(song.title);
   const titleY = lines.length === 1 ? 248 : 212;
   const meta = home
-    ? `${home.album.title} · ${catalogueShort(home.album)} · ${positionLabel(home.track)} · ${home.track.year}`
+    ? [home.album.title, catalogueShort(home.album), positionLabel(home.track), home.track.year].filter(Boolean).join(" · ")
     : "Song Analysis";
   let body = `<text x="72" y="152" font-family="${SANS}" font-size="19" fill="${C.muted}">${esc(meta)}</text>`;
   body += lines
@@ -111,7 +111,10 @@ export function songCard(song) {
 export function albumCard(album, chartedCount) {
   const { size, lines } = fitTitle(album.title);
   const titleY = lines.length === 1 ? 266 : 228;
-  let body = `<text x="72" y="152" font-family="${SANS}" font-size="19" fill="${C.muted}">${esc(`${album.catalog_number} · ${album.label} · ${monthYear(album.release_date)}`)}</text>`;
+  const meta = album.release_date
+    ? `${album.catalog_number} · ${album.label} · ${monthYear(album.release_date)}`
+    : `${album.era_label} · Anthology, BBC sessions & later singles`;
+  let body = `<text x="72" y="152" font-family="${SANS}" font-size="19" fill="${C.muted}">${esc(meta)}</text>`;
   body += lines
     .map((l, i) => `<text x="70" y="${titleY + i * size * 1.1}" font-family="${SERIF}" font-weight="600" font-size="${size}" fill="${C.ink}">${esc(l)}</text>`)
     .join("");

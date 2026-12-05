@@ -656,6 +656,13 @@ html:not(.js) .sleeve__img { opacity: 1; }
   font-size: 0.95rem;
   color: var(--ink-secondary);
 }
+.album-hero__sources {
+  margin: 0.6rem 0 0;
+  max-width: 42rem;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+.album-hero__sources a { color: var(--ink-secondary); }
 .album-hero__progress {
   margin: 0.85rem 0 0;
   font-size: 0.82rem;

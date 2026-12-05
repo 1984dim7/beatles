@@ -161,20 +161,27 @@ let trackCount = 0;
 if (albumsOk) {
   const albumIds = new Set();
   let prevDate = "";
+  let otherSeen = false;
   for (const album of albumsDoc.albums) {
     const at = `albums.json / ${album.id}`;
     if (albumIds.has(album.id)) fail(`${at}: album id が重複`);
     albumIds.add(album.id);
-    if (album.release_date < prevDate) fail(`${at}: release_date が時系列順でない`);
-    prevDate = album.release_date;
-    if (Number(album.release_date.slice(0, 4)) !== album.year) fail(`${at}: year と release_date の年が違う`);
+    const isOther = album.category === "other";
+    if (otherSeen) fail(`${at}: category "other" の後に盤がある（other は1件だけ、最後に置く）`);
+    otherSeen ||= isOther;
+    if (!isOther) {
+      if (album.release_date < prevDate) fail(`${at}: release_date が時系列順でない`);
+      prevDate = album.release_date;
+      if (Number(album.release_date.slice(0, 4)) !== album.year) fail(`${at}: year と release_date の年が違う`);
+    }
+    if (isOther !== album.tracks.every((t) => t.group)) fail(`${at}: group は other の全曲にだけ付ける`);
     const seen = new Set();
     const counters = new Map();
     for (const t of album.tracks) {
       trackCount++;
-      const key = `${t.disc}/${t.side ?? "-"}`;
+      const key = `${t.disc}/${t.side ?? "-"}/${t.group ?? ""}`;
       const expect = (counters.get(key) ?? 0) + 1;
-      if (t.track_number !== expect) fail(`${at}: disc ${t.disc} side ${t.side ?? "-"} の曲番号が ${expect} のはずが ${t.track_number}`);
+      if (t.track_number !== expect) fail(`${at}: disc ${t.disc} side ${t.side ?? "-"}${t.group ? ` group "${t.group}"` : ""} の曲番号が ${expect} のはずが ${t.track_number}`);
       counters.set(key, t.track_number);
       if (seen.has(t.song_id)) fail(`${at}: 同じ song_id "${t.song_id}" が2回`);
       seen.add(t.song_id);
