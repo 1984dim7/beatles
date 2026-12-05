@@ -1,0 +1,52 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "all-you-need-is-love",
+  "title": "All You Need Is Love",
+  "album": "Magical Mystery Tour",
+  "album_id": "magical-mystery-tour",
+  "disc": 1,
+  "side": "B",
+  "track_number": 5,
+  "year": 1967,
+  "notes": "Who sings the quoted She Loves You refrain in the fade rests on community sources. Lewisohn’s note that the quote was an off-the-cuff idea says who thought of it, not who sang it. Compiled from a literature survey on 4 December 2026. Times are approximate (2009 stereo remaster, about ±5 s) and have not been measured against the audio.",
+  "sections": [
+    {
+      "id": "fade",
+      "name": "Fade-out",
+      "time_basis": "approximate",
+      "start": 200,
+      "end": 230,
+      "source_mix": "2009-stereo-remaster",
+      "parts": [
+        {
+          "id": "quoted-refrain",
+          "role": "quoted refrain",
+          "probabilities": { "john": 0.279, "paul": 0.515, "george": 0.103, "ringo": 0.103 },
+          "status": "disputed",
+          "evidence": [
+            {
+              "id": "wgo-paul",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The What Goes On anomalies list concludes it is Paul: the same soft voice heard just before.",
+              "supports": "paul",
+              "source": "Mike Brown, What Goes On — Anomalies: All You Need Is Love",
+              "source_url": "https://wgo.signal11.org.uk/html/extras/aynil.htm"
+            },
+            {
+              "id": "rmb-john",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "community",
+              "summary": "A 1993 newsgroup post argues John from the Our World broadcast footage, where he appears to sing it, while conceding that it sounds like Paul.",
+              "supports": "john",
+              "source": "rec.music.beatles newsgroup (1993), as cited by What Goes On",
+              "source_url": "https://wgo.signal11.org.uk/html/extras/aynil.htm"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

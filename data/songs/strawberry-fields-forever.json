@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "strawberry-fields-forever",
+  "title": "Strawberry Fields Forever",
+  "album": "Magical Mystery Tour",
+  "album_id": "magical-mystery-tour",
+  "disc": 1,
+  "side": "B",
+  "track_number": 2,
+  "year": 1967,
+  "notes": "Not a John-or-Paul question: the released track joins take 7 (up to about 0:55–1:00) to take 26, recorded faster in a higher key and slowed down to match, so the voice thickens after the edit. Use take 7 only and do not cross the edit; ADT is also present. Compiled from a literature survey on 4 December 2026. Times are approximate (2009 stereo remaster, about ±5 s) and have not been measured against the audio.",
+  "sections": [
+    {
+      "id": "verse-1",
+      "name": "Verse 1 (take 7)",
+      "time_basis": "approximate",
+      "start": 10,
+      "end": 55,
+      "source_mix": "2009-stereo-remaster",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "vocal_mode": "double-tracked",
+          "probabilities": { "john": 0.988, "paul": 0.004, "george": 0.004, "ringo": 0.004 },
+          "status": "consensus",
+          "evidence": [
+            {
+              "id": "lewisohn-john",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Lewisohn documents John’s lead on take 7 and take 26 and the varispeed join.",
+              "supports": "john",
+              "source": "Mark Lewisohn, The Beatles Recording Sessions (1988)"
+            },
+            {
+              "id": "brennan-john",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Brennan’s take-by-take analysis reaches the same account.",
+              "supports": "john",
+              "source": "Joseph Brennan, “Strawberry Fields Forever: Putting Together the Pieces” (columbia.edu/~brennan)"
+            },
+            {
+              "id": "beatles-bible-personnel",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible personnel list credits the lead vocal to John.",
+              "supports": "john",
+              "source": "The Beatles Bible, song pages (personnel)",
+              "source_url": "https://www.beatlesbible.com/songs/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

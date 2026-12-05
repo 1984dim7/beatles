@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "good-night",
+  "title": "Good Night",
+  "album": "The Beatles (White Album)",
+  "album_id": "the-beatles",
+  "disc": 2,
+  "side": "D",
+  "track_number": 6,
+  "year": 1968,
+  "notes": "Ringo sings alone, but George Martin’s orchestral and choral arrangement makes it a poor separation sample. Listed for completeness. Compiled from a literature survey on 4 December 2026. Times are approximate (2009 stereo remaster, about ±5 s) and have not been measured against the audio.",
+  "sections": [
+    {
+      "id": "verse-1",
+      "name": "Verse 1",
+      "time_basis": "approximate",
+      "start": 10,
+      "end": 50,
+      "source_mix": "2009-stereo-remaster",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "probabilities": { "john": 0.019, "paul": 0.018, "george": 0.018, "ringo": 0.945 },
+          "status": "consensus",
+          "evidence": [
+            {
+              "id": "macdonald-personnel",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "MacDonald’s personnel lists Ringo as the lead vocalist.",
+              "supports": "ringo",
+              "source": "Ian MacDonald, Revolution in the Head (1994; rev. 2005), personnel"
+            },
+            {
+              "id": "beatles-bible-personnel",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible personnel list credits the lead vocal to Ringo.",
+              "supports": "ringo",
+              "source": "The Beatles Bible, song pages (personnel)",
+              "source_url": "https://www.beatlesbible.com/songs/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

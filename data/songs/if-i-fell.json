@@ -1,0 +1,78 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "if-i-fell",
+  "title": "If I Fell",
+  "album": "A Hard Day’s Night",
+  "album_id": "a-hard-days-night",
+  "disc": 1,
+  "side": "A",
+  "track_number": 3,
+  "year": 1964,
+  "notes": "Who sings which line is settled; the open question is which line is the melody. On John’s acoustic demo the higher line was the tune, apparently handed to Paul because it sat too high for John. The intro is John alone. Two voices only, so it serves as the two-part control for the three-part harmony set. Compiled from a literature survey on 4 December 2026. Times are approximate (2009 stereo remaster, about ±5 s) and have not been measured against the audio.",
+  "sections": [
+    {
+      "id": "verses",
+      "name": "Verses",
+      "time_basis": "approximate",
+      "start": 16,
+      "end": 139,
+      "source_mix": "2009-stereo-remaster",
+      "parts": [
+        {
+          "id": "upper",
+          "role": "upper line",
+          "probabilities": { "john": 0.032, "paul": 0.904, "george": 0.032, "ringo": 0.032 },
+          "status": "consensus",
+          "evidence": [
+            {
+              "id": "macdonald-paul",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Standard personnel: Paul sings the upper line, John and Paul sharing one microphone.",
+              "supports": "paul",
+              "source": "Ian MacDonald, Revolution in the Head (1994; rev. 2005), personnel"
+            },
+            {
+              "id": "harmony-finder-paul",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "community",
+              "summary": "The Harmony Finder transcription puts Paul on the upper line.",
+              "supports": "paul",
+              "source": "Harmony Finder — If I Fell",
+              "source_url": "https://supertimeultra.com/harmony-finder/if-i-fell"
+            }
+          ]
+        },
+        {
+          "id": "lower",
+          "role": "lower line",
+          "probabilities": { "john": 0.904, "paul": 0.032, "george": 0.032, "ringo": 0.032 },
+          "status": "consensus",
+          "evidence": [
+            {
+              "id": "macdonald-john",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Standard personnel: John sings the lower line.",
+              "supports": "john",
+              "source": "Ian MacDonald, Revolution in the Head (1994; rev. 2005), personnel"
+            },
+            {
+              "id": "harmony-finder-john",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "community",
+              "summary": "The Harmony Finder transcription puts John on the lower line.",
+              "supports": "john",
+              "source": "Harmony Finder — If I Fell",
+              "source_url": "https://supertimeultra.com/harmony-finder/if-i-fell"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

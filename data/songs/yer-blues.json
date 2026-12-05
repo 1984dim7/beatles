@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "yer-blues",
+  "title": "Yer Blues",
+  "album": "The Beatles (White Album)",
+  "album_id": "the-beatles",
+  "disc": 2,
+  "side": "C",
+  "track_number": 2,
+  "year": 1968,
+  "notes": "John alone with a small, live-sounding band and no stacked harmony. Compiled from a literature survey on 4 December 2026. Times are approximate (2009 stereo remaster, about ±5 s) and have not been measured against the audio.",
+  "sections": [
+    {
+      "id": "verse-1",
+      "name": "Verse 1",
+      "time_basis": "approximate",
+      "start": 15,
+      "end": 50,
+      "source_mix": "2009-stereo-remaster",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "probabilities": { "john": 0.945, "paul": 0.019, "george": 0.018, "ringo": 0.018 },
+          "status": "consensus",
+          "evidence": [
+            {
+              "id": "macdonald-personnel",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "MacDonald’s personnel lists John as the lead vocalist.",
+              "supports": "john",
+              "source": "Ian MacDonald, Revolution in the Head (1994; rev. 2005), personnel"
+            },
+            {
+              "id": "beatles-bible-personnel",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible personnel list credits the lead vocal to John.",
+              "supports": "john",
+              "source": "The Beatles Bible, song pages (personnel)",
+              "source_url": "https://www.beatlesbible.com/songs/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

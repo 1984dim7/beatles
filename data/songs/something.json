@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "something",
+  "title": "Something",
+  "album": "Abbey Road",
+  "album_id": "abbey-road",
+  "disc": 1,
+  "side": "A",
+  "track_number": 2,
+  "year": 1969,
+  "notes": "George alone at a slow tempo; strings and a double-tracked bridge come later, so verse 1. Compiled from a literature survey on 4 December 2026. Times are approximate (2009 stereo remaster, about ±5 s) and have not been measured against the audio.",
+  "sections": [
+    {
+      "id": "verse-1",
+      "name": "Verse 1",
+      "time_basis": "approximate",
+      "start": 0,
+      "end": 45,
+      "source_mix": "2009-stereo-remaster",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "probabilities": { "john": 0.019, "paul": 0.018, "george": 0.945, "ringo": 0.018 },
+          "status": "consensus",
+          "evidence": [
+            {
+              "id": "macdonald-personnel",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "MacDonald’s personnel lists George as the lead vocalist.",
+              "supports": "george",
+              "source": "Ian MacDonald, Revolution in the Head (1994; rev. 2005), personnel"
+            },
+            {
+              "id": "beatles-bible-personnel",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible personnel list credits the lead vocal to George.",
+              "supports": "george",
+              "source": "The Beatles Bible, song pages (personnel)",
+              "source_url": "https://www.beatlesbible.com/songs/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

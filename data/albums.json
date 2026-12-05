@@ -20,6 +20,12 @@
           "track_number": 1,
           "song_id": "i-saw-her-standing-there",
           "title": "I Saw Her Standing There",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1963,
           "is_instrumental": false
         },
@@ -29,6 +35,13 @@
           "track_number": 2,
           "song_id": "misery",
           "title": "Misery",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john",
+              "paul"
+            ]
+          },
           "year": 1963,
           "is_instrumental": false
         },
@@ -38,6 +51,12 @@
           "track_number": 3,
           "song_id": "anna-go-to-him",
           "title": "Anna (Go to Him)",
+          "writers": "Arthur Alexander",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1963,
           "is_instrumental": false
         },
@@ -47,6 +66,12 @@
           "track_number": 4,
           "song_id": "chains",
           "title": "Chains",
+          "writers": "Gerry Goffin, Carole King",
+          "credited_lead": {
+            "lead": [
+              "george"
+            ]
+          },
           "year": 1963,
           "is_instrumental": false
         },
@@ -56,6 +81,12 @@
           "track_number": 5,
           "song_id": "boys",
           "title": "Boys",
+          "writers": "Luther Dixon, Wes Farrell",
+          "credited_lead": {
+            "lead": [
+              "ringo"
+            ]
+          },
           "year": 1963,
           "is_instrumental": false
         },
@@ -65,6 +96,12 @@
           "track_number": 6,
           "song_id": "ask-me-why",
           "title": "Ask Me Why",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1963,
           "is_instrumental": false
         },
@@ -74,6 +111,12 @@
           "track_number": 7,
           "song_id": "please-please-me",
           "title": "Please Please Me",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1963,
           "is_instrumental": false
         },
@@ -83,6 +126,15 @@
           "track_number": 1,
           "song_id": "love-me-do",
           "title": "Love Me Do",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ],
+            "with": [
+              "john"
+            ]
+          },
           "year": 1963,
           "is_instrumental": false
         },
@@ -92,6 +144,12 @@
           "track_number": 2,
           "song_id": "p-s-i-love-you",
           "title": "P.S. I Love You",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1963,
           "is_instrumental": false
         },
@@ -101,6 +159,12 @@
           "track_number": 3,
           "song_id": "baby-its-you",
           "title": "Baby It’s You",
+          "writers": "Burt Bacharach, Hal David, Barney Williams",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1963,
           "is_instrumental": false
         },
@@ -110,6 +174,12 @@
           "track_number": 4,
           "song_id": "do-you-want-to-know-a-secret",
           "title": "Do You Want to Know a Secret",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "george"
+            ]
+          },
           "year": 1963,
           "is_instrumental": false
         },
@@ -119,6 +189,12 @@
           "track_number": 5,
           "song_id": "a-taste-of-honey",
           "title": "A Taste of Honey",
+          "writers": "Bobby Scott, Ric Marlow",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1963,
           "is_instrumental": false
         },
@@ -128,6 +204,13 @@
           "track_number": 6,
           "song_id": "theres-a-place",
           "title": "There’s a Place",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john",
+              "paul"
+            ]
+          },
           "year": 1963,
           "is_instrumental": false
         },
@@ -137,6 +220,12 @@
           "track_number": 7,
           "song_id": "twist-and-shout",
           "title": "Twist and Shout",
+          "writers": "Phil Medley, Bert Russell",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1963,
           "is_instrumental": false
         }
@@ -161,6 +250,12 @@
           "track_number": 1,
           "song_id": "it-wont-be-long",
           "title": "It Won’t Be Long",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1963,
           "is_instrumental": false
         },
@@ -170,6 +265,12 @@
           "track_number": 2,
           "song_id": "all-ive-got-to-do",
           "title": "All I’ve Got to Do",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1963,
           "is_instrumental": false
         },
@@ -179,6 +280,12 @@
           "track_number": 3,
           "song_id": "all-my-loving",
           "title": "All My Loving",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1963,
           "is_instrumental": false
         },
@@ -188,6 +295,12 @@
           "track_number": 4,
           "song_id": "dont-bother-me",
           "title": "Don’t Bother Me",
+          "writers": "Harrison",
+          "credited_lead": {
+            "lead": [
+              "george"
+            ]
+          },
           "year": 1963,
           "is_instrumental": false
         },
@@ -197,6 +310,15 @@
           "track_number": 5,
           "song_id": "little-child",
           "title": "Little Child",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ],
+            "with": [
+              "paul"
+            ]
+          },
           "year": 1963,
           "is_instrumental": false
         },
@@ -206,6 +328,12 @@
           "track_number": 6,
           "song_id": "till-there-was-you",
           "title": "Till There Was You",
+          "writers": "Meredith Willson",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1963,
           "is_instrumental": false
         },
@@ -215,6 +343,12 @@
           "track_number": 7,
           "song_id": "please-mister-postman",
           "title": "Please Mister Postman",
+          "writers": "Georgia Dobbins, William Garrett, Freddie Gorman, Brian Holland, Robert Bateman",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1963,
           "is_instrumental": false
         },
@@ -224,6 +358,12 @@
           "track_number": 1,
           "song_id": "roll-over-beethoven",
           "title": "Roll Over Beethoven",
+          "writers": "Chuck Berry",
+          "credited_lead": {
+            "lead": [
+              "george"
+            ]
+          },
           "year": 1963,
           "is_instrumental": false
         },
@@ -233,6 +373,12 @@
           "track_number": 2,
           "song_id": "hold-me-tight",
           "title": "Hold Me Tight",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1963,
           "is_instrumental": false
         },
@@ -242,6 +388,15 @@
           "track_number": 3,
           "song_id": "you-really-got-a-hold-on-me",
           "title": "You Really Got a Hold on Me",
+          "writers": "Smokey Robinson",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ],
+            "with": [
+              "george"
+            ]
+          },
           "year": 1963,
           "is_instrumental": false
         },
@@ -251,6 +406,12 @@
           "track_number": 4,
           "song_id": "i-wanna-be-your-man",
           "title": "I Wanna Be Your Man",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "ringo"
+            ]
+          },
           "year": 1963,
           "is_instrumental": false
         },
@@ -260,6 +421,12 @@
           "track_number": 5,
           "song_id": "devil-in-her-heart",
           "title": "Devil in Her Heart",
+          "writers": "Richard P. Drapkin",
+          "credited_lead": {
+            "lead": [
+              "george"
+            ]
+          },
           "year": 1963,
           "is_instrumental": false
         },
@@ -269,6 +436,12 @@
           "track_number": 6,
           "song_id": "not-a-second-time",
           "title": "Not a Second Time",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1963,
           "is_instrumental": false
         },
@@ -278,6 +451,12 @@
           "track_number": 7,
           "song_id": "money-thats-what-i-want",
           "title": "Money (That’s What I Want)",
+          "writers": "Janie Bradford, Berry Gordy",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1963,
           "is_instrumental": false
         }
@@ -302,6 +481,15 @@
           "track_number": 1,
           "song_id": "a-hard-days-night",
           "title": "A Hard Day’s Night",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ],
+            "with": [
+              "paul"
+            ]
+          },
           "year": 1964,
           "is_instrumental": false
         },
@@ -311,6 +499,12 @@
           "track_number": 2,
           "song_id": "i-should-have-known-better",
           "title": "I Should Have Known Better",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1964,
           "is_instrumental": false
         },
@@ -320,6 +514,13 @@
           "track_number": 3,
           "song_id": "if-i-fell",
           "title": "If I Fell",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john",
+              "paul"
+            ]
+          },
           "year": 1964,
           "is_instrumental": false
         },
@@ -329,6 +530,12 @@
           "track_number": 4,
           "song_id": "im-happy-just-to-dance-with-you",
           "title": "I’m Happy Just to Dance with You",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "george"
+            ]
+          },
           "year": 1964,
           "is_instrumental": false
         },
@@ -338,6 +545,12 @@
           "track_number": 5,
           "song_id": "and-i-love-her",
           "title": "And I Love Her",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1964,
           "is_instrumental": false
         },
@@ -347,6 +560,12 @@
           "track_number": 6,
           "song_id": "tell-me-why",
           "title": "Tell Me Why",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1964,
           "is_instrumental": false
         },
@@ -356,6 +575,12 @@
           "track_number": 7,
           "song_id": "cant-buy-me-love",
           "title": "Can’t Buy Me Love",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1964,
           "is_instrumental": false
         },
@@ -365,6 +590,12 @@
           "track_number": 1,
           "song_id": "any-time-at-all",
           "title": "Any Time at All",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1964,
           "is_instrumental": false
         },
@@ -374,6 +605,12 @@
           "track_number": 2,
           "song_id": "ill-cry-instead",
           "title": "I’ll Cry Instead",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1964,
           "is_instrumental": false
         },
@@ -383,6 +620,12 @@
           "track_number": 3,
           "song_id": "things-we-said-today",
           "title": "Things We Said Today",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1964,
           "is_instrumental": false
         },
@@ -392,6 +635,12 @@
           "track_number": 4,
           "song_id": "when-i-get-home",
           "title": "When I Get Home",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1964,
           "is_instrumental": false
         },
@@ -401,6 +650,12 @@
           "track_number": 5,
           "song_id": "you-cant-do-that",
           "title": "You Can’t Do That",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1964,
           "is_instrumental": false
         },
@@ -410,6 +665,15 @@
           "track_number": 6,
           "song_id": "ill-be-back",
           "title": "I’ll Be Back",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ],
+            "with": [
+              "paul"
+            ]
+          },
           "year": 1964,
           "is_instrumental": false
         }
@@ -434,6 +698,12 @@
           "track_number": 1,
           "song_id": "no-reply",
           "title": "No Reply",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1964,
           "is_instrumental": false
         },
@@ -443,6 +713,12 @@
           "track_number": 2,
           "song_id": "im-a-loser",
           "title": "I’m a Loser",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1964,
           "is_instrumental": false
         },
@@ -452,6 +728,13 @@
           "track_number": 3,
           "song_id": "babys-in-black",
           "title": "Baby’s in Black",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john",
+              "paul"
+            ]
+          },
           "year": 1964,
           "is_instrumental": false
         },
@@ -461,6 +744,12 @@
           "track_number": 4,
           "song_id": "rock-and-roll-music",
           "title": "Rock and Roll Music",
+          "writers": "Chuck Berry",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1964,
           "is_instrumental": false
         },
@@ -470,6 +759,12 @@
           "track_number": 5,
           "song_id": "ill-follow-the-sun",
           "title": "I’ll Follow the Sun",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1964,
           "is_instrumental": false
         },
@@ -479,6 +774,12 @@
           "track_number": 6,
           "song_id": "mr-moonlight",
           "title": "Mr. Moonlight",
+          "writers": "Roy Lee Johnson",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1964,
           "is_instrumental": false
         },
@@ -488,6 +789,12 @@
           "track_number": 7,
           "song_id": "kansas-city-hey-hey-hey-hey",
           "title": "Kansas City / Hey-Hey-Hey-Hey!",
+          "writers": "Jerry Leiber, Mike Stoller / Richard Penniman",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1964,
           "is_instrumental": false
         },
@@ -497,6 +804,15 @@
           "track_number": 1,
           "song_id": "eight-days-a-week",
           "title": "Eight Days a Week",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ],
+            "with": [
+              "paul"
+            ]
+          },
           "year": 1964,
           "is_instrumental": false
         },
@@ -506,6 +822,14 @@
           "track_number": 2,
           "song_id": "words-of-love",
           "title": "Words of Love",
+          "writers": "Buddy Holly",
+          "credited_lead": {
+            "lead": [
+              "john",
+              "paul"
+            ],
+            "note": "John and Paul sing together, both double-tracked."
+          },
           "year": 1964,
           "is_instrumental": false
         },
@@ -515,6 +839,12 @@
           "track_number": 3,
           "song_id": "honey-dont",
           "title": "Honey Don’t",
+          "writers": "Carl Perkins",
+          "credited_lead": {
+            "lead": [
+              "ringo"
+            ]
+          },
           "year": 1964,
           "is_instrumental": false
         },
@@ -524,6 +854,16 @@
           "track_number": 4,
           "song_id": "every-little-thing",
           "title": "Every Little Thing",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ],
+            "with": [
+              "paul"
+            ],
+            "note": "Some sources credit Paul as the main voice."
+          },
           "year": 1964,
           "is_instrumental": false
         },
@@ -533,6 +873,15 @@
           "track_number": 5,
           "song_id": "i-dont-want-to-spoil-the-party",
           "title": "I Don’t Want to Spoil the Party",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ],
+            "with": [
+              "paul"
+            ]
+          },
           "year": 1964,
           "is_instrumental": false
         },
@@ -542,6 +891,12 @@
           "track_number": 6,
           "song_id": "what-youre-doing",
           "title": "What You’re Doing",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1964,
           "is_instrumental": false
         },
@@ -551,6 +906,12 @@
           "track_number": 7,
           "song_id": "everybodys-trying-to-be-my-baby",
           "title": "Everybody’s Trying to Be My Baby",
+          "writers": "Carl Perkins",
+          "credited_lead": {
+            "lead": [
+              "george"
+            ]
+          },
           "year": 1964,
           "is_instrumental": false
         }
@@ -575,6 +936,12 @@
           "track_number": 1,
           "song_id": "help",
           "title": "Help!",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1965,
           "is_instrumental": false
         },
@@ -584,6 +951,12 @@
           "track_number": 2,
           "song_id": "the-night-before",
           "title": "The Night Before",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1965,
           "is_instrumental": false
         },
@@ -593,6 +966,12 @@
           "track_number": 3,
           "song_id": "youve-got-to-hide-your-love-away",
           "title": "You’ve Got to Hide Your Love Away",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1965,
           "is_instrumental": false
         },
@@ -602,6 +981,12 @@
           "track_number": 4,
           "song_id": "i-need-you",
           "title": "I Need You",
+          "writers": "Harrison",
+          "credited_lead": {
+            "lead": [
+              "george"
+            ]
+          },
           "year": 1965,
           "is_instrumental": false
         },
@@ -611,6 +996,12 @@
           "track_number": 5,
           "song_id": "another-girl",
           "title": "Another Girl",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1965,
           "is_instrumental": false
         },
@@ -620,6 +1011,12 @@
           "track_number": 6,
           "song_id": "youre-going-to-lose-that-girl",
           "title": "You’re Going to Lose That Girl",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1965,
           "is_instrumental": false
         },
@@ -629,6 +1026,12 @@
           "track_number": 7,
           "song_id": "ticket-to-ride",
           "title": "Ticket to Ride",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1965,
           "is_instrumental": false
         },
@@ -638,6 +1041,12 @@
           "track_number": 1,
           "song_id": "act-naturally",
           "title": "Act Naturally",
+          "writers": "Johnny Russell, Voni Morrison",
+          "credited_lead": {
+            "lead": [
+              "ringo"
+            ]
+          },
           "year": 1965,
           "is_instrumental": false
         },
@@ -647,6 +1056,12 @@
           "track_number": 2,
           "song_id": "its-only-love",
           "title": "It’s Only Love",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1965,
           "is_instrumental": false
         },
@@ -656,6 +1071,12 @@
           "track_number": 3,
           "song_id": "you-like-me-too-much",
           "title": "You Like Me Too Much",
+          "writers": "Harrison",
+          "credited_lead": {
+            "lead": [
+              "george"
+            ]
+          },
           "year": 1965,
           "is_instrumental": false
         },
@@ -665,6 +1086,15 @@
           "track_number": 4,
           "song_id": "tell-me-what-you-see",
           "title": "Tell Me What You See",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ],
+            "with": [
+              "john"
+            ]
+          },
           "year": 1965,
           "is_instrumental": false
         },
@@ -674,6 +1104,12 @@
           "track_number": 5,
           "song_id": "ive-just-seen-a-face",
           "title": "I’ve Just Seen a Face",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1965,
           "is_instrumental": false
         },
@@ -683,6 +1119,12 @@
           "track_number": 6,
           "song_id": "yesterday",
           "title": "Yesterday",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1965,
           "is_instrumental": false
         },
@@ -692,6 +1134,12 @@
           "track_number": 7,
           "song_id": "dizzy-miss-lizzy",
           "title": "Dizzy Miss Lizzy",
+          "writers": "Larry Williams",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1965,
           "is_instrumental": false
         }
@@ -716,6 +1164,15 @@
           "track_number": 1,
           "song_id": "drive-my-car",
           "title": "Drive My Car",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ],
+            "with": [
+              "john"
+            ]
+          },
           "year": 1965,
           "is_instrumental": false
         },
@@ -725,6 +1182,12 @@
           "track_number": 2,
           "song_id": "norwegian-wood-this-bird-has-flown",
           "title": "Norwegian Wood (This Bird Has Flown)",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1965,
           "is_instrumental": false
         },
@@ -734,6 +1197,12 @@
           "track_number": 3,
           "song_id": "you-wont-see-me",
           "title": "You Won’t See Me",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1965,
           "is_instrumental": false
         },
@@ -743,6 +1212,12 @@
           "track_number": 4,
           "song_id": "nowhere-man",
           "title": "Nowhere Man",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1965,
           "is_instrumental": false
         },
@@ -752,6 +1227,12 @@
           "track_number": 5,
           "song_id": "think-for-yourself",
           "title": "Think for Yourself",
+          "writers": "Harrison",
+          "credited_lead": {
+            "lead": [
+              "george"
+            ]
+          },
           "year": 1965,
           "is_instrumental": false
         },
@@ -761,6 +1242,12 @@
           "track_number": 6,
           "song_id": "the-word",
           "title": "The Word",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1965,
           "is_instrumental": false
         },
@@ -770,6 +1257,12 @@
           "track_number": 7,
           "song_id": "michelle",
           "title": "Michelle",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1965,
           "is_instrumental": false
         },
@@ -779,6 +1272,12 @@
           "track_number": 1,
           "song_id": "what-goes-on",
           "title": "What Goes On",
+          "writers": "Lennon–McCartney–Starkey",
+          "credited_lead": {
+            "lead": [
+              "ringo"
+            ]
+          },
           "year": 1965,
           "is_instrumental": false
         },
@@ -788,6 +1287,12 @@
           "track_number": 2,
           "song_id": "girl",
           "title": "Girl",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1965,
           "is_instrumental": false
         },
@@ -797,6 +1302,12 @@
           "track_number": 3,
           "song_id": "im-looking-through-you",
           "title": "I’m Looking Through You",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1965,
           "is_instrumental": false
         },
@@ -806,6 +1317,12 @@
           "track_number": 4,
           "song_id": "in-my-life",
           "title": "In My Life",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1965,
           "is_instrumental": false
         },
@@ -815,6 +1332,13 @@
           "track_number": 5,
           "song_id": "wait",
           "title": "Wait",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john",
+              "paul"
+            ]
+          },
           "year": 1965,
           "is_instrumental": false
         },
@@ -824,6 +1348,12 @@
           "track_number": 6,
           "song_id": "if-i-needed-someone",
           "title": "If I Needed Someone",
+          "writers": "Harrison",
+          "credited_lead": {
+            "lead": [
+              "george"
+            ]
+          },
           "year": 1965,
           "is_instrumental": false
         },
@@ -833,6 +1363,12 @@
           "track_number": 7,
           "song_id": "run-for-your-life",
           "title": "Run for Your Life",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1965,
           "is_instrumental": false
         }
@@ -857,6 +1393,12 @@
           "track_number": 1,
           "song_id": "taxman",
           "title": "Taxman",
+          "writers": "Harrison",
+          "credited_lead": {
+            "lead": [
+              "george"
+            ]
+          },
           "year": 1966,
           "is_instrumental": false
         },
@@ -866,6 +1408,12 @@
           "track_number": 2,
           "song_id": "eleanor-rigby",
           "title": "Eleanor Rigby",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1966,
           "is_instrumental": false
         },
@@ -875,6 +1423,12 @@
           "track_number": 3,
           "song_id": "im-only-sleeping",
           "title": "I’m Only Sleeping",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1966,
           "is_instrumental": false
         },
@@ -884,6 +1438,12 @@
           "track_number": 4,
           "song_id": "love-you-to",
           "title": "Love You To",
+          "writers": "Harrison",
+          "credited_lead": {
+            "lead": [
+              "george"
+            ]
+          },
           "year": 1966,
           "is_instrumental": false
         },
@@ -893,6 +1453,12 @@
           "track_number": 5,
           "song_id": "here-there-and-everywhere",
           "title": "Here, There and Everywhere",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1966,
           "is_instrumental": false
         },
@@ -902,6 +1468,12 @@
           "track_number": 6,
           "song_id": "yellow-submarine",
           "title": "Yellow Submarine",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "ringo"
+            ]
+          },
           "year": 1966,
           "is_instrumental": false
         },
@@ -911,6 +1483,12 @@
           "track_number": 7,
           "song_id": "she-said-she-said",
           "title": "She Said She Said",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1966,
           "is_instrumental": false
         },
@@ -920,6 +1498,12 @@
           "track_number": 1,
           "song_id": "good-day-sunshine",
           "title": "Good Day Sunshine",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1966,
           "is_instrumental": false
         },
@@ -929,6 +1513,12 @@
           "track_number": 2,
           "song_id": "and-your-bird-can-sing",
           "title": "And Your Bird Can Sing",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1966,
           "is_instrumental": false
         },
@@ -938,6 +1528,12 @@
           "track_number": 3,
           "song_id": "for-no-one",
           "title": "For No One",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1966,
           "is_instrumental": false
         },
@@ -947,6 +1543,12 @@
           "track_number": 4,
           "song_id": "doctor-robert",
           "title": "Doctor Robert",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1966,
           "is_instrumental": false
         },
@@ -956,6 +1558,12 @@
           "track_number": 5,
           "song_id": "i-want-to-tell-you",
           "title": "I Want to Tell You",
+          "writers": "Harrison",
+          "credited_lead": {
+            "lead": [
+              "george"
+            ]
+          },
           "year": 1966,
           "is_instrumental": false
         },
@@ -965,6 +1573,12 @@
           "track_number": 6,
           "song_id": "got-to-get-you-into-my-life",
           "title": "Got to Get You into My Life",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1966,
           "is_instrumental": false
         },
@@ -974,6 +1588,12 @@
           "track_number": 7,
           "song_id": "tomorrow-never-knows",
           "title": "Tomorrow Never Knows",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1966,
           "is_instrumental": false
         }
@@ -998,6 +1618,12 @@
           "track_number": 1,
           "song_id": "sgt-peppers-lonely-hearts-club-band",
           "title": "Sgt. Pepper’s Lonely Hearts Club Band",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1967,
           "is_instrumental": false
         },
@@ -1007,6 +1633,12 @@
           "track_number": 2,
           "song_id": "with-a-little-help-from-my-friends",
           "title": "With a Little Help from My Friends",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "ringo"
+            ]
+          },
           "year": 1967,
           "is_instrumental": false
         },
@@ -1016,6 +1648,12 @@
           "track_number": 3,
           "song_id": "lucy-in-the-sky-with-diamonds",
           "title": "Lucy in the Sky with Diamonds",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1967,
           "is_instrumental": false
         },
@@ -1025,6 +1663,12 @@
           "track_number": 4,
           "song_id": "getting-better",
           "title": "Getting Better",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1967,
           "is_instrumental": false
         },
@@ -1034,6 +1678,12 @@
           "track_number": 5,
           "song_id": "fixing-a-hole",
           "title": "Fixing a Hole",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1967,
           "is_instrumental": false
         },
@@ -1043,6 +1693,15 @@
           "track_number": 6,
           "song_id": "shes-leaving-home",
           "title": "She’s Leaving Home",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ],
+            "with": [
+              "john"
+            ]
+          },
           "year": 1967,
           "is_instrumental": false
         },
@@ -1052,6 +1711,12 @@
           "track_number": 7,
           "song_id": "being-for-the-benefit-of-mr-kite",
           "title": "Being for the Benefit of Mr. Kite!",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1967,
           "is_instrumental": false
         },
@@ -1061,6 +1726,12 @@
           "track_number": 1,
           "song_id": "within-you-without-you",
           "title": "Within You Without You",
+          "writers": "Harrison",
+          "credited_lead": {
+            "lead": [
+              "george"
+            ]
+          },
           "year": 1967,
           "is_instrumental": false
         },
@@ -1070,6 +1741,12 @@
           "track_number": 2,
           "song_id": "when-im-sixty-four",
           "title": "When I’m Sixty-Four",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1967,
           "is_instrumental": false
         },
@@ -1079,6 +1756,12 @@
           "track_number": 3,
           "song_id": "lovely-rita",
           "title": "Lovely Rita",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1967,
           "is_instrumental": false
         },
@@ -1088,6 +1771,12 @@
           "track_number": 4,
           "song_id": "good-morning-good-morning",
           "title": "Good Morning Good Morning",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1967,
           "is_instrumental": false
         },
@@ -1097,6 +1786,16 @@
           "track_number": 5,
           "song_id": "sgt-peppers-lonely-hearts-club-band-reprise",
           "title": "Sgt. Pepper’s Lonely Hearts Club Band (Reprise)",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john",
+              "paul",
+              "george",
+              "ringo"
+            ],
+            "note": "Group vocal"
+          },
           "year": 1967,
           "is_instrumental": false
         },
@@ -1106,6 +1805,13 @@
           "track_number": 6,
           "song_id": "a-day-in-the-life",
           "title": "A Day in the Life",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john",
+              "paul"
+            ]
+          },
           "year": 1967,
           "is_instrumental": false
         }
@@ -1131,6 +1837,15 @@
           "track_number": 1,
           "song_id": "magical-mystery-tour",
           "title": "Magical Mystery Tour",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ],
+            "with": [
+              "john"
+            ]
+          },
           "year": 1967,
           "is_instrumental": false
         },
@@ -1140,6 +1855,12 @@
           "track_number": 2,
           "song_id": "the-fool-on-the-hill",
           "title": "The Fool on the Hill",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1967,
           "is_instrumental": false
         },
@@ -1149,6 +1870,16 @@
           "track_number": 3,
           "song_id": "flying",
           "title": "Flying",
+          "writers": "Lennon–McCartney–Harrison–Starkey",
+          "credited_lead": {
+            "lead": [
+              "john",
+              "paul",
+              "george",
+              "ringo"
+            ],
+            "note": "Wordless chorus over an otherwise instrumental track"
+          },
           "year": 1967,
           "is_instrumental": false
         },
@@ -1158,6 +1889,12 @@
           "track_number": 4,
           "song_id": "blue-jay-way",
           "title": "Blue Jay Way",
+          "writers": "Harrison",
+          "credited_lead": {
+            "lead": [
+              "george"
+            ]
+          },
           "year": 1967,
           "is_instrumental": false
         },
@@ -1167,6 +1904,12 @@
           "track_number": 5,
           "song_id": "your-mother-should-know",
           "title": "Your Mother Should Know",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1967,
           "is_instrumental": false
         },
@@ -1176,6 +1919,12 @@
           "track_number": 6,
           "song_id": "i-am-the-walrus",
           "title": "I Am the Walrus",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1967,
           "is_instrumental": false
         },
@@ -1185,6 +1934,12 @@
           "track_number": 1,
           "song_id": "hello-goodbye",
           "title": "Hello, Goodbye",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1967,
           "origin_note": "Single A-side, Nov 1967",
           "is_instrumental": false
@@ -1195,6 +1950,12 @@
           "track_number": 2,
           "song_id": "strawberry-fields-forever",
           "title": "Strawberry Fields Forever",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1967,
           "origin_note": "Double A-side single, Feb 1967",
           "is_instrumental": false
@@ -1205,6 +1966,12 @@
           "track_number": 3,
           "song_id": "penny-lane",
           "title": "Penny Lane",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1967,
           "origin_note": "Double A-side single, Feb 1967",
           "is_instrumental": false
@@ -1215,6 +1982,12 @@
           "track_number": 4,
           "song_id": "baby-youre-a-rich-man",
           "title": "Baby, You’re a Rich Man",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1967,
           "origin_note": "Single B-side to ‘All You Need Is Love’, Jul 1967",
           "is_instrumental": false
@@ -1225,6 +1998,12 @@
           "track_number": 5,
           "song_id": "all-you-need-is-love",
           "title": "All You Need Is Love",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1967,
           "origin_note": "Single A-side, Jul 1967",
           "is_instrumental": false
@@ -1250,6 +2029,12 @@
           "track_number": 1,
           "song_id": "back-in-the-u-s-s-r",
           "title": "Back in the U.S.S.R.",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1968,
           "is_instrumental": false
         },
@@ -1259,6 +2044,12 @@
           "track_number": 2,
           "song_id": "dear-prudence",
           "title": "Dear Prudence",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1968,
           "is_instrumental": false
         },
@@ -1268,6 +2059,12 @@
           "track_number": 3,
           "song_id": "glass-onion",
           "title": "Glass Onion",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1968,
           "is_instrumental": false
         },
@@ -1277,6 +2074,12 @@
           "track_number": 4,
           "song_id": "ob-la-di-ob-la-da",
           "title": "Ob-La-Di, Ob-La-Da",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1968,
           "is_instrumental": false
         },
@@ -1286,6 +2089,12 @@
           "track_number": 5,
           "song_id": "wild-honey-pie",
           "title": "Wild Honey Pie",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1968,
           "is_instrumental": false
         },
@@ -1295,6 +2104,13 @@
           "track_number": 6,
           "song_id": "the-continuing-story-of-bungalow-bill",
           "title": "The Continuing Story of Bungalow Bill",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ],
+            "note": "With a line sung by Yoko Ono"
+          },
           "year": 1968,
           "is_instrumental": false
         },
@@ -1304,6 +2120,12 @@
           "track_number": 7,
           "song_id": "while-my-guitar-gently-weeps",
           "title": "While My Guitar Gently Weeps",
+          "writers": "Harrison",
+          "credited_lead": {
+            "lead": [
+              "george"
+            ]
+          },
           "year": 1968,
           "is_instrumental": false
         },
@@ -1313,6 +2135,12 @@
           "track_number": 8,
           "song_id": "happiness-is-a-warm-gun",
           "title": "Happiness Is a Warm Gun",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1968,
           "is_instrumental": false
         },
@@ -1322,6 +2150,12 @@
           "track_number": 1,
           "song_id": "martha-my-dear",
           "title": "Martha My Dear",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1968,
           "is_instrumental": false
         },
@@ -1331,6 +2165,12 @@
           "track_number": 2,
           "song_id": "im-so-tired",
           "title": "I’m So Tired",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1968,
           "is_instrumental": false
         },
@@ -1340,6 +2180,12 @@
           "track_number": 3,
           "song_id": "blackbird",
           "title": "Blackbird",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1968,
           "is_instrumental": false
         },
@@ -1349,6 +2195,12 @@
           "track_number": 4,
           "song_id": "piggies",
           "title": "Piggies",
+          "writers": "Harrison",
+          "credited_lead": {
+            "lead": [
+              "george"
+            ]
+          },
           "year": 1968,
           "is_instrumental": false
         },
@@ -1358,6 +2210,12 @@
           "track_number": 5,
           "song_id": "rocky-raccoon",
           "title": "Rocky Raccoon",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1968,
           "is_instrumental": false
         },
@@ -1367,6 +2225,12 @@
           "track_number": 6,
           "song_id": "dont-pass-me-by",
           "title": "Don’t Pass Me By",
+          "writers": "Starkey",
+          "credited_lead": {
+            "lead": [
+              "ringo"
+            ]
+          },
           "year": 1968,
           "is_instrumental": false
         },
@@ -1376,6 +2240,12 @@
           "track_number": 7,
           "song_id": "why-dont-we-do-it-in-the-road",
           "title": "Why Don’t We Do It in the Road?",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1968,
           "is_instrumental": false
         },
@@ -1385,6 +2255,12 @@
           "track_number": 8,
           "song_id": "i-will",
           "title": "I Will",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1968,
           "is_instrumental": false
         },
@@ -1394,6 +2270,12 @@
           "track_number": 9,
           "song_id": "julia",
           "title": "Julia",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1968,
           "is_instrumental": false
         },
@@ -1403,6 +2285,15 @@
           "track_number": 1,
           "song_id": "birthday",
           "title": "Birthday",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ],
+            "with": [
+              "john"
+            ]
+          },
           "year": 1968,
           "is_instrumental": false
         },
@@ -1412,6 +2303,12 @@
           "track_number": 2,
           "song_id": "yer-blues",
           "title": "Yer Blues",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1968,
           "is_instrumental": false
         },
@@ -1421,6 +2318,12 @@
           "track_number": 3,
           "song_id": "mother-natures-son",
           "title": "Mother Nature’s Son",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1968,
           "is_instrumental": false
         },
@@ -1430,6 +2333,12 @@
           "track_number": 4,
           "song_id": "everybodys-got-something-to-hide-except-me-and-my-monkey",
           "title": "Everybody’s Got Something to Hide Except Me and My Monkey",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1968,
           "is_instrumental": false
         },
@@ -1439,6 +2348,12 @@
           "track_number": 5,
           "song_id": "sexy-sadie",
           "title": "Sexy Sadie",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1968,
           "is_instrumental": false
         },
@@ -1448,6 +2363,12 @@
           "track_number": 6,
           "song_id": "helter-skelter",
           "title": "Helter Skelter",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1968,
           "is_instrumental": false
         },
@@ -1457,6 +2378,12 @@
           "track_number": 7,
           "song_id": "long-long-long",
           "title": "Long, Long, Long",
+          "writers": "Harrison",
+          "credited_lead": {
+            "lead": [
+              "george"
+            ]
+          },
           "year": 1968,
           "is_instrumental": false
         },
@@ -1466,6 +2393,12 @@
           "track_number": 1,
           "song_id": "revolution-1",
           "title": "Revolution 1",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1968,
           "is_instrumental": false
         },
@@ -1475,6 +2408,12 @@
           "track_number": 2,
           "song_id": "honey-pie",
           "title": "Honey Pie",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1968,
           "is_instrumental": false
         },
@@ -1484,6 +2423,12 @@
           "track_number": 3,
           "song_id": "savoy-truffle",
           "title": "Savoy Truffle",
+          "writers": "Harrison",
+          "credited_lead": {
+            "lead": [
+              "george"
+            ]
+          },
           "year": 1968,
           "is_instrumental": false
         },
@@ -1493,6 +2438,15 @@
           "track_number": 4,
           "song_id": "cry-baby-cry",
           "title": "Cry Baby Cry",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ],
+            "with": [
+              "paul"
+            ]
+          },
           "year": 1968,
           "is_instrumental": false
         },
@@ -1502,6 +2456,14 @@
           "track_number": 5,
           "song_id": "revolution-9",
           "title": "Revolution 9",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john",
+              "george"
+            ],
+            "note": "Spoken sound collage; Yoko Ono and George Martin are among the other voices"
+          },
           "year": 1968,
           "is_instrumental": false
         },
@@ -1511,6 +2473,12 @@
           "track_number": 6,
           "song_id": "good-night",
           "title": "Good Night",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "ringo"
+            ]
+          },
           "year": 1968,
           "is_instrumental": false
         }
@@ -1540,6 +2508,12 @@
           "track_number": 1,
           "song_id": "yellow-submarine",
           "title": "Yellow Submarine",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "ringo"
+            ]
+          },
           "year": 1969,
           "origin_note": "Same recording as on Revolver (1966)",
           "canonical": false,
@@ -1551,6 +2525,12 @@
           "track_number": 2,
           "song_id": "only-a-northern-song",
           "title": "Only a Northern Song",
+          "writers": "Harrison",
+          "credited_lead": {
+            "lead": [
+              "george"
+            ]
+          },
           "year": 1969,
           "is_instrumental": false
         },
@@ -1560,6 +2540,15 @@
           "track_number": 3,
           "song_id": "all-together-now",
           "title": "All Together Now",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ],
+            "with": [
+              "john"
+            ]
+          },
           "year": 1969,
           "is_instrumental": false
         },
@@ -1569,6 +2558,12 @@
           "track_number": 4,
           "song_id": "hey-bulldog",
           "title": "Hey Bulldog",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1969,
           "is_instrumental": false
         },
@@ -1578,6 +2573,12 @@
           "track_number": 5,
           "song_id": "its-all-too-much",
           "title": "It’s All Too Much",
+          "writers": "Harrison",
+          "credited_lead": {
+            "lead": [
+              "george"
+            ]
+          },
           "year": 1969,
           "is_instrumental": false
         },
@@ -1587,6 +2588,12 @@
           "track_number": 6,
           "song_id": "all-you-need-is-love",
           "title": "All You Need Is Love",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1969,
           "origin_note": "Same recording as on Magical Mystery Tour (1967)",
           "canonical": false,
@@ -1598,6 +2605,7 @@
           "track_number": 1,
           "song_id": "pepperland",
           "title": "Pepperland",
+          "writers": "George Martin",
           "year": 1969,
           "is_instrumental": true
         },
@@ -1607,6 +2615,7 @@
           "track_number": 2,
           "song_id": "sea-of-time",
           "title": "Sea of Time",
+          "writers": "George Martin",
           "year": 1969,
           "is_instrumental": true
         },
@@ -1616,6 +2625,7 @@
           "track_number": 3,
           "song_id": "sea-of-holes",
           "title": "Sea of Holes",
+          "writers": "George Martin",
           "year": 1969,
           "is_instrumental": true
         },
@@ -1625,6 +2635,7 @@
           "track_number": 4,
           "song_id": "sea-of-monsters",
           "title": "Sea of Monsters",
+          "writers": "George Martin",
           "year": 1969,
           "is_instrumental": true
         },
@@ -1634,6 +2645,7 @@
           "track_number": 5,
           "song_id": "march-of-the-meanies",
           "title": "March of the Meanies",
+          "writers": "George Martin",
           "year": 1969,
           "is_instrumental": true
         },
@@ -1643,6 +2655,7 @@
           "track_number": 6,
           "song_id": "pepperland-laid-waste",
           "title": "Pepperland Laid Waste",
+          "writers": "George Martin",
           "year": 1969,
           "is_instrumental": true
         },
@@ -1652,6 +2665,7 @@
           "track_number": 7,
           "song_id": "yellow-submarine-in-pepperland",
           "title": "Yellow Submarine in Pepperland",
+          "writers": "Lennon–McCartney, arr. George Martin",
           "year": 1969,
           "is_instrumental": true
         }
@@ -1676,6 +2690,12 @@
           "track_number": 1,
           "song_id": "come-together",
           "title": "Come Together",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1969,
           "is_instrumental": false
         },
@@ -1685,6 +2705,12 @@
           "track_number": 2,
           "song_id": "something",
           "title": "Something",
+          "writers": "Harrison",
+          "credited_lead": {
+            "lead": [
+              "george"
+            ]
+          },
           "year": 1969,
           "is_instrumental": false
         },
@@ -1694,6 +2720,12 @@
           "track_number": 3,
           "song_id": "maxwells-silver-hammer",
           "title": "Maxwell’s Silver Hammer",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1969,
           "is_instrumental": false
         },
@@ -1703,6 +2735,12 @@
           "track_number": 4,
           "song_id": "oh-darling",
           "title": "Oh! Darling",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1969,
           "is_instrumental": false
         },
@@ -1712,6 +2750,12 @@
           "track_number": 5,
           "song_id": "octopuss-garden",
           "title": "Octopus’s Garden",
+          "writers": "Starkey",
+          "credited_lead": {
+            "lead": [
+              "ringo"
+            ]
+          },
           "year": 1969,
           "is_instrumental": false
         },
@@ -1721,6 +2765,12 @@
           "track_number": 6,
           "song_id": "i-want-you-shes-so-heavy",
           "title": "I Want You (She’s So Heavy)",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1969,
           "is_instrumental": false
         },
@@ -1730,6 +2780,12 @@
           "track_number": 1,
           "song_id": "here-comes-the-sun",
           "title": "Here Comes the Sun",
+          "writers": "Harrison",
+          "credited_lead": {
+            "lead": [
+              "george"
+            ]
+          },
           "year": 1969,
           "is_instrumental": false
         },
@@ -1739,6 +2795,14 @@
           "track_number": 2,
           "song_id": "because",
           "title": "Because",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john",
+              "paul",
+              "george"
+            ]
+          },
           "year": 1969,
           "is_instrumental": false
         },
@@ -1748,6 +2812,12 @@
           "track_number": 3,
           "song_id": "you-never-give-me-your-money",
           "title": "You Never Give Me Your Money",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1969,
           "is_instrumental": false
         },
@@ -1757,6 +2827,12 @@
           "track_number": 4,
           "song_id": "sun-king",
           "title": "Sun King",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1969,
           "is_instrumental": false
         },
@@ -1766,6 +2842,12 @@
           "track_number": 5,
           "song_id": "mean-mr-mustard",
           "title": "Mean Mr. Mustard",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1969,
           "is_instrumental": false
         },
@@ -1775,6 +2857,12 @@
           "track_number": 6,
           "song_id": "polythene-pam",
           "title": "Polythene Pam",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1969,
           "is_instrumental": false
         },
@@ -1784,6 +2872,12 @@
           "track_number": 7,
           "song_id": "she-came-in-through-the-bathroom-window",
           "title": "She Came In Through the Bathroom Window",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1969,
           "is_instrumental": false
         },
@@ -1793,6 +2887,12 @@
           "track_number": 8,
           "song_id": "golden-slumbers",
           "title": "Golden Slumbers",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1969,
           "is_instrumental": false
         },
@@ -1802,6 +2902,17 @@
           "track_number": 9,
           "song_id": "carry-that-weight",
           "title": "Carry That Weight",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ],
+            "with": [
+              "john",
+              "george",
+              "ringo"
+            ]
+          },
           "year": 1969,
           "is_instrumental": false
         },
@@ -1811,6 +2922,12 @@
           "track_number": 10,
           "song_id": "the-end",
           "title": "The End",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1969,
           "is_instrumental": false
         },
@@ -1820,6 +2937,12 @@
           "track_number": 11,
           "song_id": "her-majesty",
           "title": "Her Majesty",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1969,
           "is_instrumental": false
         }
@@ -1844,6 +2967,15 @@
           "track_number": 1,
           "song_id": "two-of-us",
           "title": "Two of Us",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ],
+            "with": [
+              "john"
+            ]
+          },
           "year": 1970,
           "is_instrumental": false
         },
@@ -1853,6 +2985,12 @@
           "track_number": 2,
           "song_id": "dig-a-pony",
           "title": "Dig a Pony",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1970,
           "is_instrumental": false
         },
@@ -1862,6 +3000,13 @@
           "track_number": 3,
           "song_id": "across-the-universe",
           "title": "Across the Universe",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ],
+            "note": "Phil Spector added a 14-voice session choir in April 1970; no fans on this version"
+          },
           "year": 1970,
           "is_instrumental": false
         },
@@ -1871,6 +3016,12 @@
           "track_number": 4,
           "song_id": "i-me-mine",
           "title": "I Me Mine",
+          "writers": "Harrison",
+          "credited_lead": {
+            "lead": [
+              "george"
+            ]
+          },
           "year": 1970,
           "is_instrumental": false
         },
@@ -1880,6 +3031,12 @@
           "track_number": 5,
           "song_id": "dig-it",
           "title": "Dig It",
+          "writers": "Lennon–McCartney–Harrison–Starkey",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1970,
           "is_instrumental": false
         },
@@ -1889,6 +3046,12 @@
           "track_number": 6,
           "song_id": "let-it-be",
           "title": "Let It Be",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1970,
           "is_instrumental": false
         },
@@ -1898,6 +3061,13 @@
           "track_number": 7,
           "song_id": "maggie-mae",
           "title": "Maggie Mae",
+          "writers": "trad., arr. Lennon–McCartney–Harrison–Starkey",
+          "credited_lead": {
+            "lead": [
+              "john",
+              "paul"
+            ]
+          },
           "year": 1970,
           "is_instrumental": false
         },
@@ -1907,6 +3077,13 @@
           "track_number": 1,
           "song_id": "ive-got-a-feeling",
           "title": "I’ve Got a Feeling",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul",
+              "john"
+            ]
+          },
           "year": 1970,
           "is_instrumental": false
         },
@@ -1916,6 +3093,13 @@
           "track_number": 2,
           "song_id": "one-after-909",
           "title": "One After 909",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john",
+              "paul"
+            ]
+          },
           "year": 1970,
           "is_instrumental": false
         },
@@ -1925,6 +3109,12 @@
           "track_number": 3,
           "song_id": "the-long-and-winding-road",
           "title": "The Long and Winding Road",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1970,
           "is_instrumental": false
         },
@@ -1934,6 +3124,12 @@
           "track_number": 4,
           "song_id": "for-you-blue",
           "title": "For You Blue",
+          "writers": "Harrison",
+          "credited_lead": {
+            "lead": [
+              "george"
+            ]
+          },
           "year": 1970,
           "is_instrumental": false
         },
@@ -1943,6 +3139,12 @@
           "track_number": 5,
           "song_id": "get-back",
           "title": "Get Back",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1970,
           "is_instrumental": false
         }
@@ -1968,6 +3170,15 @@
           "track_number": 1,
           "song_id": "love-me-do-original-single",
           "title": "Love Me Do",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ],
+            "with": [
+              "john"
+            ]
+          },
           "year": 1962,
           "origin_note": "Original single version with Ringo on drums, Oct 1962",
           "is_instrumental": false
@@ -1978,6 +3189,13 @@
           "track_number": 2,
           "song_id": "from-me-to-you",
           "title": "From Me to You",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john",
+              "paul"
+            ]
+          },
           "year": 1963,
           "origin_note": "Single A-side, Apr 1963",
           "is_instrumental": false
@@ -1988,6 +3206,13 @@
           "track_number": 3,
           "song_id": "thank-you-girl",
           "title": "Thank You Girl",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john",
+              "paul"
+            ]
+          },
           "year": 1963,
           "origin_note": "Single B-side, Apr 1963",
           "is_instrumental": false
@@ -1998,6 +3223,13 @@
           "track_number": 4,
           "song_id": "she-loves-you",
           "title": "She Loves You",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john",
+              "paul"
+            ]
+          },
           "year": 1963,
           "origin_note": "Single A-side, Aug 1963",
           "is_instrumental": false
@@ -2008,6 +3240,13 @@
           "track_number": 5,
           "song_id": "ill-get-you",
           "title": "I’ll Get You",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john",
+              "paul"
+            ]
+          },
           "year": 1963,
           "origin_note": "Single B-side, Aug 1963",
           "is_instrumental": false
@@ -2018,6 +3257,13 @@
           "track_number": 6,
           "song_id": "i-want-to-hold-your-hand",
           "title": "I Want to Hold Your Hand",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john",
+              "paul"
+            ]
+          },
           "year": 1963,
           "origin_note": "Single A-side, Nov 1963",
           "is_instrumental": false
@@ -2028,6 +3274,14 @@
           "track_number": 7,
           "song_id": "this-boy",
           "title": "This Boy",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john",
+              "paul",
+              "george"
+            ]
+          },
           "year": 1963,
           "origin_note": "Single B-side, Nov 1963",
           "is_instrumental": false
@@ -2038,6 +3292,13 @@
           "track_number": 8,
           "song_id": "komm-gib-mir-deine-hand",
           "title": "Komm, gib mir deine Hand",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john",
+              "paul"
+            ]
+          },
           "year": 1964,
           "origin_note": "German-language single, 1964",
           "is_instrumental": false
@@ -2048,6 +3309,13 @@
           "track_number": 9,
           "song_id": "sie-liebt-dich",
           "title": "Sie liebt dich",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john",
+              "paul"
+            ]
+          },
           "year": 1964,
           "origin_note": "German-language single, 1964",
           "is_instrumental": false
@@ -2058,6 +3326,12 @@
           "track_number": 10,
           "song_id": "long-tall-sally",
           "title": "Long Tall Sally",
+          "writers": "Enotris Johnson, Robert Blackwell, Richard Penniman",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1964,
           "origin_note": "Long Tall Sally EP, Jun 1964",
           "is_instrumental": false
@@ -2068,6 +3342,12 @@
           "track_number": 11,
           "song_id": "i-call-your-name",
           "title": "I Call Your Name",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1964,
           "origin_note": "Long Tall Sally EP, Jun 1964",
           "is_instrumental": false
@@ -2078,6 +3358,12 @@
           "track_number": 12,
           "song_id": "slow-down",
           "title": "Slow Down",
+          "writers": "Larry Williams",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1964,
           "origin_note": "Long Tall Sally EP, Jun 1964",
           "is_instrumental": false
@@ -2088,6 +3374,12 @@
           "track_number": 13,
           "song_id": "matchbox",
           "title": "Matchbox",
+          "writers": "Carl Perkins",
+          "credited_lead": {
+            "lead": [
+              "ringo"
+            ]
+          },
           "year": 1964,
           "origin_note": "Long Tall Sally EP, Jun 1964",
           "is_instrumental": false
@@ -2098,6 +3390,12 @@
           "track_number": 14,
           "song_id": "i-feel-fine",
           "title": "I Feel Fine",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1964,
           "origin_note": "Single A-side, Nov 1964",
           "is_instrumental": false
@@ -2108,6 +3406,12 @@
           "track_number": 15,
           "song_id": "shes-a-woman",
           "title": "She’s a Woman",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1964,
           "origin_note": "Single B-side, Nov 1964",
           "is_instrumental": false
@@ -2118,6 +3422,12 @@
           "track_number": 16,
           "song_id": "bad-boy",
           "title": "Bad Boy",
+          "writers": "Larry Williams",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1965,
           "origin_note": "US Beatles VI (1965); UK on A Collection of Beatles Oldies (1966)",
           "is_instrumental": false
@@ -2128,6 +3438,16 @@
           "track_number": 17,
           "song_id": "yes-it-is",
           "title": "Yes It Is",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ],
+            "with": [
+              "paul",
+              "george"
+            ]
+          },
           "year": 1965,
           "origin_note": "Single B-side to ‘Ticket to Ride’, Apr 1965",
           "is_instrumental": false
@@ -2138,6 +3458,12 @@
           "track_number": 18,
           "song_id": "im-down",
           "title": "I’m Down",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1965,
           "origin_note": "Single B-side to ‘Help!’, Jul 1965",
           "is_instrumental": false
@@ -2164,6 +3490,13 @@
           "track_number": 1,
           "song_id": "day-tripper",
           "title": "Day Tripper",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john",
+              "paul"
+            ]
+          },
           "year": 1965,
           "origin_note": "Double A-side single, Dec 1965",
           "is_instrumental": false
@@ -2174,6 +3507,12 @@
           "track_number": 2,
           "song_id": "we-can-work-it-out",
           "title": "We Can Work It Out",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1965,
           "origin_note": "Double A-side single, Dec 1965",
           "is_instrumental": false
@@ -2184,6 +3523,12 @@
           "track_number": 3,
           "song_id": "paperback-writer",
           "title": "Paperback Writer",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1966,
           "origin_note": "Single A-side, Jun 1966",
           "is_instrumental": false
@@ -2194,6 +3539,12 @@
           "track_number": 4,
           "song_id": "rain",
           "title": "Rain",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1966,
           "origin_note": "Single B-side, Jun 1966",
           "is_instrumental": false
@@ -2204,6 +3555,12 @@
           "track_number": 5,
           "song_id": "lady-madonna",
           "title": "Lady Madonna",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1968,
           "origin_note": "Single A-side, Mar 1968",
           "is_instrumental": false
@@ -2214,6 +3571,12 @@
           "track_number": 6,
           "song_id": "the-inner-light",
           "title": "The Inner Light",
+          "writers": "Harrison",
+          "credited_lead": {
+            "lead": [
+              "george"
+            ]
+          },
           "year": 1968,
           "origin_note": "Single B-side, Mar 1968",
           "is_instrumental": false
@@ -2224,6 +3587,12 @@
           "track_number": 7,
           "song_id": "hey-jude",
           "title": "Hey Jude",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1968,
           "origin_note": "Single A-side, Aug 1968",
           "is_instrumental": false
@@ -2234,6 +3603,12 @@
           "track_number": 8,
           "song_id": "revolution",
           "title": "Revolution",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1968,
           "origin_note": "Single B-side, Aug 1968 (fast version; distinct from ‘Revolution 1’)",
           "is_instrumental": false
@@ -2244,6 +3619,12 @@
           "track_number": 9,
           "song_id": "get-back-single",
           "title": "Get Back",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1969,
           "origin_note": "Single version, Apr 1969",
           "is_instrumental": false
@@ -2254,6 +3635,12 @@
           "track_number": 10,
           "song_id": "dont-let-me-down",
           "title": "Don’t Let Me Down",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1969,
           "origin_note": "Single B-side, Apr 1969",
           "is_instrumental": false
@@ -2264,6 +3651,12 @@
           "track_number": 11,
           "song_id": "the-ballad-of-john-and-yoko",
           "title": "The Ballad of John and Yoko",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ]
+          },
           "year": 1969,
           "origin_note": "Single A-side, May 1969",
           "is_instrumental": false
@@ -2274,6 +3667,12 @@
           "track_number": 12,
           "song_id": "old-brown-shoe",
           "title": "Old Brown Shoe",
+          "writers": "Harrison",
+          "credited_lead": {
+            "lead": [
+              "george"
+            ]
+          },
           "year": 1969,
           "origin_note": "Single B-side, May 1969",
           "is_instrumental": false
@@ -2284,6 +3683,13 @@
           "track_number": 13,
           "song_id": "across-the-universe-wildlife",
           "title": "Across the Universe",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john"
+            ],
+            "note": "The high backing voices are two fans, Lizzie Bravo and Gayleen Pease, not a Beatle"
+          },
           "year": 1969,
           "origin_note": "Wildlife version, from ‘No One’s Gonna Change Our World’, Dec 1969",
           "is_instrumental": false
@@ -2294,6 +3700,12 @@
           "track_number": 14,
           "song_id": "let-it-be-single",
           "title": "Let It Be",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "paul"
+            ]
+          },
           "year": 1970,
           "origin_note": "Single version, Mar 1970",
           "is_instrumental": false
@@ -2304,6 +3716,13 @@
           "track_number": 15,
           "song_id": "you-know-my-name-look-up-the-number",
           "title": "You Know My Name (Look Up the Number)",
+          "writers": "Lennon–McCartney",
+          "credited_lead": {
+            "lead": [
+              "john",
+              "paul"
+            ]
+          },
           "year": 1970,
           "origin_note": "Single B-side to ‘Let It Be’, Mar 1970",
           "is_instrumental": false

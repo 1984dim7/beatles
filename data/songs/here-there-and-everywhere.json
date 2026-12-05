@@ -1,0 +1,103 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "here-there-and-everywhere",
+  "title": "Here, There and Everywhere",
+  "album": "Revolver",
+  "album_id": "revolver",
+  "disc": 1,
+  "side": "A",
+  "track_number": 5,
+  "year": 1966,
+  "notes": "Deliberate block harmony: the three lines move together, so the interest is the chord quality, not counterpoint. Paul’s lead is double-tracked (17 June) and varispeeded; George Martin arranged the harmonies. Compiled from a literature survey on 4 December 2026.",
+  "sections": [
+    {
+      "id": "harmony",
+      "name": "Block harmony passages",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "upper",
+          "role": "lead (top)",
+          "vocal_mode": "double-tracked",
+          "probabilities": { "john": 0.019, "paul": 0.945, "george": 0.018, "ringo": 0.018 },
+          "status": "consensus",
+          "evidence": [
+            {
+              "id": "lewisohn-paul",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Lewisohn’s session notes for 14 June 1966: Paul sings lead.",
+              "supports": "paul",
+              "source": "Mark Lewisohn, The Beatles Recording Sessions (1988)"
+            },
+            {
+              "id": "beatles-bible-paul",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible personnel list credits the lead vocal to Paul.",
+              "supports": "paul",
+              "source": "The Beatles Bible, song pages (personnel)",
+              "source_url": "https://www.beatlesbible.com/songs/"
+            }
+          ]
+        },
+        {
+          "id": "middle",
+          "role": "middle harmony",
+          "probabilities": { "john": 0.62, "paul": 0.076, "george": 0.228, "ringo": 0.076 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "beatles-bible-john-george",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible lists John and George on backing vocals.",
+              "supports": ["john", "george"],
+              "source": "The Beatles Bible, song pages (personnel)",
+              "source_url": "https://www.beatlesbible.com/songs/"
+            },
+            {
+              "id": "inferred-john",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "community",
+              "summary": "Inferred from the block voicing: John in the middle.",
+              "supports": "john",
+              "source": "Modern vocal transcriptions"
+            }
+          ]
+        },
+        {
+          "id": "lower",
+          "role": "lower harmony",
+          "probabilities": { "john": 0.228, "paul": 0.076, "george": 0.62, "ringo": 0.076 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "beatles-bible-john-george",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible lists John and George on backing vocals.",
+              "supports": ["john", "george"],
+              "source": "The Beatles Bible, song pages (personnel)",
+              "source_url": "https://www.beatlesbible.com/songs/"
+            },
+            {
+              "id": "inferred-george",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "community",
+              "summary": "Inferred from the block voicing: George at the bottom.",
+              "supports": "george",
+              "source": "Modern vocal transcriptions"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

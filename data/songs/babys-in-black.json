@@ -1,0 +1,76 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "babys-in-black",
+  "title": "Baby’s in Black",
+  "album": "Beatles for Sale",
+  "album_id": "beatles-for-sale",
+  "disc": 1,
+  "side": "A",
+  "track_number": 3,
+  "year": 1964,
+  "notes": "John and Paul sang together at one microphone. Who sings which line is clear; which line is the melody is not. Sheet-music editions print either line as the tune, and Paul has said his harmony tends to take over the melody. Compiled from a literature survey on 4 December 2026. Times are approximate (2009 stereo remaster, about ±5 s) and have not been measured against the audio.",
+  "sections": [
+    {
+      "id": "whole-song",
+      "name": "Whole song",
+      "time_basis": "approximate",
+      "start": 0,
+      "end": 124,
+      "source_mix": "2009-stereo-remaster",
+      "parts": [
+        {
+          "id": "upper",
+          "role": "upper line",
+          "probabilities": { "john": 0.012, "paul": 0.966, "george": 0.011, "ringo": 0.011 },
+          "status": "consensus",
+          "evidence": [
+            {
+              "id": "miles-paul",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "primary",
+              "summary": "Paul, in Many Years From Now, describes singing the upper line, which he says can sound like the melody.",
+              "supports": "paul",
+              "source": "Barry Miles, Paul McCartney: Many Years From Now (1997)"
+            },
+            {
+              "id": "sheet-music-paul",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Some sheet-music editions print Paul’s upper line as the melody.",
+              "supports": "paul",
+              "source": "Published sheet-music editions of the song (they differ on which line is the melody)"
+            }
+          ]
+        },
+        {
+          "id": "lower",
+          "role": "lower line",
+          "probabilities": { "john": 0.966, "paul": 0.012, "george": 0.011, "ringo": 0.011 },
+          "status": "consensus",
+          "evidence": [
+            {
+              "id": "miles-john",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "primary",
+              "summary": "Paul’s account places John on the lower line.",
+              "supports": "john",
+              "source": "Barry Miles, Paul McCartney: Many Years From Now (1997)"
+            },
+            {
+              "id": "sheet-music-john",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Other editions print John’s lower line as the melody.",
+              "supports": "john",
+              "source": "Published sheet-music editions of the song (they differ on which line is the melody)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

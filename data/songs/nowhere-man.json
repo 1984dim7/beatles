@@ -1,0 +1,106 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "nowhere-man",
+  "title": "Nowhere Man",
+  "album": "Rubber Soul",
+  "album_id": "rubber-soul",
+  "disc": 1,
+  "side": "A",
+  "track_number": 4,
+  "year": 1965,
+  "notes": "The three-part a cappella opening is certain; the lane order comes from transcriptions, not from printed personnel. The bridge drops to John alone with the other two on syllables. Compiled from a literature survey on 4 December 2026. Times are approximate (2009 stereo remaster, about ±5 s) and have not been measured against the audio.",
+  "sections": [
+    {
+      "id": "opening",
+      "name": "A cappella opening and verse 1",
+      "time_basis": "approximate",
+      "start": 0,
+      "end": 35,
+      "source_mix": "2009-stereo-remaster",
+      "parts": [
+        {
+          "id": "upper",
+          "role": "upper harmony",
+          "probabilities": { "john": 0.044, "paul": 0.667, "george": 0.246, "ringo": 0.043 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "macdonald-paul-george",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "MacDonald lists Paul and George on harmony, without saying who is on top.",
+              "supports": ["paul", "george"],
+              "source": "Ian MacDonald, Revolution in the Head (1994; rev. 2005), personnel"
+            },
+            {
+              "id": "transcription-paul",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "community",
+              "summary": "Modern transcriptions put Paul on the top line.",
+              "supports": "paul",
+              "source": "Alan W. Pollack, “Notes on ‘Nowhere Man’”",
+              "source_url": "https://sergegirard.be/Notes_on_Nowhere_Man"
+            }
+          ]
+        },
+        {
+          "id": "middle",
+          "role": "middle (melody)",
+          "vocal_mode": "double-tracked",
+          "probabilities": { "john": 0.904, "paul": 0.032, "george": 0.032, "ringo": 0.032 },
+          "status": "consensus",
+          "evidence": [
+            {
+              "id": "macdonald-john",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "MacDonald: John sings a double-tracked lead.",
+              "supports": "john",
+              "source": "Ian MacDonald, Revolution in the Head (1994; rev. 2005), personnel"
+            },
+            {
+              "id": "transcription-john",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "community",
+              "summary": "Transcriptions put John’s melody in the middle.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘Nowhere Man’”",
+              "source_url": "https://sergegirard.be/Notes_on_Nowhere_Man"
+            }
+          ]
+        },
+        {
+          "id": "lower",
+          "role": "lower harmony",
+          "probabilities": { "john": 0.044, "paul": 0.246, "george": 0.667, "ringo": 0.043 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "macdonald-paul-george",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "MacDonald lists Paul and George on harmony, without saying who is below.",
+              "supports": ["paul", "george"],
+              "source": "Ian MacDonald, Revolution in the Head (1994; rev. 2005), personnel"
+            },
+            {
+              "id": "transcription-george",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "community",
+              "summary": "Modern transcriptions put George on the bottom line.",
+              "supports": "george",
+              "source": "Alan W. Pollack, “Notes on ‘Nowhere Man’”",
+              "source_url": "https://sergegirard.be/Notes_on_Nowhere_Man"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
