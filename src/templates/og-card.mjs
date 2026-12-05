@@ -75,6 +75,13 @@ function frame(inner) {
 </svg>`;
 }
 
+// Shorten at a word boundary so labels never stop mid-word.
+const clip = (text, max) => {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ") > max / 2 ? cut.lastIndexOf(" ") : cut.length).trimEnd()}…`;
+};
+
 export function songCard(song) {
   const home = song.home;
   const { size, lines } = fitTitle(song.title);
@@ -92,8 +99,8 @@ export function songCard(song) {
     sections.forEach((s, i) => {
       const part = s.parts.find((x) => x.status !== "open") ?? s.parts[0];
       const y = top + i * 58;
-      body += `<text x="72" y="${y + 23}" font-family="${SANS}" font-size="17" font-weight="500" fill="${C.ink}">${esc(s.name.slice(0, 20))}</text>`;
-      body += `<text x="72" y="${y + 43}" font-family="${SANS}" font-size="14" fill="${C.muted}">${esc(part.role.slice(0, 22))}</text>`;
+      body += `<text x="72" y="${y + 23}" font-family="${SANS}" font-size="17" font-weight="500" fill="${C.ink}">${esc(clip(s.name, 22))}</text>`;
+      body += `<text x="72" y="${y + 43}" font-family="${SANS}" font-size="14" fill="${C.muted}">${esc(clip(part.role, 26))}</text>`;
       if (part.status === "open") {
         body += `<rect x="300" y="${y + 6}" width="828" height="40" fill="${C.subtle}" stroke="${C.borderStrong}" stroke-width="1"/><text x="714" y="${y + 32}" text-anchor="middle" font-family="${SANS}" font-size="16" fill="${C.muted}">Unverified prior</text>`;
       } else {

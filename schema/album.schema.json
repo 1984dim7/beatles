@@ -83,6 +83,18 @@
         "title": { "type": "string", "minLength": 1, "maxLength": 120 },
         "year": { "type": "integer", "minimum": 1962, "maximum": 2030, "description": "その録音が最初に出た年" },
         "origin_note": { "type": "string", "maxLength": 200 },
+        "writers": { "type": "string", "minLength": 1, "maxLength": 160, "description": "作曲者のクレジット / Songwriting credit" },
+        "credited_lead": {
+          "type": "object",
+          "required": ["lead"],
+          "additionalProperties": false,
+          "description": "通説のリード・ボーカル。根拠ではないので確率は動かさない / Conventional lead-vocal credit. Not evidence: it does not move probabilities",
+          "properties": {
+            "lead": { "type": "array", "minItems": 1, "maxItems": 4, "uniqueItems": true, "items": { "enum": ["john", "paul", "george", "ringo"] } },
+            "with": { "type": "array", "minItems": 1, "maxItems": 3, "uniqueItems": true, "items": { "enum": ["john", "paul", "george", "ringo"] } },
+            "note": { "type": "string", "maxLength": 200 }
+          }
+        },
         "canonical": {
           "const": false,
           "description": "同じ録音が別の盤に先に載っている場合だけ false。song_id ごとに canonical な収録はちょうど1つ"

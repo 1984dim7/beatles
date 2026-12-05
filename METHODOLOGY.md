@@ -8,6 +8,16 @@
 
 時刻は、`source_mix` に書いた音源での秒数です。2009年リマスターはステレオ盤とモノ盤で秒数もミックスも違うため、`2009-stereo-remaster` と `2009-mono-remaster` を分けて書きます（旧値の `2009-remaster` は読めますが、新しくは使いません）。
 
+時刻の確かさは `time_basis` で示します。
+
+| time_basis | 意味 | 画面 |
+|---|---|---|
+| `measured`（省略時） | 実際の音源で測った | 2:18–2:45 |
+| `approximate` | 文献や曲の構成から出した目安。±5秒程度ずれうる | ≈ 2:18–2:45（approximate, not yet measured） |
+| `unmeasured` | 時刻なし。`start` / `end` を書かない | Time not yet measured |
+
+時刻のない区間がある曲は、曲全体の平均を区間の長さで重みづけせず、区間ごとに同じ重みで平均します。
+
 ## 根拠の種類
 
 | kind | 例 | 扱い |
@@ -17,13 +27,47 @@
 | `session-record` | テイク、オーバーダブの記録 | 誰が録った日かで候補を絞れる |
 | `listening` | 声質、発音、ビブラート、音域 | 単独では弱い根拠として扱う |
 
-## 合成（暫定）
+## 出典の格と重み
 
-1. 事前分布は4人一様（各 0.25）から始めます。音域などで明らかにありえないメンバーがいる場合は、根拠を書いたうえで下げます。
-2. 各根拠を「supports のメンバーの尤度を、weight の強さで上げる」として掛け合わせ、正規化します。`supports` が複数人（例: `["john", "paul"]`）の根拠は、その全員の尤度を同じだけ上げます。
-3. 根拠同士が強く対立する場合は、確率を平均で丸めずに `status: "disputed"` にして、対立していることを見せます。
+根拠には `tier`（出典の格）を付けます。`weight` を書かなければ、格ごとの既定値を使います（`src/lib/combine.mjs` の `TIER_WEIGHT`）。
+
+| tier | 既定の weight | 例 |
+|---|---|---|
+| `primary` | 0.8 | 本人や関係者の証言、セッション記録、マルチトラックやステムを実際に確かめた人の説明 |
+| `reference` | 0.7 | 定評のある研究書（Lewisohn、MacDonald、Everett、Winn、Pollack など） |
+| `secondary` | 0.5 | 参考サイト、出版された楽譜、記事 |
+| `community` | 0.3 | フォーラム、ニュースグループ、ファンの採譜、耳での聞き取り |
+
+一次資料でも食い違うことはあります（例: A Day in the Life の Emerick と Okell）。格は「どれだけ信じるか」の目安で、正しさの保証ではありません。
+
+## 合成
+
+`npm run recompute` が、根拠から確率を計算して `data/songs/*.json` に書き込みます。手で数字は書きません。`npm run check` は、書かれた確率が計算と合っているかを確かめます。
+
+1. 事前分布は4人一様（各 0.25）です。
+2. 根拠1件は「確率 weight で正しく、そうでなければ何も言っていない」と読みます。歌っているのがメンバー m のとき、その根拠が出てくる尤度は
+   `weight × q(m) + (1 − weight) / 4`
+   です。q は根拠が挙げたメンバーへの配分で、`supports` が1人ならその人に 1、k 人なら各 1/k、誰も挙げていなければ全員 1/4（確率は動かない）。`kind: "model"` の根拠は `scores` をそのまま q に使います。
+3. 根拠ごとの尤度を掛け合わせて正規化し、小数3桁に丸めます（合計がちょうど 1 になるように）。
+
+たとえば weight 0.7 の根拠が1件だけ Paul を挙げると Paul は約 78%、weight 0.7 と 0.5 の2件がそろうと約 95% になります。
+
+### status
+
+status は編集者が決めますが、`npm run check` が数字と合っているかを確かめます。
+
+- `open`: 根拠なし。4人とも 0.25。
+- `leaning`: 根拠があり、まだ固まっていない。
+- `consensus`: 最も高い確率が 0.85 以上。複数人のユニゾン（`vocal_mode: "multi-singer-unison"`）では、根拠が挙げた人数ぶんの上位の和で見ます。
+- `disputed`: 根拠同士がはっきり食い違う。対立する根拠が2件以上必要です。確率は計算どおりに出しますが、平均で丸めて対立を隠さず、食い違いがあることを見せます。
 
 モデルの精度が検証できたら（例: リードが確定している曲での正解率）、`model` の重みをその精度から決めるようにします。
+
+## 通説のリード（credited_lead）
+
+`data/albums.json` の各曲には、作曲者（`writers`）と、一般に知られているリード・ボーカル（`credited_lead`）を載せています。これは根拠ではなく、確率は動かしません。曲目と曲ページで参考として見せるだけです。
+
+ビートルズ以外の声（ファン、セッション合唱団など）は、4人の確率では表せません。そうした事実は曲のメモや `credited_lead.note` に書きます。
 
 ## ユニゾン・ダブルトラック・未分離
 
@@ -44,7 +88,7 @@
 
 - 話者埋め込みのモデルの選定と、参照セットの作り方（どの曲を「確定」とみなすか）
 - 文献同士が矛盾したときの重みづけ
-- `scripts/recompute-probabilities.mjs`（根拠から確率を再計算する監査用 CLI）の実装
+- 出典の格ごとの重みが妥当か（いまは目安の値）
 
 ---
 
@@ -54,7 +98,15 @@
 
 **Kinds of evidence.** `model` (separation plus speaker embeddings; always name the model and version, keep the four raw scores in `scores` and separation metrics in `model_meta`), `documentary` (primary sources outweigh secondary ones), `session-record` (narrows candidates by who recorded on which date) and `listening` (weak on its own).
 
-**Combining (provisional).** Start from a uniform prior of 0.25 each. Each piece of evidence raises the likelihood of its `supports` member(s) in proportion to `weight`; multiply and normalise. Evidence that supports several members raises each equally. When evidence strongly conflicts, do not average it away: mark the part `disputed`.
+**Times.** `time_basis` says how far to trust them: `measured` (default), `approximate` (from literature or song structure, about ±5 s, shown as ≈) or `unmeasured` (no `start` / `end`).
+
+**Source tiers.** Evidence carries a `tier` that sets its default weight: `primary` 0.8 (participants, session documentation, multitrack inspection), `reference` 0.7 (established books), `secondary` 0.5 (reference websites, sheet music, journalism), `community` 0.3 (forums, fan transcriptions, listening).
+
+**Combining.** `npm run recompute` writes the probabilities; nobody types them by hand, and `npm run check` verifies them. Start from 0.25 each. Each piece of evidence is read as right with probability `weight` and uninformative otherwise, so its likelihood for member m is `weight × q(m) + (1 − weight) / 4`, where q splits the claim over the members it names (1/k each for k members, 1/4 each when it names nobody, the raw `scores` for model output). Multiply, normalise, round to three decimals. One weight-0.7 source naming Paul gives him about 78%; adding a 0.5 source gives about 95%.
+
+**Status.** Chosen by the editor and checked against the numbers: `open` has no evidence; `consensus` needs a top probability of at least 0.85 (for multi-singer unison, the top k combined, k being the number of singers the evidence names); `disputed` needs at least two conflicting pieces of evidence and shows the conflict instead of averaging it away.
+
+**Credited lead.** `writers` and `credited_lead` in `data/albums.json` are the commonly cited credits. They are context, not evidence, and do not move probabilities. Non-Beatle voices (fans, session choirs) cannot be expressed as the four-member probabilities and are described in notes instead.
 
 **Unison, double-tracking, unresolved.** `double-tracked` is one singer over themselves. `multi-singer-unison` is two or more people on the same line; split the probability between them and write `supports: ["john", "paul"]`. `unresolved` marks components the separation could not split; keep the probabilities broad and set a high `uncertainty`.
 

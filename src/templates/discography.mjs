@@ -52,13 +52,27 @@ function chartedSection(cat, prefix) {
       return (a.home?.album.release_date ?? "9999").localeCompare(b.home?.album.release_date ?? "9999");
     });
 
+  // Open questions get cards; settled songs are listed compactly underneath.
+  const underReview = chartedSongs.filter((s) => s.summary.status !== "consensus");
+  const settled = chartedSongs
+    .filter((s) => s.summary.status === "consensus")
+    .sort((a, b) => a.title.localeCompare(b.title, "en"));
+
   return html`<section class="home-section" id="charted" aria-labelledby="charted-h">
   <div class="section-bar">
     <h2 class="section-bar__title" id="charted-h">Charted &amp; Under Review</h2>
     ${chartedSongs.length ? legend() : ""}
   </div>
   ${chartedSongs.length
-    ? html`<div class="charted-grid">${chartedSongs.map((s) => chartedCard(s, prefix))}</div>`
+    ? html`${underReview.length ? html`<div class="charted-grid">${underReview.map((s) => chartedCard(s, prefix))}</div>` : ""}
+      ${settled.length
+        ? html`<div class="settled">
+          <h3 class="settled__head">Consensus <span class="settled__count mono">${settled.length} songs</span></h3>
+          <ul class="settled__list">${settled.map(
+            (s) => html`<li><a href="${prefix}songs/${s.id}/">${s.title}</a> <span class="settled__meta mono">${s.home?.album.year ?? ""}</span></li>`,
+          )}</ul>
+        </div>`
+        : ""}`
     : html`<div class="empty-card">
       <h3 class="empty-card__title">First analyses in progress</h3>
       <p class="empty-card__body">Every vocal part begins from a uniform 25% prior across John, Paul, George, and Ringo. Model output, documentary citations, studio logs, and close listening notes move the distribution as evidence is reviewed.</p>

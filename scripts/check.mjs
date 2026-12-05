@@ -10,6 +10,7 @@
 import { readFileSync, readdirSync, existsSync, openSync, readSync, closeSync, statSync } from "node:fs";
 import { join, relative, extname, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { MEMBERS, combine, CONSENSUS_MIN } from "../src/lib/combine.mjs";
 import Ajv from "ajv";
 import addFormats from "ajv-formats";
 
@@ -233,7 +234,7 @@ function checkSong(path, song, { inCatalogue }) {
   const sectionIds = new Set();
   for (const [si, section] of (song.sections ?? []).entries()) {
     const sw = `${file} / ${section.name}`;
-    if (section.end <= section.start) fail(`${sw}: end が start 以前`);
+    if (section.start != null && section.end <= section.start) fail(`${sw}: end が start 以前`);
     if (song.duration_sec && section.end > song.duration_sec + 0.5) fail(`${sw}: end が duration_sec を超えている`);
     if (section.start_sample != null && section.end_sample != null && section.end_sample <= section.start_sample) fail(`${sw}: end_sample が start_sample 以前`);
     if (section.id) {
@@ -257,12 +258,25 @@ function checkSong(path, song, { inCatalogue }) {
       if (Math.abs(sum - 1) > 0.01) fail(`${pw}: 確率の合計が ${sum.toFixed(3)}（1 にする）`);
       if (part.status === "open" && values.some((v) => Math.abs(v - 0.25) > EPS)) fail(`${pw}: status が open のときは 4人とも 0.25`);
       if (part.status !== "open" && !part.evidence?.length) fail(`${pw}: status が ${part.status} なのに evidence が空`);
+      if (part.status === "open" && part.evidence?.length) fail(`${pw}: evidence があるのに status が open`);
+      if (part.evidence?.length) {
+        const expect = combine(part.evidence);
+        if (MEMBERS.some((m) => Math.abs((p[m] ?? 0) - expect[m]) > 0.0015)) {
+          fail(`${pw}: 確率が evidence から計算した値と違う（npm run recompute）: ${JSON.stringify(expect)}`);
+        }
+        // 複数人のユニゾンは、根拠が挙げる人数ぶんの上位の和で見る
+        const singers = part.vocal_mode === "multi-singer-unison" ? Math.max(1, ...part.evidence.map((e) => (Array.isArray(e.supports) ? e.supports.length : 1))) : 1;
+        const top = [...values].sort((a, b) => b - a).slice(0, singers).reduce((a, b) => a + b, 0);
+        if (part.status === "consensus" && top < CONSENSUS_MIN - 1e-9) fail(`${pw}: consensus なのに上位${singers}人の確率が ${top.toFixed(3)}（${CONSENSUS_MIN} 以上が必要）`);
+        if (part.status === "disputed" && part.evidence.length < 2) fail(`${pw}: disputed には対立する根拠が2件以上必要`);
+      }
       for (const ev of part.evidence ?? []) {
         if (ev.scores) {
           const s = Object.values(ev.scores).reduce((a, b) => a + b, 0);
           if (Math.abs(s - 1) > 0.02) fail(`${pw}: evidence "${ev.id ?? ev.summary.slice(0, 20)}" の scores の合計が ${s.toFixed(3)}`);
         }
         if (ev.kind !== "model" && (ev.scores || ev.model_meta)) fail(`${pw}: scores / model_meta は kind: model の根拠だけ`);
+        if (ev.weight == null && !ev.tier) fail(`${pw}: evidence "${ev.id ?? ev.summary.slice(0, 20)}" に weight も tier も無い`);
       }
       void si; void pi;
     }

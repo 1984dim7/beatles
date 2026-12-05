@@ -68,8 +68,10 @@ export function summarize(song) {
   const statuses = [];
   let disputedParts = 0;
   let evidenceCount = 0;
+  // Weight by section length when every section is timed; otherwise count sections equally.
+  const timed = song.sections.every((s) => s.start != null && s.end != null);
   for (const section of song.sections) {
-    const len = Math.max(section.end - section.start, 0.001);
+    const len = timed ? Math.max(section.end - section.start, 0.001) : 1;
     for (const part of section.parts) {
       statuses.push(part.status);
       if (part.status === "disputed") disputedParts++;
@@ -83,7 +85,7 @@ export function summarize(song) {
   if (statuses.includes("disputed")) status = "disputed";
   else if (statuses.every((s) => s === "consensus")) status = "consensus";
   else if (statuses.some((s) => s === "leaning" || s === "consensus")) status = "leaning";
-  return { status, mean, parts: statuses.length, disputedParts, evidenceCount };
+  return { status, mean, parts: statuses.length, disputedParts, evidenceCount, timed };
 }
 
 export function adjacentAlbums(albums, albumId) {
@@ -126,6 +128,24 @@ export function percent(p) {
   return `${Math.round(p * 100)}%`;
 }
 
+export const membersLabel = (list) => {
+  const names = list.map((m) => MEMBER_NAME[m]);
+  return names.length > 1 ? `${names.slice(0, -1).join(", ")} & ${names.at(-1)}` : names[0];
+};
+
+// "John (with Paul)", "John & Paul", "Paul (with John, George & Ringo)"
+export function creditLabel(credit) {
+  if (!credit) return null;
+  return credit.with ? `${membersLabel(credit.lead)} (with ${membersLabel(credit.with)})` : membersLabel(credit.lead);
+}
+
+// "2:18–2:45", "≈ 2:18–2:45", or null when the section has no times.
+export function sectionTime(section) {
+  if (section.start == null || section.end == null) return null;
+  const range = `${clock(section.start)}–${clock(section.end)}`;
+  return section.time_basis === "approximate" ? `≈ ${range}` : range;
+}
+
 export function positionLabel(track) {
   if (track.group) return `${track.group} · ${pad2(track.track_number)}`;
   if (track.side) return `Side ${track.side} · ${pad2(track.track_number)}`;
@@ -140,7 +160,7 @@ export function issueUrl({ song, section, part }) {
   params.set("song", `${song.title} (${song.id})`);
   if (section) {
     params.set("section", section.id ? `${section.name} (#sec-${section.id})` : section.name);
-    params.set("time", `${clock(section.start)}–${clock(section.end)}`);
+    if (section.start != null) params.set("time", `${clock(section.start)}–${clock(section.end)}${section.time_basis === "approximate" ? " (approx.)" : ""}`);
     if (section.source_mix) params.set("mix", section.source_mix);
   }
   if (part) params.set("part", part.role);

@@ -1,6 +1,6 @@
 // Dedicated album page: breadcrumb, 2-column header, side-by-side tracklists, and chronological album pager.
 import { html, safeUrl } from "../lib/html.mjs";
-import { adjacentAlbums, albumYear, longDate, pad2 } from "../lib/data.mjs";
+import { adjacentAlbums, albumYear, creditLabel, longDate, pad2 } from "../lib/data.mjs";
 import { microBar, stamp } from "./bands.mjs";
 import { sleeve } from "./discography.mjs";
 import { breadcrumb, legend } from "./layout.mjs";
@@ -38,7 +38,9 @@ function trackRow(track, songs, prefix) {
     </li>`;
   }
   const href = `${prefix}songs/${track.song_id}/`;
-  const origin = track.origin_note ? html`<span class="track__origin">${track.origin_note}</span>` : "";
+  const creditText = [creditLabel(track.credited_lead), track.writers].filter(Boolean).join(" · ");
+  const credit = creditText ? html`<span class="track__credit">${creditText}</span>` : "";
+  const origin = html`${credit}${track.origin_note ? html`<span class="track__origin">${track.origin_note}</span>` : ""}`;
   if (song.summary) {
     const s = song.summary;
     return html`<li class="track" data-state="${s.status}">

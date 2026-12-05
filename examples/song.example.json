@@ -41,7 +41,7 @@
           "voice_id": "v2",
           "vocal_mode": "single",
           "pitch_range": "E4–A4",
-          "probabilities": { "john": 0.1, "paul": 0.75, "george": 0.15, "ringo": 0 },
+          "probabilities": { "john": 0.08, "paul": 0.852, "george": 0.042, "ringo": 0.026 },
           "status": "leaning",
           "evidence": [
             {

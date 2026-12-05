@@ -1,6 +1,6 @@
 // Song analysis page: vocal attribution first, cited evidence, and recording/provenance metadata below.
 import { html, safeUrl } from "../lib/html.mjs";
-import { MEMBER_NAME, MEMBERS, adjacentTracks, clock, issueUrl, positionLabel, percent, longDate } from "../lib/data.mjs";
+import { MEMBER_NAME, MEMBERS, adjacentTracks, clock, creditLabel, issueUrl, positionLabel, percent, longDate, sectionTime } from "../lib/data.mjs";
 import { band, stamp } from "./bands.mjs";
 import { breadcrumb, legend } from "./layout.mjs";
 
@@ -22,6 +22,13 @@ const KIND_LABEL = {
   listening: "Listening",
 };
 
+const TIER_LABEL = {
+  primary: "Primary source",
+  reference: "Reference book",
+  secondary: "Secondary source",
+  community: "Community",
+};
+
 const MODE_LABEL = {
   single: "Single voice",
   "double-tracked": "Double-tracked",
@@ -36,7 +43,7 @@ function minimap(song) {
   <ol class="minimap__list">
     ${sections.map(
       (s, i) =>
-        html`<li><a class="minimap__item" href="#sec-${s.id ?? i + 1}"><span class="minimap__name">${s.name}</span><span class="minimap__time mono">${clock(s.start)}</span>${partsDots(s)}</a></li>`,
+        html`<li><a class="minimap__item" href="#sec-${s.id ?? i + 1}"><span class="minimap__name">${s.name}</span><span class="minimap__time mono">${s.start != null ? `${s.time_basis === "approximate" ? "≈" : ""}${clock(s.start)}` : "—"}</span>${partsDots(s)}</a></li>`,
     )}
   </ol>
 </nav>`;
@@ -53,6 +60,7 @@ function evidenceCard(ev) {
   return html`<li class="ev ev--${ev.kind}">
   <p class="ev__head">
     <span class="ev__kind">${KIND_LABEL[ev.kind] ?? ev.kind}</span>
+    ${ev.tier ? html`<span class="ev__tier">${TIER_LABEL[ev.tier]}</span>` : ""}
     ${ev.supports ? html`<span class="ev__supports">→ ${supportsLabel(ev.supports)}</span>` : ""}
     ${ev.weight != null ? html`<span class="ev__weight mono">Weight ${ev.weight}</span>` : ""}
     ${ev.created_at ? html`<span class="ev__date mono">${ev.created_at}</span>` : ""}
@@ -100,7 +108,7 @@ function sectionBlock(song, section, index) {
   return html`<section class="section" id="sec-${sid}" aria-labelledby="sec-${sid}-h">
   <header class="section__head">
     <h2 class="section__name" id="sec-${sid}-h">${section.name}</h2>
-    <p class="section__time mono">${clock(section.start)}–${clock(section.end)}${section.source_mix ? html` · ${MIX_LABEL[section.source_mix]}` : ""}</p>
+    <p class="section__time mono">${sectionTime(section) ?? "Time not yet measured"}${section.source_mix ? html` · ${MIX_LABEL[section.source_mix]}` : ""}${section.time_basis === "approximate" ? html` · <span class="section__approx">approximate, not yet measured</span>` : ""}</p>
     <button class="btn btn--copy" type="button" data-copy-hash="#sec-${sid}" hidden><span data-copy-label>Copy link</span></button>
   </header>
   ${section.parts.map((part, i) => partBlock(song, section, part, sid, i))}
@@ -128,6 +136,13 @@ function provenanceSection(song, prefix) {
       label: home.album.category === "other" ? "Listed under" : "Album",
       value: html`<a href="${prefix}albums/${home.album.id}/">${home.album.title}</a>${home.album.catalog_number ? html` <span class="mono provenance__muted">${home.album.catalog_number}</span>` : ""}`,
     });
+    if (home.track.writers) items.push({ label: "Written by", value: home.track.writers });
+    if (home.track.credited_lead) {
+      items.push({
+        label: "Credited lead",
+        value: html`${creditLabel(home.track.credited_lead)}${home.track.credited_lead.note ? html` <span class="provenance__muted">— ${home.track.credited_lead.note}</span>` : ""}`,
+      });
+    }
     items.push({
       label: "Position",
       value: html`<span class="mono">${positionLabel(home.track)}</span>`,
@@ -221,7 +236,7 @@ export function dossier(song, prefix) {
         ${stamp(summary.status)}
         <span class="dossier__parts mono">${summary.parts} ${summary.parts === 1 ? "part" : "parts"} · ${MEMBERS.map((m) => `${MEMBER_NAME[m]} ${percent(summary.mean[m])}`).join(" · ")}</span>
       </div>
-      <p class="dossier__note">Weighted mean across all parts by section duration</p>`
+      <p class="dossier__note">${summary.timed ? "Weighted mean across all parts by section duration" : "Mean across all parts"}</p>`
       : ""}
     <div class="dossier__actions">
       ${listen ? html`<a class="btn" href="${safeUrl(listen)}" rel="noopener noreferrer">Listen on Spotify</a>` : ""}
