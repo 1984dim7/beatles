@@ -1,6 +1,6 @@
 // Home page: compact hero, Charted & Under Review showcase, and full discography grid.
 import { html, safeUrl } from "../lib/html.mjs";
-import { ERAS, REPO, eraOf } from "../lib/data.mjs";
+import { ERAS, REPO, albumYear, eraOf } from "../lib/data.mjs";
 import { microBar, stamp } from "./bands.mjs";
 import { legend } from "./layout.mjs";
 
@@ -17,7 +17,7 @@ export function sleeve(album, cover, { eager = false } = {}) {
   return html`<div class="sleeve" data-sleeve>
     <div class="sleeve__type" aria-hidden="true">
       <span class="sleeve__title">${album.title}</span>
-      <span class="sleeve__year mono">${album.year}</span>
+      <span class="sleeve__year mono">${albumYear(album)}</span>
     </div>
     ${src
       ? html`<img class="sleeve__img" src="${safeUrl(src)}" alt="" width="300" height="300" ${eager ? "" : html`loading="lazy"`} decoding="async" referrerpolicy="no-referrer" data-layer="${layer}" ${spotify ? html`data-spotify="${spotify}"` : ""} ${mbid ? html`data-mbid="${mbid}"` : ""}>`
@@ -49,7 +49,7 @@ function chartedSection(cat, prefix) {
     .sort((a, b) => {
       const d = (STATUS_ORDER[a.summary.status] ?? 9) - (STATUS_ORDER[b.summary.status] ?? 9);
       if (d !== 0) return d;
-      return (a.home?.album.release_date ?? "").localeCompare(b.home?.album.release_date ?? "");
+      return (a.home?.album.release_date ?? "9999").localeCompare(b.home?.album.release_date ?? "9999");
     });
 
   return html`<section class="home-section" id="charted" aria-labelledby="charted-h">
@@ -78,7 +78,7 @@ function albumCard(album, songs, prefix, covers, { firstOfYear, eager }) {
   <a class="album__link" href="${prefix}albums/${album.id}/">
     ${sleeve(album, covers.get(album.id), { eager })}
     <span class="album__title">${album.title}</span>
-    <span class="album__meta mono">${album.year} · ${album.tracks.length} tracks${charted ? ` · ${charted} charted` : ""}</span>
+    <span class="album__meta mono">${albumYear(album)} · ${album.tracks.length} tracks${charted ? ` · ${charted} charted` : ""}</span>
   </a>
 </article>`;
 }
@@ -113,6 +113,7 @@ export function discography(cat, prefix, covers) {
         <ol class="years mono" aria-label="Jump to year">
           ${YEARS.map((y) => html`<li><a href="#y${y}">${y}</a></li>`)}
           <li><a href="#era-pm">Past Masters</a></li>
+          <li><a href="#era-other">Other</a></li>
         </ol>
       </div>
     </div>

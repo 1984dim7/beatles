@@ -1,6 +1,6 @@
 // Dedicated album page: breadcrumb, 2-column header, side-by-side tracklists, and chronological album pager.
 import { html, safeUrl } from "../lib/html.mjs";
-import { adjacentAlbums, longDate, pad2 } from "../lib/data.mjs";
+import { adjacentAlbums, albumYear, longDate, pad2 } from "../lib/data.mjs";
 import { microBar, stamp } from "./bands.mjs";
 import { sleeve } from "./discography.mjs";
 import { breadcrumb, legend } from "./layout.mjs";
@@ -10,15 +10,16 @@ const spotifyAlbum = (id) => `https://open.spotify.com/album/${id}`;
 function groupBySide(album) {
   const groups = [];
   for (const track of album.tracks) {
-    const key = `${track.disc}-${track.side ?? "cd"}`;
+    const key = `${track.disc}-${track.side ?? "cd"}-${track.group ?? ""}`;
     let g = groups.find((x) => x.key === key);
-    if (!g) groups.push((g = { key, disc: track.disc, side: track.side, tracks: [] }));
+    if (!g) groups.push((g = { key, disc: track.disc, side: track.side, group: track.group, tracks: [] }));
     g.tracks.push(track);
   }
   return groups;
 }
 
 function sideHeading(album, g) {
+  if (g.group) return g.group;
   if (!g.side) return "CD";
   const hasMultipleDiscs = album.tracks.some((t) => t.disc > 1);
   return hasMultipleDiscs ? `Disc ${g.disc} · Side ${g.side}` : `Side ${g.side}`;
@@ -80,8 +81,14 @@ export function albumPage(album, { albums, songs }, prefix, cover) {
     </div>
     <div class="album-hero__info">
       <h1 class="album-hero__title">${album.title}</h1>
-      <p class="album-hero__meta mono">${longDate(album.release_date)} · ${album.label} · ${album.catalog_number}</p>
+      <p class="album-hero__meta mono">${album.release_date ? `${longDate(album.release_date)} · ${album.label} · ${album.catalog_number}` : album.era_label}</p>
       ${album.note ? html`<p class="album-hero__note">${album.note}</p>` : ""}
+      ${album.sources
+        ? html`<p class="album-hero__sources">Drawn from ${album.sources.map(
+            (s, i) =>
+              html`${i ? (i === album.sources.length - 1 ? ", and " : ", ") : ""}<a href="${safeUrl(`https://musicbrainz.org/release-group/${s.musicbrainz_release_group_id}`)}" rel="noopener noreferrer">${s.title}</a> <span class="mono">(${s.year})</span>`,
+          )}.</p>`
+        : ""}
       <p class="album-hero__progress mono">${charted} of ${vocalTracks.length} vocal tracks charted · ${album.tracks.length} total tracks</p>
       ${spotify
         ? html`<div class="album-hero__actions"><a class="btn" href="${safeUrl(spotifyAlbum(spotify))}" rel="noopener noreferrer">Listen on Spotify</a></div>`
@@ -106,13 +113,13 @@ export function albumPage(album, { albums, songs }, prefix, cover) {
 
   <nav class="pager" aria-label="Adjacent releases">
     <div class="pager__prev">
-      ${prev ? html`<a class="pager__link" href="${prefix}albums/${prev.id}/">← ${prev.title} <span class="pager__meta mono">(${prev.year})</span></a>` : ""}
+      ${prev ? html`<a class="pager__link" href="${prefix}albums/${prev.id}/">← ${prev.title} <span class="pager__meta mono">(${albumYear(prev)})</span></a>` : ""}
     </div>
     <div class="pager__center">
       <a class="pager__hub" href="${prefix}#discography">All releases</a>
     </div>
     <div class="pager__next">
-      ${next ? html`<a class="pager__link" href="${prefix}albums/${next.id}/">${next.title} <span class="pager__meta mono">(${next.year})</span> →</a>` : ""}
+      ${next ? html`<a class="pager__link" href="${prefix}albums/${next.id}/">${next.title} <span class="pager__meta mono">(${albumYear(next)})</span> →</a>` : ""}
     </div>
   </nav>
 </main>`;

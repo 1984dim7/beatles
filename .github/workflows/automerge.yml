@@ -1,0 +1,49 @@
+name: automerge
+
+# リポジトリのオーナーが開いた PR は、validate が通ったら自動で main にマージし、続けて deploy を走らせる。
+# - 止めたいときは PR を draft にする
+# - 他人（fork）の PR は対象外。validate が通った時点の commit から変わっていればマージしない
+# - GITHUB_TOKEN でのマージは push イベントを起こさないので、deploy は workflow_dispatch で明示的に呼ぶ
+# - workflow_run は main にあるこのファイルだけが動く。PR のコードは checkout しない
+on:
+  workflow_run:
+    workflows: [validate]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: automerge-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Merge the owner's PR and deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          pr=$(gh pr list --repo "$REPO" --head "$HEAD_BRANCH" --base main --state open \
+            --json number,author,headRefOid,isDraft \
+            --jq "[.[] | select(.author.login == env.OWNER and .headRefOid == env.HEAD_SHA and (.isDraft | not))][0].number // empty")
+          if [ -z "$pr" ]; then
+            echo "No open, non-draft PR by $OWNER at $HEAD_SHA on $HEAD_BRANCH; nothing to merge."
+            exit 0
+          fi
+          gh pr merge "$pr" --repo "$REPO" --merge --match-head-commit "$HEAD_SHA"
+          gh workflow run deploy.yml --repo "$REPO" --ref main
+          echo "Merged #$pr and started deploy."

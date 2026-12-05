@@ -656,6 +656,13 @@ html:not(.js) .sleeve__img { opacity: 1; }
   font-size: 0.95rem;
   color: var(--ink-secondary);
 }
+.album-hero__sources {
+  margin: 0.6rem 0 0;
+  max-width: 42rem;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+.album-hero__sources a { color: var(--ink-secondary); }
 .album-hero__progress {
   margin: 0.85rem 0 0;
   font-size: 0.82rem;
@@ -1136,7 +1143,11 @@ html:not(.js) .sleeve__img { opacity: 1; }
 
 /* ── Responsive breakpoints ─────────────────────────────── */
 @media (max-width: 599px) {
-  .site-nav__links { gap: 0.85rem; font-size: 0.82rem; }
+  /* Brand and links do not fit on one row on phones: put the links on a second row. */
+  :root { --nav-h: 4.75rem; }
+  .site-nav__inner { flex-wrap: wrap; row-gap: 0; align-content: center; padding-top: 0.45rem; }
+  .site-nav__links { width: 100%; gap: 1.1rem; font-size: 0.82rem; }
+  .site-nav__links a { min-height: 40px; }
   .band__values { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem 0.75rem; }
   .pager { grid-template-columns: 1fr; text-align: left; }
   .pager__prev, .pager__center, .pager__next { justify-self: start; text-align: left; }
