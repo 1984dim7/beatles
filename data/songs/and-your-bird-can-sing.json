@@ -1,0 +1,72 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "and-your-bird-can-sing",
+  "title": "And Your Bird Can Sing",
+  "album": "Revolver",
+  "album_id": "revolver",
+  "disc": 1,
+  "side": "B",
+  "track_number": 2,
+  "year": 1966,
+  "notes": "Premise check: the released harmonies are settled. The mysteries are elsewhere: the Anthology 2 take where the two singers break down laughing (Lewisohn finds no record of why), and who played the harmony guitar (Harrison, 1987: Paul and me, or John and me). Compiled from a literature survey on 4 December 2026.",
+  "sections": [
+    {
+      "id": "verses",
+      "name": "Verses",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "probabilities": { "john": 0.775, "paul": 0.075, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "macdonald-john",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "MacDonald: John sings lead.",
+              "supports": "john",
+              "source": "Ian MacDonald, Revolution in the Head (1994; rev. 2005), personnel"
+            }
+          ]
+        },
+        {
+          "id": "harmony-paul",
+          "role": "harmony",
+          "probabilities": { "john": 0.075, "paul": 0.775, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "macdonald-paul",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "MacDonald: Paul harmonises.",
+              "supports": "paul",
+              "source": "Ian MacDonald, Revolution in the Head (1994; rev. 2005), personnel"
+            }
+          ]
+        },
+        {
+          "id": "harmony-george",
+          "role": "harmony",
+          "probabilities": { "john": 0.075, "paul": 0.075, "george": 0.775, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "macdonald-george",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "MacDonald: George harmonises.",
+              "supports": "george",
+              "source": "Ian MacDonald, Revolution in the Head (1994; rev. 2005), personnel"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

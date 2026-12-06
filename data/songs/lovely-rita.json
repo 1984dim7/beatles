@@ -1,0 +1,83 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "lovely-rita",
+  "title": "Lovely Rita",
+  "album": "Sgt. Pepper’s Lonely Hearts Club Band",
+  "album_id": "sgt-pepper",
+  "disc": 1,
+  "side": "B",
+  "track_number": 3,
+  "year": 1967,
+  "notes": "Paul’s intro vocalise is settled. The question is whether outsiders sang on the backing vocals, and on which date they were recorded. Compiled from a literature survey on 4 December 2026. Times are approximate (2009 stereo remaster, about ±5 s) and have not been measured against the audio.",
+  "sections": [
+    {
+      "id": "intro",
+      "name": "Intro vocalise",
+      "time_basis": "approximate",
+      "start": 0,
+      "end": 10,
+      "source_mix": "2009-stereo-remaster",
+      "parts": [
+        {
+          "id": "vocalise",
+          "role": "vocalise",
+          "probabilities": { "john": 0.075, "paul": 0.775, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "macdonald-paul",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "MacDonald credits the lead and the intro vocalise to Paul.",
+              "supports": "paul",
+              "source": "Ian MacDonald, Revolution in the Head (1994; rev. 2005), personnel"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "backing",
+      "name": "Backing vocals",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "backing",
+          "role": "backing vocals",
+          "vocal_mode": "multi-singer-unison",
+          "probabilities": { "john": 0.451, "paul": 0.079, "george": 0.451, "ringo": 0.019 },
+          "status": "disputed",
+          "evidence": [
+            {
+              "id": "macdonald-john-george",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "MacDonald lists only John and George on backing vocals.",
+              "supports": ["john", "george"],
+              "source": "Ian MacDonald, Revolution in the Head (1994; rev. 2005), personnel"
+            },
+            {
+              "id": "lewisohn-overdub",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Session documentation places the group backing vocals on an overdub on 7 March 1967.",
+              "supports": ["john", "paul", "george"],
+              "source": "Mark Lewisohn, The Beatles Recording Sessions (1988)"
+            },
+            {
+              "id": "phillips-outsider",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "primary",
+              "summary": "Shawn Phillips says he sang backing vocals, and Beat Instrumental reported David Crosby at the 24 February session. If so, some backing voices are not a Beatle.",
+              "source": "Shawn Phillips’s own account; Beat Instrumental report of the 24 February 1967 session"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

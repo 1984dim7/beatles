@@ -1,0 +1,57 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "i-want-to-hold-your-hand",
+  "title": "I Want to Hold Your Hand",
+  "album": "Past Masters, Volume One",
+  "album_id": "past-masters-1",
+  "disc": 1,
+  "track_number": 6,
+  "year": 1963,
+  "notes": "Better described as a duet than as lead plus backing: the two alternate unison and harmony and there is no solo passage. On record John carries the tune; on Ed Sullivan (9 February 1964) Paul is more prominent, possibly a microphone balance. Compiled from a literature survey on 4 December 2026. Times are approximate (2009 stereo remaster, about ±5 s) and have not been measured against the audio.",
+  "sections": [
+    {
+      "id": "verses",
+      "name": "Verses",
+      "time_basis": "approximate",
+      "start": 7,
+      "end": 144,
+      "source_mix": "2009-stereo-remaster",
+      "parts": [
+        {
+          "id": "melody",
+          "role": "melody",
+          "probabilities": { "john": 0.775, "paul": 0.075, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: John sings the melody itself, so he can be called the lead.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘I Want to Hold Your Hand’”"
+            }
+          ]
+        },
+        {
+          "id": "harmony",
+          "role": "harmony above",
+          "probabilities": { "john": 0.075, "paul": 0.775, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Paul is given the harmony above John.",
+              "supports": "paul",
+              "source": "Alan W. Pollack, “Notes on ‘I Want to Hold Your Hand’”"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

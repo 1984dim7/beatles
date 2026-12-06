@@ -1,0 +1,102 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "sun-king",
+  "title": "Sun King",
+  "album": "Abbey Road",
+  "album_id": "abbey-road",
+  "disc": 1,
+  "side": "B",
+  "track_number": 4,
+  "year": 1969,
+  "notes": "Reuses the Because method inside the medley: three voices, multi-tracked, so about nine real voices behind three lines. No printed lane assignment: the order below is inferred. Compiled from a literature survey on 4 December 2026.",
+  "sections": [
+    {
+      "id": "harmony",
+      "name": "Harmony passages",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "upper",
+          "role": "upper harmony",
+          "probabilities": { "john": 0.195, "paul": 0.528, "george": 0.194, "ringo": 0.083 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "personnel-three",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Personnel lists name John, Paul and George on the vocals.",
+              "supports": ["john", "paul", "george"],
+              "source": "The Beatles Bible, song pages (personnel)",
+              "source_url": "https://www.beatlesbible.com/songs/"
+            },
+            {
+              "id": "inferred-paul",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "community",
+              "summary": "Inferred from the usual stack and the chorus line analysed by Pedler: Paul on top.",
+              "supports": "paul",
+              "source": "Dominic Pedler, The Songwriting Secrets of the Beatles (2003), pp. 428–433"
+            }
+          ]
+        },
+        {
+          "id": "middle",
+          "role": "middle (melody)",
+          "probabilities": { "john": 0.528, "paul": 0.195, "george": 0.194, "ringo": 0.083 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "personnel-three",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Personnel lists name John, Paul and George on the vocals.",
+              "supports": ["john", "paul", "george"],
+              "source": "The Beatles Bible, song pages (personnel)",
+              "source_url": "https://www.beatlesbible.com/songs/"
+            },
+            {
+              "id": "inferred-john",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "community",
+              "summary": "Inferred: John carries the melody in the middle.",
+              "supports": "john",
+              "source": "Dominic Pedler, The Songwriting Secrets of the Beatles (2003), pp. 428–433"
+            }
+          ]
+        },
+        {
+          "id": "lower",
+          "role": "lower harmony",
+          "probabilities": { "john": 0.195, "paul": 0.194, "george": 0.528, "ringo": 0.083 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "personnel-three",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Personnel lists name John, Paul and George on the vocals.",
+              "supports": ["john", "paul", "george"],
+              "source": "The Beatles Bible, song pages (personnel)",
+              "source_url": "https://www.beatlesbible.com/songs/"
+            },
+            {
+              "id": "inferred-george",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "community",
+              "summary": "Inferred: George at the bottom.",
+              "supports": "george",
+              "source": "Dominic Pedler, The Songwriting Secrets of the Beatles (2003), pp. 428–433"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 // Home page: compact hero, Charted & Under Review showcase, and full discography grid.
 import { html, safeUrl } from "../lib/html.mjs";
-import { ERAS, REPO, eraOf } from "../lib/data.mjs";
+import { ERAS, MEMBER_NAME, REPO, albumYear, eraOf, evidenceLabel, percent, ranked, sentenceCase } from "../lib/data.mjs";
 import { microBar, stamp } from "./bands.mjs";
 import { legend } from "./layout.mjs";
 
@@ -17,7 +17,6 @@ export function sleeve(album, cover, { eager = false } = {}) {
   return html`<div class="sleeve" data-sleeve>
     <div class="sleeve__type" aria-hidden="true">
       <span class="sleeve__title">${album.title}</span>
-      <span class="sleeve__year mono">${album.year}</span>
     </div>
     ${src
       ? html`<img class="sleeve__img" src="${safeUrl(src)}" alt="" width="300" height="300" ${eager ? "" : html`loading="lazy"`} decoding="async" referrerpolicy="no-referrer" data-layer="${layer}" ${spotify ? html`data-spotify="${spotify}"` : ""} ${mbid ? html`data-mbid="${mbid}"` : ""}>`
@@ -29,16 +28,26 @@ function chartedCard(song, prefix) {
   const s = song.summary;
   const home = song.home;
   const partsLabel = `${s.parts} ${s.parts === 1 ? "part" : "parts"}`;
-  const evLabel = `${s.evidenceCount} evidence`;
+  // Show the part in question, not a mean over parts: a mean hides exactly what is disputed.
+  const { section, part, anchor } = s.focus;
+  const [first, second] = ranked(part.probabilities);
+  // "Bridge falsetto · falsetto" says the role twice: drop the role when the section name holds it.
+  const where =
+    s.parts === 1
+      ? sentenceCase(part.role)
+      : section.name.toLowerCase().includes(part.role.toLowerCase())
+        ? section.name
+        : `${section.name} · ${part.role}`;
   return html`<article class="charted-card">
-  <a class="charted-card__link" href="${prefix}songs/${song.id}/">
+  <a class="charted-card__link" href="${prefix}songs/${song.id}/#${anchor}">
     <div class="charted-card__top">
       <span class="charted-card__meta">${home ? `${home.album.title} · ${home.track.year}` : ""}</span>
-      ${stamp(s.status)}
+      ${stamp(part.status)}
     </div>
     <h3 class="charted-card__title">${song.title}</h3>
-    <div class="charted-card__band">${microBar(s.mean, s.status)}</div>
-    <p class="charted-card__counts mono">${partsLabel} · ${evLabel}</p>
+    <p class="charted-card__focus"><span class="charted-card__where">${where}</span><span class="charted-card__lead mono">${MEMBER_NAME[first]} ${percent(part.probabilities[first])} · ${MEMBER_NAME[second]} ${percent(part.probabilities[second])}</span></p>
+    <div class="charted-card__band">${microBar(part.probabilities, part.status)}</div>
+    <p class="charted-card__counts mono">${partsLabel} · ${evidenceLabel(s.evidenceCount)}</p>
   </a>
 </article>`;
 }
@@ -49,8 +58,14 @@ function chartedSection(cat, prefix) {
     .sort((a, b) => {
       const d = (STATUS_ORDER[a.summary.status] ?? 9) - (STATUS_ORDER[b.summary.status] ?? 9);
       if (d !== 0) return d;
-      return (a.home?.album.release_date ?? "").localeCompare(b.home?.album.release_date ?? "");
+      return (a.home?.album.release_date ?? "9999").localeCompare(b.home?.album.release_date ?? "9999");
     });
+
+  // Open questions get cards; settled songs are listed compactly underneath.
+  const underReview = chartedSongs.filter((s) => s.summary.status !== "consensus");
+  const settled = chartedSongs
+    .filter((s) => s.summary.status === "consensus")
+    .sort((a, b) => a.title.localeCompare(b.title, "en"));
 
   return html`<section class="home-section" id="charted" aria-labelledby="charted-h">
   <div class="section-bar">
@@ -58,7 +73,15 @@ function chartedSection(cat, prefix) {
     ${chartedSongs.length ? legend() : ""}
   </div>
   ${chartedSongs.length
-    ? html`<div class="charted-grid">${chartedSongs.map((s) => chartedCard(s, prefix))}</div>`
+    ? html`${underReview.length ? html`<div class="charted-grid">${underReview.map((s) => chartedCard(s, prefix))}</div>` : ""}
+      ${settled.length
+        ? html`<div class="settled">
+          <h3 class="settled__head">Consensus <span class="settled__count mono">${settled.length} songs</span></h3>
+          <ul class="settled__list">${settled.map(
+            (s) => html`<li><a href="${prefix}songs/${s.id}/">${s.title}</a> <span class="settled__meta mono">${s.home?.track.year ?? ""}</span></li>`,
+          )}</ul>
+        </div>`
+        : ""}`
     : html`<div class="empty-card">
       <h3 class="empty-card__title">First analyses in progress</h3>
       <p class="empty-card__body">Every vocal part begins from a uniform 25% prior across John, Paul, George, and Ringo. Model output, documentary citations, studio logs, and close listening notes move the distribution as evidence is reviewed.</p>
@@ -78,7 +101,7 @@ function albumCard(album, songs, prefix, covers, { firstOfYear, eager }) {
   <a class="album__link" href="${prefix}albums/${album.id}/">
     ${sleeve(album, covers.get(album.id), { eager })}
     <span class="album__title">${album.title}</span>
-    <span class="album__meta mono">${album.year} · ${album.tracks.length} tracks${charted ? ` · ${charted} charted` : ""}</span>
+    <span class="album__meta mono">${albumYear(album)} · ${album.tracks.length} tracks${charted ? ` · ${charted} charted` : ""}</span>
   </a>
 </article>`;
 }
@@ -87,6 +110,9 @@ export function discography(cat, prefix, covers) {
   const { albums, songs, stats } = cat;
   const seenYears = new Set();
   let index = 0;
+  const hasStatus = (album, test) => album.tracks.some((tr) => test(songs.get(tr.song_id).summary));
+  const chartedAlbums = albums.filter((a) => hasStatus(a, Boolean)).length;
+  const disputedAlbums = albums.filter((a) => hasStatus(a, (s) => s?.status === "disputed")).length;
   const disputedNote =
     stats.disputedParts > 0
       ? ` · ${stats.disputedParts} ${stats.disputedParts === 1 ? "disputed part" : "disputed parts"}`
@@ -107,12 +133,13 @@ export function discography(cat, prefix, covers) {
       <div class="catalogue__controls">
         <div class="filter" role="group" aria-label="Filter releases" data-filter-group hidden>
           <button type="button" data-filter-value="all" aria-pressed="true">All</button>
-          <button type="button" data-filter-value="charted" aria-pressed="false">Charted</button>
-          <button type="button" data-filter-value="disputed" aria-pressed="false">Disputed</button>
+          <button type="button" data-filter-value="charted" aria-pressed="false">Charted <span class="filter__n mono">${chartedAlbums}</span></button>
+          <button type="button" data-filter-value="disputed" aria-pressed="false">Disputed <span class="filter__n mono">${disputedAlbums}</span></button>
         </div>
         <ol class="years mono" aria-label="Jump to year">
           ${YEARS.map((y) => html`<li><a href="#y${y}">${y}</a></li>`)}
           <li><a href="#era-pm">Past Masters</a></li>
+          <li><a href="#era-other">Other</a></li>
         </ol>
       </div>
     </div>

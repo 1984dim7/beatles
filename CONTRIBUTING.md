@@ -23,6 +23,7 @@
 - 1つのパートの `probabilities` は合計を 1 にします。
 - 根拠がないうちは、4人とも 0.25 で `status: "open"` にします（open で 0.25 以外はエラー）。
 - `status` を `open` 以外にするには、`evidence` が1件以上必要です。
+- 根拠には `tier`（primary / reference / secondary / community）を付け、確率は手で書かずに `npm run recompute` で計算します（[METHODOLOGY.md](METHODOLOGY.md)）。
 - セクションには `id`（例: `bridge-1`）、パートにも `id` を付けます。直リンク `#sec-bridge-1` と Issue の突合に使います。一度公開した `id` は変えないでください。
 - ユニゾンや候補の絞り込みは `"supports": ["john", "paul"]`、1パートを2人で歌っている場合は `"vocal_mode": "multi-singer-unison"`、分離しきれていない成分は `"vocal_mode": "unresolved"` で表します。
 - 確率を動かす PR には、どの根拠でどう動かしたかを説明に書いてください。
@@ -59,6 +60,7 @@ Rules (mostly enforced by `npm run check`):
 - Each part's `probabilities` sum to 1.
 - With no evidence, all four are 0.25 and `status` is `"open"`.
 - Any other `status` needs at least one `evidence` entry.
+- Give each piece of evidence a `tier` (primary / reference / secondary / community) and let `npm run recompute` compute the probabilities; do not type them by hand (see [METHODOLOGY.md](METHODOLOGY.md)).
 - Sections and parts carry stable `id`s (e.g. `bridge-1`). They are used for deep links and for merging evidence; never rename a published id.
 - Use `"supports": ["john", "paul"]` for unison or a narrowed-down pair, `"vocal_mode": "multi-singer-unison"` when two people share one part, and `"vocal_mode": "unresolved"` for components the separation could not split.
 - Explain in the PR which evidence moved which probability, and why.

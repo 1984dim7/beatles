@@ -17,12 +17,13 @@ Which Beatle sings which part? This is an open, data-driven attempt to answer th
 
 | パス | 中身 |
 |---|---|
-| `data/albums.json` | ディスコグラフィ: 15リリース・226トラック（UK オリジナル LP 12作、*Magical Mystery Tour*、*Past Masters* Vol. 1・2）。Side ごとの曲順と外部 ID（Spotify / MusicBrainz）を持つ。画像は持たない |
+| `data/albums.json` | ディスコグラフィ: 15リリース・226トラック（UK オリジナル LP 12作、*Magical Mystery Tour*、*Past Masters* Vol. 1・2）と、どれにも入っていない68曲をまとめた「Other Recordings」（*Anthology* 1–3、BBC 音源、1995年以降のシングル。出典は `sources` に MusicBrainz ID で記録）。Side ごとの曲順、作曲者（`writers`）、通説のリード・ボーカル（`credited_lead`。根拠ではない）、外部 ID（Spotify / MusicBrainz）を持つ。画像は持たない |
 | `data/index.json` | 解析を公開している曲の id 一覧 |
-| `data/songs/<id>.json` | 1曲ぶんの推定と根拠。`<id>` は `albums.json` の `song_id` |
+| `data/songs/<id>.json` | 1曲ぶんの推定と根拠。`<id>` は `albums.json` の `song_id`。最初の56曲は2026年12月4日の文献調査（論争パート、リードが確実な曲、3声ハーモニー）から作った |
 | `schema/*.schema.json` | データの形式 |
 | `examples/song.example.json` | 書き方の見本 |
 | `scripts/check.mjs` | 検査（ファイル全体・スキーマ・確率・歌詞の転載・クライアントコード） |
+| `scripts/recompute-probabilities.mjs` | 根拠から確率を計算して `data/songs/` に書き込む（`npm run recompute`） |
 | `scripts/build.mjs` | 静的サイトを `dist/` に書き出す（曲ごとの OGP 画像も） |
 | `src/` | ビルド用のテンプレート |
 | `assets/` | CSS・クライアント JS・ファビコン |

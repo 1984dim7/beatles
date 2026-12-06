@@ -16,10 +16,12 @@ export const ERAS = [
   { id: "era-1967", label: "1967–1968", years: [1967, 1968] },
   { id: "era-1969", label: "1969–1970", years: [1969, 1970] },
   { id: "era-pm", label: "Past Masters", sub: "1962–1970 singles & EP tracks", categories: ["singles-compilation"] },
+  { id: "era-other", label: "Other", sub: "Anthology, BBC sessions & later singles", categories: ["other"] },
 ];
 
 export function eraOf(album) {
-  if (album.category === "singles-compilation") return "era-pm";
+  const byCategory = ERAS.find((e) => e.categories?.includes(album.category));
+  if (byCategory) return byCategory.id;
   return ERAS.find((e) => e.years?.includes(album.year)).id;
 }
 
@@ -50,7 +52,7 @@ export function loadCatalogue(root, { withExample = false } = {}) {
     example = { id: data.id, title: data.title, appearances: [], home: null, data, summary: summarize(data), isExample: true };
   }
   const stats = {
-    releases: albums.length,
+    releases: albums.filter((a) => a.category !== "other").length,
     tracks: albums.reduce((n, a) => n + a.tracks.length, 0),
     songs: [...songs.values()].filter((s) => !s.home.track.is_instrumental).length,
     charted: [...songs.values()].filter((s) => s.data).length,
@@ -66,8 +68,10 @@ export function summarize(song) {
   const statuses = [];
   let disputedParts = 0;
   let evidenceCount = 0;
+  // Weight by section length when every section is timed; otherwise count sections equally.
+  const timed = song.sections.every((s) => s.start != null && s.end != null);
   for (const section of song.sections) {
-    const len = Math.max(section.end - section.start, 0.001);
+    const len = timed ? Math.max(section.end - section.start, 0.001) : 1;
     for (const part of section.parts) {
       statuses.push(part.status);
       if (part.status === "disputed") disputedParts++;
@@ -81,8 +85,32 @@ export function summarize(song) {
   if (statuses.includes("disputed")) status = "disputed";
   else if (statuses.every((s) => s === "consensus")) status = "consensus";
   else if (statuses.some((s) => s === "leaning" || s === "consensus")) status = "leaning";
-  return { status, mean, parts: statuses.length, disputedParts, evidenceCount };
+  return { status, mean, parts: statuses.length, disputedParts, evidenceCount, timed, focus: focusPart(song) };
 }
+
+// The part a reader should look at first: the first disputed part, else the least settled
+// one (lowest top probability among parts that are not consensus), else the least settled of all.
+const RANK = { disputed: 0, open: 1, leaning: 2, consensus: 3 };
+export function focusPart(song) {
+  let best = null;
+  song.sections.forEach((section, i) => {
+    for (const part of section.parts) {
+      const top = Math.max(...MEMBERS.map((m) => part.probabilities[m]));
+      const key = [RANK[part.status] ?? 9, top];
+      if (!best || key[0] < best.key[0] || (key[0] === best.key[0] && key[1] < best.key[1])) {
+        best = { key, section, part, anchor: `sec-${section.id ?? i + 1}` };
+      }
+    }
+  });
+  return best && { section: best.section, part: best.part, anchor: best.anchor };
+}
+
+// Members ranked by probability, highest first.
+export const ranked = (p) => [...MEMBERS].sort((a, b) => p[b] - p[a]);
+
+export const sentenceCase = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+
+export const evidenceLabel = (n) => `${n} ${n === 1 ? "piece" : "pieces"} of evidence`;
 
 export function adjacentAlbums(albums, albumId) {
   const idx = albums.findIndex((a) => a.id === albumId);
@@ -108,7 +136,9 @@ const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "
 const MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 export const monthYear = (iso) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
 export const longDate = (iso) => `${Number(iso.slice(8, 10))} ${MONTHS_LONG[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
-export const catalogueShort = (album) => album.catalog_number.split("/")[0].trim();
+export const catalogueShort = (album) => album.catalog_number?.split("/")[0].trim() ?? "";
+// Year or span shown for a release: the "other" group has no single release date.
+export const albumYear = (album) => album.year ?? album.era_label ?? "";
 export const pad2 = (n) => String(n).padStart(2, "0");
 
 export function clock(sec) {
@@ -122,7 +152,26 @@ export function percent(p) {
   return `${Math.round(p * 100)}%`;
 }
 
+export const membersLabel = (list) => {
+  const names = list.map((m) => MEMBER_NAME[m]);
+  return names.length > 1 ? `${names.slice(0, -1).join(", ")} & ${names.at(-1)}` : names[0];
+};
+
+// "John (with Paul)", "John & Paul", "Paul (with John, George & Ringo)"
+export function creditLabel(credit) {
+  if (!credit) return null;
+  return credit.with ? `${membersLabel(credit.lead)} (with ${membersLabel(credit.with)})` : membersLabel(credit.lead);
+}
+
+// "2:18–2:45", "≈ 2:18–2:45", or null when the section has no times.
+export function sectionTime(section) {
+  if (section.start == null || section.end == null) return null;
+  const range = `${clock(section.start)}–${clock(section.end)}`;
+  return section.time_basis === "approximate" ? `≈ ${range}` : range;
+}
+
 export function positionLabel(track) {
+  if (track.group) return `${track.group} · ${pad2(track.track_number)}`;
   if (track.side) return `Side ${track.side} · ${pad2(track.track_number)}`;
   return `CD · ${pad2(track.track_number)}`;
 }
@@ -135,7 +184,7 @@ export function issueUrl({ song, section, part }) {
   params.set("song", `${song.title} (${song.id})`);
   if (section) {
     params.set("section", section.id ? `${section.name} (#sec-${section.id})` : section.name);
-    params.set("time", `${clock(section.start)}–${clock(section.end)}`);
+    if (section.start != null) params.set("time", `${clock(section.start)}–${clock(section.end)}${section.time_basis === "approximate" ? " (approx.)" : ""}`);
     if (section.source_mix) params.set("mix", section.source_mix);
   }
   if (part) params.set("part", part.role);

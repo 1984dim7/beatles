@@ -1,0 +1,73 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "paperback-writer",
+  "title": "Paperback Writer",
+  "album": "Past Masters, Volume Two",
+  "album_id": "past-masters-2",
+  "disc": 1,
+  "track_number": 3,
+  "year": 1966,
+  "notes": "Here the lead sits on top: Paul carries the melody above John and George, the opposite of the John-melody songs. The a cappella intro and choruses enter in canon; later choruses add a drone-like second harmony. Compiled from a literature survey on 4 December 2026.",
+  "sections": [
+    {
+      "id": "harmony",
+      "name": "A cappella intro and choruses",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "upper",
+          "role": "upper (melody)",
+          "probabilities": { "john": 0.075, "paul": 0.775, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "ryan-kehew-paul",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Ryan & Kehew’s track layout: Paul’s lead on top.",
+              "supports": "paul",
+              "source": "Kevin Ryan & Brian Kehew, Recording the Beatles (2006), track layout"
+            }
+          ]
+        },
+        {
+          "id": "middle",
+          "role": "middle harmony",
+          "vocal_mode": "double-tracked",
+          "probabilities": { "john": 0.775, "paul": 0.075, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "ryan-kehew-john",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Ryan & Kehew: John’s harmony, double-tracked on tracks 3–4.",
+              "supports": "john",
+              "source": "Kevin Ryan & Brian Kehew, Recording the Beatles (2006), track layout"
+            }
+          ]
+        },
+        {
+          "id": "lower",
+          "role": "lower harmony",
+          "vocal_mode": "double-tracked",
+          "probabilities": { "john": 0.075, "paul": 0.075, "george": 0.775, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "ryan-kehew-george",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Ryan & Kehew: George’s harmony, double-tracked on tracks 3–4.",
+              "supports": "george",
+              "source": "Kevin Ryan & Brian Kehew, Recording the Beatles (2006), track layout"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

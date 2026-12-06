@@ -1,0 +1,99 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "yes-it-is",
+  "title": "Yes It Is",
+  "album": "Past Masters, Volume One",
+  "album_id": "past-masters-1",
+  "disc": 1,
+  "track_number": 17,
+  "year": 1965,
+  "notes": "One of their most dissonant three-part arrangements, sung live by the three around one microphone for about three hours (14 takes) after George Martin suggested a barbershop approach. Who sings is printed; the lane order comes from transcriptions. Compiled from a literature survey on 4 December 2026.",
+  "sections": [
+    {
+      "id": "harmony",
+      "name": "Harmony passages",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "upper",
+          "role": "upper harmony",
+          "probabilities": { "john": 0.202, "paul": 0.547, "george": 0.202, "ringo": 0.049 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "macdonald-three",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "MacDonald lists John, Paul and George on the harmony.",
+              "supports": ["john", "paul", "george"],
+              "source": "Ian MacDonald, Revolution in the Head (1994; rev. 2005), personnel"
+            },
+            {
+              "id": "transcription-paul",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "community",
+              "summary": "Transcriptions put Paul on top.",
+              "supports": "paul",
+              "source": "Modern vocal transcriptions"
+            }
+          ]
+        },
+        {
+          "id": "middle",
+          "role": "middle (melody)",
+          "vocal_mode": "double-tracked",
+          "probabilities": { "john": 0.904, "paul": 0.032, "george": 0.032, "ringo": 0.032 },
+          "status": "consensus",
+          "evidence": [
+            {
+              "id": "macdonald-john",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "MacDonald: John sings the double-tracked lead.",
+              "supports": "john",
+              "source": "Ian MacDonald, Revolution in the Head (1994; rev. 2005), personnel"
+            },
+            {
+              "id": "transcription-john",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "community",
+              "summary": "Transcriptions put John’s melody in the middle.",
+              "supports": "john",
+              "source": "Modern vocal transcriptions"
+            }
+          ]
+        },
+        {
+          "id": "lower",
+          "role": "lower harmony",
+          "probabilities": { "john": 0.202, "paul": 0.202, "george": 0.547, "ringo": 0.049 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "macdonald-three",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "MacDonald lists John, Paul and George on the harmony.",
+              "supports": ["john", "paul", "george"],
+              "source": "Ian MacDonald, Revolution in the Head (1994; rev. 2005), personnel"
+            },
+            {
+              "id": "transcription-george",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "community",
+              "summary": "Transcriptions put George at the bottom.",
+              "supports": "george",
+              "source": "Modern vocal transcriptions"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "ill-be-back",
+  "title": "I’ll Be Back",
+  "album": "A Hard Day’s Night",
+  "album_id": "a-hard-days-night",
+  "disc": 1,
+  "side": "B",
+  "track_number": 6,
+  "year": 1964,
+  "notes": "Included for its caveat: if George’s top note exists, it is a rare George-on-top voicing. Resolve it from multitracks or stems before drawing lanes. The bridge is John alone. Compiled from a literature survey on 4 December 2026.",
+  "sections": [
+    {
+      "id": "verses",
+      "name": "Verses",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "top",
+          "role": "top harmony",
+          "probabilities": { "john": 0.327, "paul": 0.327, "george": 0.288, "ringo": 0.058 },
+          "status": "disputed",
+          "evidence": [
+            {
+              "id": "beatlesebooks-george",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "A Beatlesebooks session analysis hears a single-note top harmony by George.",
+              "supports": "george",
+              "source": "Beatlesebooks song analysis"
+            },
+            {
+              "id": "everett-no-george",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Everett’s personnel has George on guitar only, which leaves the top line to John or Paul.",
+              "supports": ["john", "paul"],
+              "source": "Walter Everett, The Beatles as Musicians: Revolver through the Anthology (1999), pp. 246–247; John C. Winn, That Magic Feeling (2009)"
+            },
+            {
+              "id": "macdonald-unsure",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "MacDonald is not confident that George sings harmony at all.",
+              "source": "Ian MacDonald, Revolution in the Head (1994; rev. 2005), personnel"
+            }
+          ]
+        },
+        {
+          "id": "middle",
+          "role": "middle harmony",
+          "probabilities": { "john": 0.075, "paul": 0.775, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "macdonald-paul",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "MacDonald: Paul harmonises.",
+              "supports": "paul",
+              "source": "Ian MacDonald, Revolution in the Head (1994; rev. 2005), personnel"
+            }
+          ]
+        },
+        {
+          "id": "lower",
+          "role": "lower part (melody)",
+          "vocal_mode": "double-tracked",
+          "probabilities": { "john": 0.775, "paul": 0.075, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "macdonald-john",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "MacDonald: John sings the double-tracked lead, which is the lowest line here.",
+              "supports": "john",
+              "source": "Ian MacDonald, Revolution in the Head (1994; rev. 2005), personnel"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

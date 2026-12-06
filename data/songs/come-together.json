@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "come-together",
+  "title": "Come Together",
+  "album": "Abbey Road",
+  "album_id": "abbey-road",
+  "disc": 1,
+  "side": "A",
+  "track_number": 1,
+  "year": 1969,
+  "notes": "Whether Paul sings on the choruses at all. The reference books say he added a harmony on a later date; Emerick’s account can be read as ‘they did not sing it live together’. Compiled from a literature survey on 4 December 2026.",
+  "sections": [
+    {
+      "id": "choruses",
+      "name": "Choruses",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "harmony",
+          "role": "harmony",
+          "probabilities": { "john": 0.015, "paul": 0.983, "george": 0.001, "ringo": 0.001 },
+          "status": "disputed",
+          "evidence": [
+            {
+              "id": "macdonald-paul",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "MacDonald lists a McCartney harmony vocal.",
+              "supports": "paul",
+              "source": "Ian MacDonald, Revolution in the Head (1994; rev. 2005), personnel"
+            },
+            {
+              "id": "howlett-paul",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Howlett’s 2019 Super Deluxe notes also credit Paul with a harmony.",
+              "supports": "paul",
+              "source": "Kevin Howlett, Abbey Road Super Deluxe Edition book (Apple Corps, 2019)"
+            },
+            {
+              "id": "everett-winn-paul",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Winn and Everett date Paul’s harmony overdub under John’s voice to 25 July 1969.",
+              "supports": "paul",
+              "source": "Walter Everett, The Beatles as Musicians: Revolver through the Anthology (1999), pp. 246–247; John C. Winn, That Magic Feeling (2009)"
+            },
+            {
+              "id": "emerick-john",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "primary",
+              "summary": "Emerick recalls John telling an annoyed Paul that he would do the vocal overdubs himself.",
+              "supports": "john",
+              "source": "Geoff Emerick & Howard Massey, Here, There and Everywhere (2006)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

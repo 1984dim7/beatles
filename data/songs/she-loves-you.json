@@ -1,0 +1,101 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "she-loves-you",
+  "title": "She Loves You",
+  "album": "Past Masters, Volume One",
+  "album_id": "past-masters-1",
+  "disc": 1,
+  "track_number": 4,
+  "year": 1963,
+  "notes": "John and Paul share the lead throughout. What is argued about is the closing major-sixth chord: George Martin recalled three notes (George on the sixth), while The Beatles: Complete Scores transcribes only two. Compiled from a literature survey on 4 December 2026. Times are approximate (2009 stereo remaster, about ±5 s) and have not been measured against the audio.",
+  "sections": [
+    {
+      "id": "final-chord",
+      "name": "Final chord",
+      "time_basis": "approximate",
+      "start": 115,
+      "end": 138,
+      "source_mix": "2009-stereo-remaster",
+      "parts": [
+        {
+          "id": "sixth",
+          "role": "sixth",
+          "probabilities": { "john": 0.021, "paul": 0.02, "george": 0.939, "ringo": 0.02 },
+          "status": "consensus",
+          "evidence": [
+            {
+              "id": "martin-george",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "primary",
+              "summary": "George Martin recalled that George sang the sixth.",
+              "supports": "george",
+              "source": "George Martin’s recollection, as cited in the song’s reference literature"
+            },
+            {
+              "id": "analysis-george",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "community",
+              "summary": "Analyses of the chord hear George on the sixth (E).",
+              "supports": "george",
+              "source": "Published analyses of the final chord"
+            }
+          ]
+        },
+        {
+          "id": "fifth",
+          "role": "fifth",
+          "probabilities": { "john": 0.69, "paul": 0.254, "george": 0.028, "ringo": 0.028 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "martin-john-paul",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "primary",
+              "summary": "Martin recalled the other two singing the remaining notes, without saying who took which.",
+              "supports": ["john", "paul"],
+              "source": "George Martin’s recollection, as cited in the song’s reference literature"
+            },
+            {
+              "id": "analysis-john",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "community",
+              "summary": "Analyses hear John on the fifth (D).",
+              "supports": "john",
+              "source": "Published analyses of the final chord"
+            }
+          ]
+        },
+        {
+          "id": "root",
+          "role": "root",
+          "probabilities": { "john": 0.254, "paul": 0.69, "george": 0.028, "ringo": 0.028 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "martin-john-paul",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "primary",
+              "summary": "Martin recalled the other two singing the remaining notes, without saying who took which.",
+              "supports": ["john", "paul"],
+              "source": "George Martin’s recollection, as cited in the song’s reference literature"
+            },
+            {
+              "id": "analysis-paul",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "community",
+              "summary": "Analyses hear Paul on the root (G). Complete Scores shows no third note at all.",
+              "supports": "paul",
+              "source": "Published analyses of the final chord"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -18,7 +18,7 @@
     "disc": { "type": "integer", "minimum": 1, "maximum": 4 },
     "side": { "enum": ["A", "B", "C", "D"] },
     "track_number": { "type": "integer", "minimum": 1, "maximum": 30 },
-    "year": { "type": "integer", "minimum": 1958, "maximum": 1970 },
+    "year": { "type": "integer", "minimum": 1958, "maximum": 2030 },
     "recording_dates": {
       "type": "array",
       "items": { "type": "string", "format": "date" },
@@ -82,11 +82,18 @@
     },
     "section": {
       "type": "object",
-      "required": ["name", "start", "end", "parts"],
+      "required": ["name", "parts"],
+      "if": { "required": ["time_basis"], "properties": { "time_basis": { "const": "unmeasured" } } },
+      "then": { "not": { "anyOf": [{ "required": ["start"] }, { "required": ["end"] }] } },
+      "else": { "required": ["start", "end"] },
       "additionalProperties": false,
       "properties": {
         "id": { "$ref": "#/definitions/slug", "description": "直リンク #sec-<id> と再エクスポート突合のキー。例: bridge-1" },
         "name": { "type": "string", "maxLength": 60, "description": "例: Verse 1, Bridge" },
+        "time_basis": {
+          "enum": ["measured", "approximate", "unmeasured"],
+          "description": "省略時は measured。approximate=文献やトラック構成からの目安（±5秒程度）/ unmeasured=時刻なし（start・end を書かない）"
+        },
         "start": { "type": "number", "minimum": 0, "description": "秒（source_mix の音源での時刻）" },
         "end": { "type": "number", "minimum": 0 },
         "start_sample": { "type": "integer", "minimum": 0, "description": "Breaker の半開区間 [start_sample, end_sample)" },
@@ -148,7 +155,11 @@
           ],
           "description": "1人なら \"paul\"、ユニゾンや候補の絞り込みなら [\"john\", \"paul\"]"
         },
-        "weight": { "type": "number", "minimum": 0, "maximum": 1 },
+        "tier": {
+          "enum": ["primary", "reference", "secondary", "community"],
+          "description": "出典の格。weight を省くとこの既定値（src/lib/combine.mjs の TIER_WEIGHT）を使う / Source tier; sets the default weight"
+        },
+        "weight": { "type": "number", "minimum": 0, "maximum": 0.95 },
         "scores": { "$ref": "#/definitions/memberScores", "description": "kind: model のときの4人分の生スコア" },
         "model_meta": {
           "type": "object",

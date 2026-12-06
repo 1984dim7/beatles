@@ -1,0 +1,101 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "tell-me-why",
+  "title": "Tell Me Why",
+  "album": "A Hard Day’s Night",
+  "album_id": "a-hard-days-night",
+  "disc": 1,
+  "side": "A",
+  "track_number": 6,
+  "year": 1964,
+  "notes": "In the choruses the usual stack flips: John’s lead rises above George and, unusually, above Paul, so a fixed-lane view goes wrong there. MacDonald notes the falsetto is double-tracked in stereo and single in mono, so always name the mix. Compiled from a literature survey on 4 December 2026. Times are approximate (2009 stereo remaster, about ±5 s) and have not been measured against the audio.",
+  "sections": [
+    {
+      "id": "choruses",
+      "name": "Choruses",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "top",
+          "role": "lead (top voice)",
+          "probabilities": { "john": 0.775, "paul": 0.075, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "macdonald-john-top",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "MacDonald-based summaries: in the chorus John’s lead sits above George and Paul.",
+              "supports": "john",
+              "source": "Ian MacDonald, Revolution in the Head (1994; rev. 2005), personnel"
+            }
+          ]
+        },
+        {
+          "id": "harmony",
+          "role": "harmony below",
+          "vocal_mode": "multi-singer-unison",
+          "probabilities": { "john": 0.043, "paul": 0.457, "george": 0.457, "ringo": 0.043 },
+          "status": "consensus",
+          "evidence": [
+            {
+              "id": "macdonald-paul-george",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Paul and George sing the harmonies under John.",
+              "supports": ["paul", "george"],
+              "source": "Ian MacDonald, Revolution in the Head (1994; rev. 2005), personnel"
+            },
+            {
+              "id": "transcription-paul-george",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "community",
+              "summary": "Transcriptions agree that the two harmony voices are Paul and George.",
+              "supports": ["paul", "george"],
+              "source": "Modern vocal transcriptions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bridge-falsetto",
+      "name": "Bridge falsetto",
+      "time_basis": "approximate",
+      "start": 80,
+      "end": 95,
+      "source_mix": "2009-stereo-remaster",
+      "parts": [
+        {
+          "id": "falsetto",
+          "role": "falsetto",
+          "probabilities": { "john": 0.833, "paul": 0.081, "george": 0.043, "ringo": 0.043 },
+          "status": "disputed",
+          "evidence": [
+            {
+              "id": "macdonald-john",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "MacDonald hears John, double-tracked in stereo and single in mono.",
+              "supports": "john",
+              "source": "Ian MacDonald, Revolution in the Head (1994; rev. 2005), personnel"
+            },
+            {
+              "id": "listeners-john-paul",
+              "created_at": "2026-12-04",
+              "kind": "documentary",
+              "tier": "community",
+              "summary": "Listeners are split between John alone and John with Paul.",
+              "supports": ["john", "paul"],
+              "source": "Modern vocal transcriptions"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
