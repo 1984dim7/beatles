@@ -85,8 +85,32 @@ export function summarize(song) {
   if (statuses.includes("disputed")) status = "disputed";
   else if (statuses.every((s) => s === "consensus")) status = "consensus";
   else if (statuses.some((s) => s === "leaning" || s === "consensus")) status = "leaning";
-  return { status, mean, parts: statuses.length, disputedParts, evidenceCount, timed };
+  return { status, mean, parts: statuses.length, disputedParts, evidenceCount, timed, focus: focusPart(song) };
 }
+
+// The part a reader should look at first: the first disputed part, else the least settled
+// one (lowest top probability among parts that are not consensus), else the least settled of all.
+const RANK = { disputed: 0, open: 1, leaning: 2, consensus: 3 };
+export function focusPart(song) {
+  let best = null;
+  song.sections.forEach((section, i) => {
+    for (const part of section.parts) {
+      const top = Math.max(...MEMBERS.map((m) => part.probabilities[m]));
+      const key = [RANK[part.status] ?? 9, top];
+      if (!best || key[0] < best.key[0] || (key[0] === best.key[0] && key[1] < best.key[1])) {
+        best = { key, section, part, anchor: `sec-${section.id ?? i + 1}` };
+      }
+    }
+  });
+  return best && { section: best.section, part: best.part, anchor: best.anchor };
+}
+
+// Members ranked by probability, highest first.
+export const ranked = (p) => [...MEMBERS].sort((a, b) => p[b] - p[a]);
+
+export const sentenceCase = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+
+export const evidenceLabel = (n) => `${n} ${n === 1 ? "piece" : "pieces"} of evidence`;
 
 export function adjacentAlbums(albums, albumId) {
   const idx = albums.findIndex((a) => a.id === albumId);

@@ -1,8 +1,8 @@
 // Song analysis page: vocal attribution first, cited evidence, and recording/provenance metadata below.
 import { html, safeUrl } from "../lib/html.mjs";
-import { MEMBER_NAME, MEMBERS, adjacentTracks, clock, creditLabel, issueUrl, positionLabel, percent, longDate, sectionTime } from "../lib/data.mjs";
+import { MEMBER_INITIAL, MEMBER_NAME, MEMBERS, adjacentTracks, clock, creditLabel, evidenceLabel, issueUrl, positionLabel, longDate, ranked, sectionTime, sentenceCase } from "../lib/data.mjs";
 import { band, stamp } from "./bands.mjs";
-import { breadcrumb, legend } from "./layout.mjs";
+import { breadcrumb } from "./layout.mjs";
 
 const MIX_LABEL = {
   "stereo-original": "Original stereo",
@@ -29,6 +29,19 @@ const TIER_LABEL = {
   community: "Community",
 };
 
+const STATUS_WORD = { open: "no evidence yet", leaning: "leaning", consensus: "consensus", disputed: "disputed" };
+
+// The survey boilerplate ("Compiled from…", "Times are approximate…") is method, not story:
+// it goes to Recording & Provenance so the notes under the title stay about the song.
+const METHOD_SENTENCE = /^(Compiled from |Times are approximate)/;
+function splitNotes(notes) {
+  const sentences = (notes ?? "").split(/(?<=\.)\s+(?=[A-Z])/).filter(Boolean);
+  return {
+    story: sentences.filter((x) => !METHOD_SENTENCE.test(x)).join(" "),
+    method: sentences.filter((x) => METHOD_SENTENCE.test(x)).join(" "),
+  };
+}
+
 const MODE_LABEL = {
   single: "Single voice",
   "double-tracked": "Double-tracked",
@@ -43,14 +56,24 @@ function minimap(song) {
   <ol class="minimap__list">
     ${sections.map(
       (s, i) =>
-        html`<li><a class="minimap__item" href="#sec-${s.id ?? i + 1}"><span class="minimap__name">${s.name}</span><span class="minimap__time mono">${s.start != null ? `${s.time_basis === "approximate" ? "≈" : ""}${clock(s.start)}` : "—"}</span>${partsDots(s)}</a></li>`,
+        html`<li><a class="minimap__item" href="#sec-${s.id ?? i + 1}"><span class="minimap__name">${s.name}</span><span class="minimap__time mono">${s.start != null ? `${s.time_basis === "approximate" ? "≈" : ""}${clock(s.start)}` : "—"}</span>${partsLeads(s)}</a></li>`,
     )}
   </ol>
 </nav>`;
 }
 
-function partsDots(section) {
-  return html`<span class="minimap__dots" aria-hidden="true">${section.parts.map((p) => html`<span class="dot dot--${p.status}"></span>`)}</span>`;
+// One chip per part: who most likely sings it. A disputed part gets a ruled ring, a part with no
+// evidence a dashed blank, so the state reads without colour.
+function partsLeads(section) {
+  return html`<span class="minimap__leads">${section.parts.map((p) => {
+    // A near tie (two singers on one line, or a split verdict) shows both.
+    const [a, b] = ranked(p.probabilities);
+    const leads = p.probabilities[b] >= 0.8 * p.probabilities[a] ? [a, b] : [a];
+    const said = `${sentenceCase(p.role)}: ${p.status === "open" ? "unknown" : leads.map((m) => MEMBER_NAME[m]).join(" and ")}, ${STATUS_WORD[p.status] ?? p.status}`;
+    return p.status === "open"
+      ? html`<span class="minimap__part"><span class="chip chip--blank" aria-hidden="true"></span><span class="vh">${said}</span></span>`
+      : html`<span class="minimap__part${p.status === "disputed" ? " minimap__part--disputed" : ""}">${leads.map((m) => html`<span class="chip chip--${m}" aria-hidden="true">${MEMBER_INITIAL[m]}</span>`)}<span class="vh">${said}</span></span>`;
+  })}</span>`;
 }
 
 const supportsLabel = (s) => (Array.isArray(s) ? s.map((m) => MEMBER_NAME[m]).join(" + ") : MEMBER_NAME[s]);
@@ -81,9 +104,10 @@ function evidenceCard(ev) {
 function partBlock(song, section, part, sid, index) {
   const pid = part.id ?? String(index + 1);
   const anchor = `part-${sid}-${pid}`;
+  const name = `${section.name}, ${part.role}`;
   return html`<article class="part" id="${anchor}" data-status="${part.status}">
   <header class="part__head">
-    <h3 class="part__role">${part.role}</h3>
+    <h3 class="part__role">${sentenceCase(part.role)}</h3>
     <p class="part__meta mono">
       ${part.vocal_mode ? html`<span>${MODE_LABEL[part.vocal_mode] ?? part.vocal_mode}</span>` : ""}
       ${part.pitch_range ? html`<span>${part.pitch_range}</span>` : ""}
@@ -97,8 +121,8 @@ function partBlock(song, section, part, sid, index) {
     ? html`<ol class="evidence">${part.evidence.map(evidenceCard)}</ol>`
     : html`<p class="part__empty">No evidence yet</p>`}
   <footer class="part__foot">
-    <a class="btn btn--submit" href="${safeUrl(issueUrl({ song: song.data, section, part }))}" rel="noopener noreferrer">+ Submit evidence for this part</a>
-    <button class="btn btn--copy" type="button" data-copy-hash="#${anchor}" hidden><span data-copy-label>Copy link</span></button>
+    <a class="part__add" href="${safeUrl(issueUrl({ song: song.data, section, part }))}" rel="noopener noreferrer" aria-label="Submit evidence for ${name}">Submit evidence for this part</a>
+    <button class="btn btn--copy" type="button" data-copy-hash="#${anchor}" aria-label="Copy link to ${name}" hidden><span data-copy-label>Copy link</span></button>
   </footer>
 </article>`;
 }
@@ -109,7 +133,7 @@ function sectionBlock(song, section, index) {
   <header class="section__head">
     <h2 class="section__name" id="sec-${sid}-h">${section.name}</h2>
     <p class="section__time mono">${sectionTime(section) ?? "Time not yet measured"}${section.source_mix ? html` · ${MIX_LABEL[section.source_mix]}` : ""}${section.time_basis === "approximate" ? html` · <span class="section__approx">approximate, not yet measured</span>` : ""}</p>
-    <button class="btn btn--copy" type="button" data-copy-hash="#sec-${sid}" hidden><span data-copy-label>Copy link</span></button>
+    <button class="btn btn--copy" type="button" data-copy-hash="#sec-${sid}" aria-label="Copy link to ${section.name}" hidden><span data-copy-label>Copy link</span></button>
   </header>
   ${section.parts.map((part, i) => partBlock(song, section, part, sid, i))}
 </section>`;
@@ -120,7 +144,7 @@ function uncharted(song) {
   <h2 class="uncharted__title" id="uncharted-h">No one has charted this song yet</h2>
   <p class="uncharted__body">Every estimate starts from a uniform prior (25% each) per section and part. One piece of evidence — a document, session record, careful listening, or model output — is enough to get it moving.</p>
   ${band({ john: 0.25, paul: 0.25, george: 0.25, ringo: 0.25 }, "open")}
-  <p class="uncharted__cta"><a class="btn btn--submit" href="${safeUrl(issueUrl({ song }))}" rel="noopener noreferrer">+ Submit evidence</a></p>
+  <p class="uncharted__cta"><a class="btn btn--submit" href="${safeUrl(issueUrl({ song }))}" rel="noopener noreferrer">Submit evidence</a></p>
 </section>`;
 }
 
@@ -169,6 +193,10 @@ function provenanceSection(song, prefix) {
   }
   if (d.studio) {
     items.push({ label: "Studio", value: d.studio });
+  }
+  const method = splitNotes(d.notes).method;
+  if (method) {
+    items.push({ label: "Method", value: method });
   }
   if (p.source_mix) {
     items.push({ label: "Reference mix", value: MIX_LABEL[p.source_mix] ?? p.source_mix });
@@ -234,22 +262,24 @@ export function dossier(song, prefix) {
     ${summary
       ? html`<div class="dossier__summary">
         ${stamp(summary.status)}
-        <span class="dossier__parts mono">${summary.parts} ${summary.parts === 1 ? "part" : "parts"} · ${MEMBERS.map((m) => `${MEMBER_NAME[m]} ${percent(summary.mean[m])}`).join(" · ")}</span>
-      </div>
-      <p class="dossier__note">${summary.timed ? "Weighted mean across all parts by section duration" : "Mean across all parts"}</p>`
+        <span class="dossier__parts mono">${[
+          `${summary.parts} ${summary.parts === 1 ? "part" : "parts"}`,
+          summary.disputedParts ? `${summary.disputedParts} disputed` : null,
+          evidenceLabel(summary.evidenceCount),
+        ].filter(Boolean).join(" · ")}</span>
+      </div>`
       : ""}
     <div class="dossier__actions">
       ${listen ? html`<a class="btn" href="${safeUrl(listen)}" rel="noopener noreferrer">Listen on Spotify</a>` : ""}
       <a class="btn btn--submit" href="${safeUrl(issueUrl({ song: song.data ?? song }))}" rel="noopener noreferrer">Submit evidence</a>
       ${reelUrl ? html`<a class="btn" href="${safeUrl(reelUrl)}" rel="noopener noreferrer">Watch explainer reel</a>` : ""}
     </div>
-    ${charted && d.notes ? html`<p class="dossier__notes">${d.notes}</p>` : ""}
+    ${charted && splitNotes(d.notes).story ? html`<p class="dossier__notes">${splitNotes(d.notes).story}</p>` : ""}
   </header>
 
   ${charted ? minimap(song) : ""}
 
   <div class="dossier__analysis">
-    <div class="dossier__legend">${legend()}</div>
     ${charted ? d.sections.map((s, i) => sectionBlock(song, s, i)) : uncharted(song)}
   </div>
 

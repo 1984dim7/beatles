@@ -8,11 +8,22 @@ const catalogue = document.querySelector("[data-catalogue]");
 const filterGroup = document.querySelector("[data-filter-group]");
 if (catalogue && filterGroup) {
   filterGroup.hidden = false;
-  const buttons = filterGroup.querySelectorAll("[data-filter-value]");
+  const buttons = [...filterGroup.querySelectorAll("[data-filter-value]")];
+  const apply = (value) => {
+    catalogue.dataset.filter = value;
+    for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.filterValue === value));
+  };
+  // The filter lives in the URL (?filter=disputed) so a filtered view can be shared and survives Back.
+  const fromUrl = new URLSearchParams(location.search).get("filter");
+  if (buttons.some((b) => b.dataset.filterValue === fromUrl)) apply(fromUrl);
   for (const btn of buttons) {
     btn.addEventListener("click", () => {
-      catalogue.dataset.filter = btn.dataset.filterValue;
-      for (const b of buttons) b.setAttribute("aria-pressed", String(b === btn));
+      const value = btn.dataset.filterValue;
+      apply(value);
+      const url = new URL(location.href);
+      if (value === "all") url.searchParams.delete("filter");
+      else url.searchParams.set("filter", value);
+      history.replaceState(history.state, "", url);
     });
   }
 }
