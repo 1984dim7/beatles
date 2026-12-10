@@ -8,15 +8,21 @@ const CAA = (mbid) => `https://coverartarchive.org/release-group/${mbid}/front-5
 const YEARS = ["1963", "1964", "1965", "1966", "1967", "1968", "1969", "1970"];
 const STATUS_ORDER = { disputed: 0, leaning: 1, consensus: 2, open: 3 };
 
-// Minimal typographic fallback sleeve underneath; cover image fades in on top once loaded.
+// Fallback underneath is a tape-box face built only from the album's own data (label, catalogue
+// number, year, track count): it states nothing the catalogue does not. The cover fades in on top.
+// data-era picks the colour of the cloth spine.
 export function sleeve(album, cover, { eager = false } = {}) {
   const mbid = album.external_ids.musicbrainz_release_group_id;
   const spotify = album.external_ids.spotify_album_id;
   const src = cover ?? (mbid ? CAA(mbid) : null);
   const layer = cover ? "spotify" : mbid ? "caa" : "none";
-  return html`<div class="sleeve" data-sleeve>
+  const house = album.label ?? "The Beatles";
+  return html`<div class="sleeve" data-sleeve data-era="${eraOf(album)}">
     <div class="sleeve__type" aria-hidden="true">
-      <span class="sleeve__title">${album.title}</span>
+      <span class="sleeve__studio">${house}</span>
+      <span class="sleeve__year">${albumYear(album)}</span>
+      <span class="sleeve__label"><span class="sleeve__title">${album.title}</span></span>
+      <span class="sleeve__format">${album.catalog_number ?? `${album.tracks.length} tracks`}</span>
     </div>
     ${src
       ? html`<img class="sleeve__img" src="${safeUrl(src)}" alt="" width="300" height="300" ${eager ? "" : html`loading="lazy"`} decoding="async" referrerpolicy="no-referrer" data-layer="${layer}" ${spotify ? html`data-spotify="${spotify}"` : ""} ${mbid ? html`data-mbid="${mbid}"` : ""}>`
@@ -38,14 +44,14 @@ function chartedCard(song, prefix) {
       : section.name.toLowerCase().includes(part.role.toLowerCase())
         ? section.name
         : `${section.name} · ${part.role}`;
-  return html`<article class="charted-card">
+  return html`<article class="charted-card surface-card">
   <a class="charted-card__link" href="${prefix}songs/${song.id}/#${anchor}">
     <div class="charted-card__top">
       <span class="charted-card__meta">${home ? `${home.album.title} · ${home.track.year}` : ""}</span>
       ${stamp(part.status)}
     </div>
     <h3 class="charted-card__title">${song.title}</h3>
-    <p class="charted-card__focus"><span class="charted-card__where">${where}</span><span class="charted-card__lead mono">${MEMBER_NAME[first]} ${percent(part.probabilities[first])} · ${MEMBER_NAME[second]} ${percent(part.probabilities[second])}</span></p>
+    <p class="charted-card__focus"><span class="charted-card__where surface-well">${where}</span><span class="charted-card__lead mono">${MEMBER_NAME[first]} ${percent(part.probabilities[first])} · ${MEMBER_NAME[second]} ${percent(part.probabilities[second])}</span></p>
     <div class="charted-card__band">${microBar(part.probabilities, part.status)}</div>
     <p class="charted-card__counts mono">${partsLabel} · ${evidenceLabel(s.evidenceCount)}</p>
   </a>
@@ -82,7 +88,7 @@ function chartedSection(cat, prefix) {
           )}</ul>
         </div>`
         : ""}`
-    : html`<div class="empty-card">
+    : html`<div class="empty-card surface-card">
       <h3 class="empty-card__title">First analyses in progress</h3>
       <p class="empty-card__body">Every vocal part begins from a uniform 25% prior across John, Paul, George, and Ringo. Model output, documentary citations, studio logs, and close listening notes move the distribution as evidence is reviewed.</p>
       <div class="empty-card__actions">
@@ -113,16 +119,20 @@ export function discography(cat, prefix, covers) {
   const hasStatus = (album, test) => album.tracks.some((tr) => test(songs.get(tr.song_id).summary));
   const chartedAlbums = albums.filter((a) => hasStatus(a, Boolean)).length;
   const disputedAlbums = albums.filter((a) => hasStatus(a, (s) => s?.status === "disputed")).length;
-  const disputedNote =
-    stats.disputedParts > 0
-      ? ` · ${stats.disputedParts} ${stats.disputedParts === 1 ? "disputed part" : "disputed parts"}`
-      : "";
 
   return html`<main id="main" class="home">
   <section class="hero">
-    <h1 class="hero__title">Who’s Singing?</h1>
-    <p class="hero__dek">Which Beatle sings which part? Model output, documentary sources, session records, and close listening—laid side by side and published as probabilities.</p>
-    <p class="hero__stats mono">${stats.releases} releases · ${stats.songs} vocal tracks · ${stats.charted} charted${disputedNote}</p>
+    <div class="hero__copy">
+      <p class="hero__eyebrow mono">Abbey Road session &amp; stem attribution dossier</p>
+      <h1 class="hero__title">Who’s That <em>Beatle?</em></h1>
+      <p class="hero__dek">Which Beatle sings which part? Model output, documentary sources, session records, and close listening—laid side by side and published as probabilities.</p>
+    </div>
+    <dl class="hero__stats surface-card" aria-label="Catalogue totals">
+      <div class="hero__stat"><dt>Releases</dt><dd class="mono">${stats.releases}</dd></div>
+      <div class="hero__stat"><dt>Vocal tracks</dt><dd class="mono">${stats.songs}</dd></div>
+      <div class="hero__stat"><dt>Charted</dt><dd class="mono">${stats.charted}</dd></div>
+      <div class="hero__stat"><dt>Disputed parts</dt><dd class="mono">${stats.disputedParts}</dd></div>
+    </dl>
   </section>
 
   ${chartedSection(cat, prefix)}
@@ -131,7 +141,7 @@ export function discography(cat, prefix, covers) {
     <div class="catalogue__bar">
       <h2 class="section-bar__title" id="discography-h">Discography</h2>
       <div class="catalogue__controls">
-        <div class="filter" role="group" aria-label="Filter releases" data-filter-group hidden>
+        <div class="filter surface-well" role="group" aria-label="Filter releases" data-filter-group hidden>
           <button type="button" data-filter-value="all" aria-pressed="true">All</button>
           <button type="button" data-filter-value="charted" aria-pressed="false">Charted <span class="filter__n mono">${chartedAlbums}</span></button>
           <button type="button" data-filter-value="disputed" aria-pressed="false">Disputed <span class="filter__n mono">${disputedAlbums}</span></button>

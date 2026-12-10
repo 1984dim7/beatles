@@ -1,6 +1,6 @@
 // Shared page shell: CSP, OGP metadata, sticky site nav, breadcrumb, member legend, and footer.
 import { html, toString, safeUrl } from "../lib/html.mjs";
-import { MEMBERS, MEMBER_NAME, MEMBER_INITIAL, REPO, SITE } from "../lib/data.mjs";
+import { MEMBERS, MEMBER_NAME, MEMBER_INITIAL, REPO, SITE, KOFI } from "../lib/data.mjs";
 
 // Probability bands use SVG attributes (x/width %), so style-src does not need 'unsafe-inline'.
 // Album sleeves are loaded only from Spotify CDN and Cover Art Archive (redirects to archive.org).
@@ -16,8 +16,21 @@ export const CSP = [
   "object-src 'none'",
 ].join("; ");
 
+// Fraunces carries its SOFT and WONK axes so headings can use font-variation-settings.
 const FONTS =
-  "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap";
+  "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,500..700,0..100,0..1;1,9..144,400..600,0..100,0..1&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap";
+
+export const BRAND = "Who’s That Beatle?";
+
+// Four record grooves, one per member, outermost John to innermost Ringo, around a cream spindle.
+const brandMark = html`<svg class="brand-mark" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false">
+  <circle class="brand-mark__disc" cx="13" cy="13" r="13"/>
+  <circle class="brand-mark__groove brand-mark__groove--john" cx="13" cy="13" r="10.6"/>
+  <circle class="brand-mark__groove brand-mark__groove--paul" cx="13" cy="13" r="8.3"/>
+  <circle class="brand-mark__groove brand-mark__groove--george" cx="13" cy="13" r="6"/>
+  <circle class="brand-mark__groove brand-mark__groove--ringo" cx="13" cy="13" r="3.7"/>
+  <circle class="brand-mark__spindle" cx="13" cy="13" r="1.4"/>
+</svg>`;
 
 export function legend() {
   return html`<ul class="legend" aria-label="Vocalist legend">
@@ -32,11 +45,12 @@ export function siteNav({ prefix, home = false }) {
   const discHref = home ? "#discography" : `${prefix}#discography`;
   return html`<header class="site-nav">
   <div class="site-nav__inner">
-    <a class="site-nav__brand" href="${prefix}">Beatles Vocal Attribution</a>
+    <a class="site-nav__brand" href="${prefix}">${brandMark}<span class="brand-lockup"><span class="brand-lockup__name">${BRAND}</span><span class="brand-lockup__sub mono">dim7.jp / vocal dossier</span></span></a>
     <nav class="site-nav__links" aria-label="Primary">
       <a href="${discHref}">Discography</a>
       <a href="${safeUrl(`${REPO}/blob/main/METHODOLOGY.md`)}" rel="noopener noreferrer">Methodology</a>
       <a href="${safeUrl(`${REPO}/blob/main/CONTRIBUTING.md`)}" rel="noopener noreferrer">Contribute</a>
+      <a href="${safeUrl(KOFI)}" rel="noopener noreferrer">Support</a>
     </nav>
   </div>
 </header>`;
@@ -53,6 +67,23 @@ export function breadcrumb(items) {
 </nav>`;
 }
 
+export function supportBanner() {
+  return html`<aside class="support-banner" aria-label="Support this project">
+  <div class="support-banner__inner">
+    <div class="support-banner__ticket">
+      <div class="support-banner__copy">
+        <p class="support-banner__kicker mono">Admit one · patron</p>
+        <p class="support-banner__title">Independent student research</p>
+        <p class="support-banner__body">Built and maintained by a broke student—no ads, no paywall, open data. If these breakdowns help, a coffee on Ko-fi keeps the work going.</p>
+      </div>
+      <div class="support-banner__stub">
+        <a class="btn support-banner__cta" href="${safeUrl(KOFI)}" rel="noopener noreferrer">Support on Ko-fi</a>
+      </div>
+    </div>
+  </div>
+</aside>`;
+}
+
 export function page({ prefix, path, title, description, ogImage, body, noindex = false, bodyClass = "", home = false }) {
   const url = SITE + path;
   return (
@@ -67,7 +98,7 @@ export function page({ prefix, path, title, description, ogImage, body, noindex 
 <meta name="description" content="${description}">
 ${noindex ? html`<meta name="robots" content="noindex">` : ""}
 <link rel="canonical" href="${url}">
-<meta property="og:site_name" content="Beatles Vocal Attribution — dim7.jp">
+<meta property="og:site_name" content="${BRAND} — dim7.jp">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
 <meta property="og:type" content="website">
@@ -76,7 +107,7 @@ ${noindex ? html`<meta name="robots" content="noindex">` : ""}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F8F6F1">
+<meta name="theme-color" content="#F6F3EC">
 <link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -88,10 +119,11 @@ ${noindex ? html`<meta name="robots" content="noindex">` : ""}
 <a class="skip-link" href="#main">Skip to content</a>
 ${siteNav({ prefix, home })}
 ${body}
+${supportBanner()}
 <footer class="colophon">
   <div class="colophon__inner">
     <div class="colophon__main">
-      <p class="colophon__brand">Beatles Vocal Attribution — <a href="https://dim7.jp/">dim7.jp</a></p>
+      <p class="colophon__brand">${BRAND} — <a href="https://dim7.jp/">dim7.jp</a></p>
       <p class="colophon__license">Code under MIT; data and evidence text under CC BY 4.0. No cover art is hosted here — sleeves are loaded from Spotify and the Cover Art Archive.</p>
     </div>
     <ul class="colophon__links">
