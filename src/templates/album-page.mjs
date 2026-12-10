@@ -106,8 +106,8 @@ export function albumPage(album, { albums, songs }, prefix, cover) {
     <div class="album-sides">
       ${groups.map(
         (g) => html`<section class="side">
-        <h3 class="side__head">${sideHeading(album, g)}${album.side_notes?.[g.side] ? html` <span class="side__note">— ${album.side_notes[g.side]}</span>` : ""}</h3>
-        <ol class="tracks">${g.tracks.map((tr) => trackRow(tr, songs, prefix))}</ol>
+        <h3 class="side__head"><span class="side__name">${sideHeading(album, g)}</span><span class="side__count mono">· ${g.tracks.length} ${g.tracks.length === 1 ? "track" : "tracks"}</span>${album.side_notes?.[g.side] ? html`<span class="side__note">${album.side_notes[g.side]}</span>` : ""}</h3>
+        <ol class="tracks surface-card">${g.tracks.map((tr) => trackRow(tr, songs, prefix))}</ol>
       </section>`,
       )}
     </div>

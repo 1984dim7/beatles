@@ -51,7 +51,7 @@ const MODE_LABEL = {
 
 function minimap(song) {
   const sections = song.data.sections;
-  return html`<nav class="minimap" aria-label="Song structure">
+  return html`<nav class="minimap surface-vellum" aria-label="Song structure">
   <h2 class="minimap__head">Structure</h2>
   <ol class="minimap__list">
     ${sections.map(
@@ -105,7 +105,7 @@ function partBlock(song, section, part, sid, index) {
   const pid = part.id ?? String(index + 1);
   const anchor = `part-${sid}-${pid}`;
   const name = `${section.name}, ${part.role}`;
-  return html`<article class="part" id="${anchor}" data-status="${part.status}">
+  return html`<article class="part surface-card" id="${anchor}" data-status="${part.status}">
   <header class="part__head">
     <h3 class="part__role">${sentenceCase(part.role)}</h3>
     <p class="part__meta mono">
@@ -140,7 +140,7 @@ function sectionBlock(song, section, index) {
 }
 
 function uncharted(song) {
-  return html`<section class="uncharted" aria-labelledby="uncharted-h">
+  return html`<section class="uncharted surface-card" aria-labelledby="uncharted-h">
   <h2 class="uncharted__title" id="uncharted-h">No one has charted this song yet</h2>
   <p class="uncharted__body">Every estimate starts from a uniform prior (25% each) per section and part. One piece of evidence — a document, session record, careful listening, or model output — is enough to get it moving.</p>
   ${band({ john: 0.25, paul: 0.25, george: 0.25, ringo: 0.25 }, "open")}
@@ -215,7 +215,7 @@ function provenanceSection(song, prefix) {
 
   return html`<section class="provenance" aria-labelledby="provenance-h">
   <h2 class="provenance__title" id="provenance-h">Recording &amp; Provenance</h2>
-  <dl class="provenance__grid">
+  <dl class="provenance__grid surface-well">
     ${items.map((item) => html`<div class="provenance__item"><dt>${item.label}</dt><dd>${item.value}</dd></div>`)}
   </dl>
 </section>`;

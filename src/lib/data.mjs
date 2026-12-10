@@ -7,6 +7,7 @@ export const MEMBER_NAME = { john: "John", paul: "Paul", george: "George", ringo
 export const MEMBER_INITIAL = { john: "J", paul: "P", george: "G", ringo: "R" };
 export const REPO = "https://github.com/1984dim7/beatles";
 export const SITE = "https://dim7.jp/beatles/";
+export const KOFI = "https://ko-fi.com/1984dim7";
 
 const readJson = (p) => JSON.parse(readFileSync(p, "utf8"));
 
