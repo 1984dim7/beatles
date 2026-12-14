@@ -21,3 +21,6 @@ dist/
 # ローカル専用（公開しない）
 docs/DESIGN_PROMPT.md
 .claude/
+
+# design tool caches
+.impeccable/

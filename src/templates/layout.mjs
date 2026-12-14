@@ -45,12 +45,13 @@ export function siteNav({ prefix, home = false }) {
   const discHref = home ? "#discography" : `${prefix}#discography`;
   return html`<header class="site-nav">
   <div class="site-nav__inner">
-    <a class="site-nav__brand" href="${prefix}">${brandMark}<span class="brand-lockup"><span class="brand-lockup__name">${BRAND}</span><span class="brand-lockup__sub mono">dim7.jp / vocal dossier</span></span></a>
+    <a class="site-nav__brand" href="${prefix}">${brandMark}<span class="brand-lockup"><span class="brand-lockup__name">${BRAND}</span><span class="brand-lockup__sub mono">dim7.jp</span></span></a>
     <nav class="site-nav__links" aria-label="Primary">
+      <a href="${home ? "#charted" : `${prefix}#charted`}">Under review</a>
       <a href="${discHref}">Discography</a>
       <a href="${safeUrl(`${REPO}/blob/main/METHODOLOGY.md`)}" rel="noopener noreferrer">Methodology</a>
       <a href="${safeUrl(`${REPO}/blob/main/CONTRIBUTING.md`)}" rel="noopener noreferrer">Contribute</a>
-      <a href="${safeUrl(KOFI)}" rel="noopener noreferrer">Support</a>
+      <a href="${safeUrl(KOFI)}" rel="noopener noreferrer">Support ↗</a>
     </nav>
   </div>
 </header>`;
@@ -72,9 +73,9 @@ export function supportBanner() {
   <div class="support-banner__inner">
     <div class="support-banner__ticket">
       <div class="support-banner__copy">
-        <p class="support-banner__kicker mono">Admit one · patron</p>
+        <p class="support-banner__kicker mono">Research fund</p>
         <p class="support-banner__title">Independent student research</p>
-        <p class="support-banner__body">Built and maintained by a broke student—no ads, no paywall, open data. If these breakdowns help, a coffee on Ko-fi keeps the work going.</p>
+        <p class="support-banner__body">This student project is ad-free and the data is open. A coffee helps fund the next round of research.</p>
       </div>
       <div class="support-banner__stub">
         <a class="btn support-banner__cta" href="${safeUrl(KOFI)}" rel="noopener noreferrer">Support on Ko-fi</a>
@@ -107,7 +108,7 @@ ${noindex ? html`<meta name="robots" content="noindex">` : ""}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F6F3EC">
+<meta name="theme-color" content="#F3EFE4">
 <link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

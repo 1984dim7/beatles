@@ -1,6 +1,6 @@
 // Home page: compact hero, Charted & Under Review showcase, and full discography grid.
 import { html, safeUrl } from "../lib/html.mjs";
-import { ERAS, MEMBER_NAME, REPO, albumYear, eraOf, evidenceLabel, percent, ranked, sentenceCase } from "../lib/data.mjs";
+import { ERAS, MEMBERS, MEMBER_INITIAL, MEMBER_NAME, REPO, albumYear, eraOf, evidenceLabel, percent, catalogueShort, positionLabel } from "../lib/data.mjs";
 import { microBar, stamp } from "./bands.mjs";
 import { legend } from "./layout.mjs";
 
@@ -10,7 +10,7 @@ const STATUS_ORDER = { disputed: 0, leaning: 1, consensus: 2, open: 3 };
 
 // Fallback underneath is a tape-box face built only from the album's own data (label, catalogue
 // number, year, track count): it states nothing the catalogue does not. The cover fades in on top.
-// data-era picks the colour of the cloth spine.
+
 export function sleeve(album, cover, { eager = false } = {}) {
   const mbid = album.external_ids.musicbrainz_release_group_id;
   const spotify = album.external_ids.spotify_album_id;
@@ -33,27 +33,20 @@ export function sleeve(album, cover, { eager = false } = {}) {
 function chartedCard(song, prefix) {
   const s = song.summary;
   const home = song.home;
-  const partsLabel = `${s.parts} ${s.parts === 1 ? "part" : "parts"}`;
-  // Show the part in question, not a mean over parts: a mean hides exactly what is disputed.
-  const { section, part, anchor } = s.focus;
-  const [first, second] = ranked(part.probabilities);
-  // "Bridge falsetto · falsetto" says the role twice: drop the role when the section name holds it.
-  const where =
-    s.parts === 1
-      ? sentenceCase(part.role)
-      : section.name.toLowerCase().includes(part.role.toLowerCase())
-        ? section.name
-        : `${section.name} · ${part.role}`;
+  const { section, part } = s.focus;
+  const where = section.name.toLowerCase().includes(part.role.toLowerCase())
+    ? section.name : `${section.name} · ${part.role}`;
   return html`<article class="charted-card surface-card">
-  <a class="charted-card__link" href="${prefix}songs/${song.id}/#${anchor}">
+  <a class="charted-card__link" href="${prefix}songs/${song.id}/#part-${section.id}-${part.id}">
     <div class="charted-card__top">
-      <span class="charted-card__meta">${home ? `${home.album.title} · ${home.track.year}` : ""}</span>
+      <span class="charted-card__meta mono">${catalogueShort(home.album) || home.track.year} / ${positionLabel(home.track)}</span>
       ${stamp(part.status)}
     </div>
     <h3 class="charted-card__title">${song.title}</h3>
-    <p class="charted-card__focus"><span class="charted-card__where surface-well">${where}</span><span class="charted-card__lead mono">${MEMBER_NAME[first]} ${percent(part.probabilities[first])} · ${MEMBER_NAME[second]} ${percent(part.probabilities[second])}</span></p>
+    <p class="charted-card__focus">${where}</p>
     <div class="charted-card__band">${microBar(part.probabilities, part.status)}</div>
-    <p class="charted-card__counts mono">${partsLabel} · ${evidenceLabel(s.evidenceCount)}</p>
+    <div class="charted-card__values mono">${MEMBERS.map(m => html`<span><b aria-hidden="true">${MEMBER_INITIAL[m]}</b><span class="vh">${MEMBER_NAME[m]}</span> ${percent(part.probabilities[m])}</span>`)}</div>
+    <div class="charted-card__foot">${evidenceLabel(part.evidence?.length ?? 0)}<span aria-hidden="true">→</span></div>
   </a>
 </article>`;
 }
@@ -79,14 +72,18 @@ function chartedSection(cat, prefix) {
     ${chartedSongs.length ? legend() : ""}
   </div>
   ${chartedSongs.length
-    ? html`${underReview.length ? html`<div class="charted-grid">${underReview.map((s) => chartedCard(s, prefix))}</div>` : ""}
+    ? html`${underReview.length ? html`<div class="charted-grid">${underReview.slice(0, 3).map((s) => chartedCard(s, prefix))}</div>` : ""}
+      ${underReview.length > 3 ? html`<details class="index-fold">
+        <summary>More under review <span class="mono">${underReview.length - 3} songs</span></summary>
+        <div class="charted-grid">${underReview.slice(3).map((s) => chartedCard(s, prefix))}</div>
+      </details>` : ""}
       ${settled.length
-        ? html`<div class="settled">
-          <h3 class="settled__head">Consensus <span class="settled__count mono">${settled.length} songs</span></h3>
+        ? html`<details class="index-fold">
+          <summary>Consensus <span class="mono">${settled.length} songs</span></summary>
           <ul class="settled__list">${settled.map(
             (s) => html`<li><a href="${prefix}songs/${s.id}/">${s.title}</a> <span class="settled__meta mono">${s.home?.track.year ?? ""}</span></li>`,
           )}</ul>
-        </div>`
+        </details>`
         : ""}`
     : html`<div class="empty-card surface-card">
       <h3 class="empty-card__title">First analyses in progress</h3>
@@ -123,16 +120,17 @@ export function discography(cat, prefix, covers) {
   return html`<main id="main" class="home">
   <section class="hero">
     <div class="hero__copy">
-      <p class="hero__eyebrow mono">Abbey Road session &amp; stem attribution dossier</p>
+      <p class="hero__eyebrow mono">The Beatles &nbsp; / &nbsp; Vocal attribution archive</p>
       <h1 class="hero__title">Who’s That <em>Beatle?</em></h1>
-      <p class="hero__dek">Which Beatle sings which part? Model output, documentary sources, session records, and close listening—laid side by side and published as probabilities.</p>
+      <p class="hero__dek"><strong>Who sings which part?</strong> Each Beatle starts at 25% per part. Follow the evidence from session logs, interviews, listening notes and models to see how the odds change.</p>
+      <dl class="hero__stats" aria-label="Catalogue totals">
+        <div class="hero__stat"><dt>Releases</dt><dd>${stats.releases}</dd></div>
+        <div class="hero__stat"><dt>Vocal tracks</dt><dd>${stats.songs}</dd></div>
+        <div class="hero__stat"><dt>Charted</dt><dd>${stats.charted}</dd></div>
+        <div class="hero__stat"><dt>Disputed parts</dt><dd>${stats.disputedParts}</dd></div>
+      </dl>
     </div>
-    <dl class="hero__stats surface-card" aria-label="Catalogue totals">
-      <div class="hero__stat"><dt>Releases</dt><dd class="mono">${stats.releases}</dd></div>
-      <div class="hero__stat"><dt>Vocal tracks</dt><dd class="mono">${stats.songs}</dd></div>
-      <div class="hero__stat"><dt>Charted</dt><dd class="mono">${stats.charted}</dd></div>
-      <div class="hero__stat"><dt>Disputed parts</dt><dd class="mono">${stats.disputedParts}</dd></div>
-    </dl>
+    <img class="hero__deck" src="${prefix}assets/recorder.svg" width="520" height="320" alt="">
   </section>
 
   ${chartedSection(cat, prefix)}

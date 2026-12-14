@@ -117,6 +117,7 @@ function partBlock(song, section, part, sid, index) {
     ${stamp(part.status)}
   </header>
   ${band(part.probabilities, part.status)}
+  ${part.evidence?.length ? html`<h4 class="evidence-title mono">Evidence (${part.evidence.length})</h4>` : ""}
   ${part.evidence?.length
     ? html`<ol class="evidence">${part.evidence.map(evidenceCard)}</ol>`
     : html`<p class="part__empty">No evidence yet</p>`}
@@ -216,7 +217,7 @@ function provenanceSection(song, prefix) {
   return html`<section class="provenance" aria-labelledby="provenance-h">
   <h2 class="provenance__title" id="provenance-h">Recording &amp; Provenance</h2>
   <dl class="provenance__grid surface-well">
-    ${items.map((item) => html`<div class="provenance__item"><dt>${item.label}</dt><dd>${item.value}</dd></div>`)}
+    ${items.map((item) => html`<div class="provenance__item" ${["Method", "Audio SHA-256"].includes(item.label) ? html`data-wide` : ""}><dt>${item.label}</dt><dd>${item.value}</dd></div>`)}
   </dl>
 </section>`;
 }
@@ -270,6 +271,7 @@ export function dossier(song, prefix) {
       </div>`
       : ""}
     <div class="dossier__actions">
+      ${summary?.disputedParts ? html`<a class="btn" href="#part-${summary.focus.section.id}-${summary.focus.part.id}">Disputed part ↓</a>` : ""}
       ${listen ? html`<a class="btn" href="${safeUrl(listen)}" rel="noopener noreferrer">Listen on Spotify</a>` : ""}
       <a class="btn btn--submit" href="${safeUrl(issueUrl({ song: song.data ?? song }))}" rel="noopener noreferrer">Submit evidence</a>
       ${reelUrl ? html`<a class="btn" href="${safeUrl(reelUrl)}" rel="noopener noreferrer">Watch explainer reel</a>` : ""}
@@ -277,12 +279,14 @@ export function dossier(song, prefix) {
     ${charted && splitNotes(d.notes).story ? html`<p class="dossier__notes">${splitNotes(d.notes).story}</p>` : ""}
   </header>
 
+  <div class="dossier__body">
   ${charted ? minimap(song) : ""}
 
   <div class="dossier__analysis">
     ${charted ? d.sections.map((s, i) => sectionBlock(song, s, i)) : uncharted(song)}
   </div>
 
+  </div>
   ${provenanceSection(song, prefix)}
 
   ${home

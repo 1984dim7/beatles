@@ -1,6 +1,6 @@
 // Dedicated album page: breadcrumb, 2-column header, side-by-side tracklists, and chronological album pager.
 import { html, safeUrl } from "../lib/html.mjs";
-import { adjacentAlbums, albumYear, creditLabel, longDate, pad2 } from "../lib/data.mjs";
+import { MEMBER_INITIAL, ranked, adjacentAlbums, albumYear, creditLabel, longDate, pad2 } from "../lib/data.mjs";
 import { microBar, stamp } from "./bands.mjs";
 import { sleeve } from "./discography.mjs";
 import { breadcrumb, legend } from "./layout.mjs";
@@ -43,11 +43,13 @@ function trackRow(track, songs, prefix) {
   const origin = html`${credit}${track.origin_note ? html`<span class="track__origin">${track.origin_note}</span>` : ""}`;
   if (song.summary) {
     const s = song.summary;
+    const order = ranked(s.mean);
+    const initials = order.filter(m => s.mean[m] >= s.mean[order[0]] * 0.8).map(m => MEMBER_INITIAL[m]).join("+");
     return html`<li class="track" data-state="${s.status}">
       <a class="track__row track__row--link" href="${href}">
         ${no}
         <span class="track__body"><span class="track__title">${track.title}</span>${origin}</span>
-        <span class="track__state">${microBar(s.mean, s.status)}${stamp(s.status)}</span>
+        <span class="track__state"><span class="track__mean"><span class="mono">${s.status === "open" ? "?" : initials}</span>${microBar(s.mean, s.status)}</span>${stamp(s.status)}</span>
       </a>
     </li>`;
   }
@@ -103,6 +105,7 @@ export function albumPage(album, { albums, songs }, prefix, cover) {
       <h2 class="section-bar__title" id="tracklist-h">Tracks</h2>
       ${charted > 0 ? legend() : ""}
     </div>
+    ${charted ? html`<p class="tracklist-note">Bars show the average across parts. Initials mark the strongest estimates, including those within 20% of the highest. Credits below each title are for reference.</p>` : ""}
     <div class="album-sides">
       ${groups.map(
         (g) => html`<section class="side">

@@ -39,14 +39,14 @@ let sheenSeq = 0;
 function sheen(height) {
   const id = `sheen-${++sheenSeq}`;
   return {
-    defs: html`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/><stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.03"/><stop offset="1" stop-color="#000000" stop-opacity="0.10"/></linearGradient>`,
+    defs: html`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/><stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.03"/><stop offset="1" stop-color="#000000" stop-opacity="0.10"/></linearGradient>`,
     fill: html`<rect class="band__sheen" x="0" y="0" width="100%" height="${height}" fill="url(#${id})" pointer-events="none"/>`,
   };
 }
 
 // Quarter ticks: 50% solid, 25% and 75% dashed.
-const ticks = (height) =>
-  html`<line class="band__tick band__tick--quarter" x1="25%" x2="25%" y1="0" y2="${height}"/><line class="band__tick" x1="50%" x2="50%" y1="0" y2="${height}"/><line class="band__tick band__tick--quarter" x1="75%" x2="75%" y1="0" y2="${height}"/>`;
+const ticks = () =>
+  html`<line class="band__tick band__tick--quarter" x1="25%" x2="25%" y1="0" y2="5"/><line class="band__tick" x1="50%" x2="50%" y1="0" y2="5"/><line class="band__tick band__tick--quarter" x1="75%" x2="75%" y1="0" y2="5"/>`;
 
 const H = 28;
 
@@ -57,7 +57,7 @@ export function band(probabilities, status) {
     const h = hatch(H);
     return html`<figure class="band band--open">
   <div class="band__track">
-    <svg class="band__svg" width="100%" height="${H}" role="img" aria-label="Unverified prior (25% × 4)"><defs>${h.defs}${gloss.defs}</defs><rect class="band__well" x="0" y="0" width="100%" height="${H}" rx="3"/>${h.fill}${ticks(H)}<rect class="band__plate" x="14%" y="5" width="72%" height="18" rx="3"/><text class="band__plate-text" x="50%" y="18" text-anchor="middle">Unverified prior (25% × 4)</text>${gloss.fill}</svg>
+    <svg class="band__svg" width="100%" height="${H}" role="img" aria-label="Unverified prior (25% × 4)"><defs>${h.defs}${gloss.defs}</defs><rect class="band__well" x="0" y="0" width="100%" height="${H}" rx="3"/>${h.fill}${ticks()}<rect class="band__plate" x="14%" y="5" width="72%" height="18" rx="3"/><text class="band__plate-text" x="50%" y="18" text-anchor="middle">Unverified prior (25% × 4)</text>${gloss.fill}</svg>
   </div>
   ${values(probabilities)}
 </figure>`;
@@ -69,14 +69,14 @@ export function band(probabilities, status) {
       <defs>${gloss.defs}</defs>
       <rect class="band__well" x="0" y="0" width="100%" height="${H}" rx="3"/>
       ${segs.map((s) => html`<rect class="seg seg--${s.m}" x="${fmt(s.x)}" y="0" width="${fmt(s.w)}" height="${H}"/>`)}
-      ${ticks(H)}
+      ${gloss.fill}
+      ${ticks()}
       ${segs.slice(1).map((s) => html`<line class="seg-rule" x1="${fmt(s.x)}" x2="${fmt(s.x)}" y1="0" y2="${H}"/>`)}
       ${segs
         .filter((s) => s.w >= 13)
         .map(
           (s) => html`<text class="seg-label seg-label--${s.m}" x="${fmt(s.x + s.w / 2)}" y="18.5" text-anchor="middle">${MEMBER_INITIAL[s.m]} ${percent(probabilities[s.m])}</text>`,
         )}
-      ${gloss.fill}
     </svg>
   </div>
   ${values(probabilities)}
@@ -101,10 +101,10 @@ export function microBar(probabilities, status) {
   const gloss = sheen(MH);
   if (status === "open") {
     const h = hatch(MH);
-    return html`<svg class="micro" width="100%" height="${MH}" aria-hidden="true"><defs>${h.defs}${gloss.defs}</defs><rect class="band__well" x="0" y="0" width="100%" height="${MH}" rx="2"/>${h.fill}${gloss.fill}</svg>`;
+    return html`<svg class="micro" width="100%" height="${MH}" role="img" aria-label="${ariaFor(probabilities)}"><defs>${h.defs}${gloss.defs}</defs><rect class="band__well" x="0" y="0" width="100%" height="${MH}" rx="2"/>${h.fill}${gloss.fill}</svg>`;
   }
   const segs = segments(probabilities);
-  return html`<svg class="micro" width="100%" height="${MH}" aria-hidden="true"><defs>${gloss.defs}</defs><rect class="band__well" x="0" y="0" width="100%" height="${MH}" rx="2"/>${segs.map(
+  return html`<svg class="micro" width="100%" height="${MH}" role="img" aria-label="${ariaFor(probabilities)}"><defs>${gloss.defs}</defs><rect class="band__well" x="0" y="0" width="100%" height="${MH}" rx="2"/>${segs.map(
     (s) => html`<rect class="seg seg--${s.m}" x="${fmt(s.x)}" y="0" width="${fmt(s.w)}" height="${MH}"/>`,
   )}${segs.slice(1).map((s) => html`<line class="seg-rule seg-rule--micro" x1="${fmt(s.x)}" x2="${fmt(s.x)}" y1="0" y2="${MH}"/>`)}${gloss.fill}</svg>`;
 }

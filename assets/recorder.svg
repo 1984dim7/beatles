@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 320" fill="none" stroke="#29251f" stroke-width="1.4">
+  <defs>
+    <pattern id="h" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 0V3" stroke-width="1.6"/></pattern>
+    <pattern id="etch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M0 0V4" stroke-width="1.1"/></pattern>
+    <linearGradient id="alloy" x2=".75" y2="1">
+      <stop stop-color="#b8b2a4"/><stop offset=".31" stop-color="#fffdf3"/><stop offset=".6" stop-color="#ddd9c9"/><stop offset=".88" stop-color="#aaa597"/><stop offset="1" stop-color="#f8f3df"/>
+    </linearGradient>
+    <g id="bolt"><circle r="3" fill="#f7f1df"/><path d="M-2 2L2 -2"/></g>
+    <g id="hub">
+      <circle r="14" fill="url(#h)"/><circle cy="-2" r="12" fill="url(#alloy)"/><circle cy="-2" r="8" fill="#25231f"/><circle cy="-3" r="4" fill="#eee9dc"/>
+    </g>
+    <g id="slot">
+      <path d="M-11 -34Q-36 -52 -30 -61Q0 -76 30 -61Q36 -52 11 -34Q0 -26 -11 -34Z" fill="#292620"/>
+      <path d="M-28 -58Q0 -71 28 -58M-25 -54Q0 -66 25 -54M-19 -49Q0 -59 19 -49" stroke="#bdb5a1" stroke-width=".65"/>
+      <use href="#bolt" y="25"/>
+      <path d="M-5 54H5M-4 57H4M-3 60H3"/>
+    </g>
+    <g id="reel">
+      <circle cy="4" r="79" fill="#292620"/>
+      <circle r="79" fill="url(#alloy)" stroke-width="2"/>
+      <circle r="76"/><circle r="73" stroke-dasharray="0.7 2" stroke-width="4"/>
+      <circle r="29" stroke-width=".8"/><circle r="20"/>
+      <use href="#slot"/><use href="#slot" transform="rotate(120)"/><use href="#slot" transform="rotate(240)"/>
+      <use href="#hub"/>
+    </g>
+    <g id="meter">
+      <rect width="78" height="40" rx="4" fill="#26241f"/>
+      <rect x="4" y="4" width="70" height="31" rx="2" fill="#f5efdb"/>
+      <path d="M11 20Q39 -2 67 20" stroke-dasharray="1 2" stroke-width="6"/>
+      <path d="M11 24Q39 2 67 24M39 35L22 12"/>
+      <text x="39" y="29" font-size="8" font-family="serif" text-anchor="middle" stroke="none" fill="#26241f">VU</text>
+    </g>
+    <g id="knob">
+      <circle r="21" stroke-dasharray="1 3" stroke-width="4"/>
+      <circle cy="2" r="16" fill="#29251f"/><circle cy="-1" r="14" fill="url(#alloy)"/>
+      <circle cy="-1" r="11"/><path d="M0 -15V-6" stroke-width="3"/>
+    </g>
+    <g id="rail">
+      <rect width="14" height="264" rx="2" fill="url(#h)"/>
+      <path d="M4 2Q10 65 5 113T6 263M11 0Q7 19 10 87T10 262" stroke-width="2"/>
+    </g>
+  </defs>
+  <path d="M41 294H487M61 298H452M83 302H419" stroke-width=".6"/>
+  <rect x="65" y="279" width="390" height="15" fill="url(#etch)"/>
+  <rect x="57" y="23" width="406" height="265" rx="5" fill="#e5e0d2" stroke-width="2.5"/>
+  <use href="#rail" x="57" y="23"/><use href="#rail" x="449" y="23"/>
+  <rect x="74" y="26" width="372" height="185" fill="url(#etch)" opacity=".32"/>
+  <path d="M72 211H448M72 214H448M72 280H448" stroke-width="2"/>
+  <path d="M108 106L122 180Q124 193 140 193H380Q396 193 398 180L412 106" stroke-width="3"/>
+  <use href="#hub" x="139" y="179"/><use href="#hub" x="381" y="179"/>
+  <use href="#reel" transform="translate(169 93) rotate(14)"/>
+  <use href="#reel" transform="translate(351 93) rotate(-35)"/>
+  <rect x="183" y="169" width="154" height="33" rx="5" fill="url(#h)"/>
+  <rect x="183" y="165" width="154" height="31" rx="5" fill="#26241f"/>
+  <path d="M189 169H331M189 192H331" stroke="#eee8da" stroke-width=".7"/>
+  <text x="260" y="184" font-family="serif" font-size="12" letter-spacing="3" font-weight="bold" fill="#faf5e7" stroke="none" text-anchor="middle">DIM 7</text>
+  <use href="#meter" x="88" y="227"/><use href="#meter" x="354" y="227"/>
+  <use href="#knob" transform="translate(201 247) rotate(-38)"/><use href="#knob" transform="translate(319 247) rotate(18)"/>
+  <rect x="233" y="228" width="54" height="16" rx="2" fill="#29251f"/>
+  <text x="260" y="240" font-size="12" font-family="monospace" text-anchor="middle" fill="#faf5e7" stroke="none" letter-spacing="3">1963</text>
+  <path d="M234 253H286V266H234Z" fill="url(#alloy)"/><path d="M247 253V266M260 253V266M273 253V266M234 267H286" stroke-width="2"/>
+  <use href="#bolt" x="83" y="36"/><use href="#bolt" x="437" y="36"/><use href="#bolt" x="83" y="273"/><use href="#bolt" x="437" y="273"/>
+  <path d="M15 93H104M416 93H505M260 5V154M15 247H69M451 247H505" stroke-dasharray="7 3 1 3" stroke-width=".8"/>
+  <path d="M37 23V288M483 23V288M28 23H53M28 288H53M467 23H492M467 288H492" stroke-width=".6"/>
+</svg>
