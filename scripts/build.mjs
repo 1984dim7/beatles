@@ -106,7 +106,7 @@ write(
   page({
     prefix: "./",
     path: "",
-    title: "Who’s Singing? — Beatles Vocal Attribution | dim7.jp",
+    title: "Who’s That Beatle? — Beatles Vocal Attribution | dim7.jp",
     description: siteDescription,
     ogImage: "og/site.png",
     body: discography(cat, "./", covers),
@@ -124,7 +124,7 @@ for (const album of cat.albums) {
     page({
       prefix,
       path: `albums/${album.id}/`,
-      title: `${album.title} (${albumYear(album)}) — Beatles Vocal Attribution`,
+      title: `${album.title} (${albumYear(album)}) — Who’s That Beatle?`,
       description: `${album.title}${album.catalog_number ? ` (${album.catalog_number})` : ""} — vocal attribution probabilities and cited evidence across ${album.tracks.length} tracks (${charted} charted).`,
       ogImage: `og/albums/${album.id}.png`,
       body: albumPage(album, cat, prefix, covers.get(album.id)),
@@ -147,7 +147,7 @@ for (const song of songPages) {
     page({
       prefix,
       path: `songs/${song.id}/`,
-      title: `${song.title} — Beatles Vocal Attribution`,
+      title: `${song.title} — Who’s That Beatle?`,
       description,
       ogImage: `og/${song.id}.png`,
       body: dossier(song, prefix),
@@ -163,7 +163,7 @@ write(
   page({
     prefix: "/beatles/",
     path: "404.html",
-    title: "Page not found — Beatles Vocal Attribution",
+    title: "Page not found — Who’s That Beatle?",
     description: siteDescription,
     ogImage: "og/site.png",
     noindex: true,

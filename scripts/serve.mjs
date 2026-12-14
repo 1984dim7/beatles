@@ -56,7 +56,11 @@ createServer(async (req, res) => {
     "Content-Type": TYPES[extname(file)] ?? "application/octet-stream",
     "X-Content-Type-Options": "nosniff",
     "Cache-Control": "no-store",
-    ...(BLOCK_EXTERNAL ? { "Content-Security-Policy": "img-src 'self'; connect-src 'self'" } : {}),
+    ...(BLOCK_EXTERNAL ? { "Content-Security-Policy": "img-src 'self'; connect-src 'self'; style-src 'self'; font-src 'self'" } : {}),
   });
-  res.end(await readFile(file));
+  // Keep the restrictive header as a guard. Avoid issuing known external requests in this preview.
+  const content = await readFile(file);
+  res.end(BLOCK_EXTERNAL && file.endsWith(".html")
+    ? content.toString().replace(/<link [^>]*href="https:\/\/fonts\.[^>]*>|<img class="sleeve__img"[^>]*>/g, "")
+    : content);
 }).listen(port, () => console.log(`http://localhost:${port}/  (also /beatles/)${BLOCK_EXTERNAL ? "  [external images blocked]" : ""}`));
