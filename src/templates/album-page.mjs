@@ -25,9 +25,10 @@ function sideHeading(album, g) {
   return hasMultipleDiscs ? `Disc ${g.disc} · Side ${g.side}` : `Side ${g.side}`;
 }
 
-function trackRow(track, songs, prefix) {
+// `number` overrides the per-side track number (the shelf numbers the whole release in one run).
+export function trackRow(track, songs, prefix, number = track.track_number) {
   const song = songs.get(track.song_id);
-  const no = html`<span class="track__no mono">${pad2(track.track_number)}</span>`;
+  const no = html`<span class="track__no mono">${pad2(number)}</span>`;
   if (track.is_instrumental) {
     return html`<li class="track track--instrumental">
       <div class="track__row">

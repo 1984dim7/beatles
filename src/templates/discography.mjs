@@ -1,8 +1,9 @@
 // Home page: compact hero, Charted & Under Review showcase, and full discography grid.
 import { html, safeUrl } from "../lib/html.mjs";
-import { ERAS, MEMBERS, MEMBER_INITIAL, MEMBER_NAME, REPO, albumYear, eraOf, evidenceLabel, percent, catalogueShort, positionLabel } from "../lib/data.mjs";
+import { ERAS, MEMBERS, MEMBER_INITIAL, MEMBER_NAME, REPO, albumYear, eraOf, evidenceLabel, percent, catalogueShort, positionLabel, pad2 } from "../lib/data.mjs";
 import { microBar, stamp } from "./bands.mjs";
 import { legend } from "./layout.mjs";
+import { trackRow } from "./album-page.mjs";
 
 const CAA = (mbid) => `https://coverartarchive.org/release-group/${mbid}/front-500`;
 const YEARS = ["1963", "1964", "1965", "1966", "1967", "1968", "1969", "1970"];
@@ -109,6 +110,86 @@ function albumCard(album, songs, prefix, covers, { firstOfYear, eager }) {
 </article>`;
 }
 
+// Drag shelf: every release stands as a spine; the one at the centre opens to its sleeve.
+// The markup is complete without JS (a sideways-scrolling row of sleeves that link to each album);
+// app.js adds the drag physics, the scrubber and the tracklist of the centred album.
+function spineShelf(cat, prefix, covers) {
+  const { albums, songs } = cat;
+  const n = albums.length;
+  const counts = (album) => {
+    const sums = album.tracks.map((tr) => songs.get(tr.song_id).summary).filter(Boolean);
+    return { charted: sums.length, disputed: sums.filter((s) => s.status === "disputed").length };
+  };
+  const first = albums[0];
+  const metaOf = (a) => [a.label, albumYear(a)].filter(Boolean).join(" · ");
+  const footOf = (a) => [a.catalog_number, `${a.tracks.length} tracks`].filter(Boolean).join(" · ");
+  return html`<section class="spines" id="shelf" aria-labelledby="shelf-h" data-spines>
+  <div class="spines__rail mono">
+    <div class="spines__rail-left">
+      <span class="spines__bracket">[ Full catalogue · ${n} titles ]</span>
+      <span data-spines-meta>${metaOf(first)}</span>
+      <span class="spines__hint" data-js-only hidden>Drag the shelf or scroll sideways</span>
+    </div>
+    <div class="spines__controls" data-js-only hidden>
+      <span data-spines-index>01 / ${n}</span>
+      <button class="spines__arrow" type="button" data-spines-step="-1" aria-label="Previous release">←</button>
+      <button class="spines__arrow" type="button" data-spines-step="1" aria-label="Next release">→</button>
+    </div>
+  </div>
+  <div class="spines__marquee" data-js-only hidden>
+    <button class="spines__neighbour spines__neighbour--prev" type="button" data-spines-step="-1" data-spines-prev tabindex="-1"></button>
+    <div class="spines__active" data-spines-active>
+      <h2 class="spines__title" id="shelf-h" data-spines-title>${first.title}</h2>
+      <span class="spines__year mono" data-spines-year>(${albumYear(first)})</span>
+    </div>
+    <button class="spines__neighbour spines__neighbour--next" type="button" data-spines-step="1" data-spines-next tabindex="-1"></button>
+  </div>
+  <div class="spines__viewport" data-spines-viewport>
+    <ol class="spines__track" aria-label="Releases">
+      ${albums.map((album, i) => {
+        const c = counts(album);
+        return html`<li class="lp" data-index="${i}" data-era="${eraOf(album)}" data-title="${album.title}" data-year="${albumYear(album)}" data-meta="${metaOf(album)}" data-foot="${footOf(album)}">
+        <a class="lp__link" href="${prefix}albums/${album.id}/" aria-label="${album.title} (${albumYear(album)})">
+          <span class="lp__spine" aria-hidden="true">
+            <span class="lp__spine-year mono">${albumYear(album)}</span>
+            <span class="lp__spine-title">${album.title}</span>
+            <span class="lp__spine-foot">${c.disputed ? html`<span class="lp__dot"></span>` : ""}<span class="lp__mark mono">${pad2(i + 1)}</span></span>
+          </span>
+          <span class="lp__cover sheen-frame">
+            ${sleeve(album, covers.get(album.id), { eager: i < 3 })}
+            <span class="lp__strip mono">${c.disputed ? html`<span class="lp__strip-dispute">${c.disputed} disputed</span>` : html`<span>${c.charted ? `${c.charted} charted` : "Uncharted"}</span>`}<span>${pad2(i + 1)} / ${n}</span></span>
+          </span>
+        </a>
+      </li>`;
+      })}
+    </ol>
+    <div class="spines__tick" aria-hidden="true"></div>
+  </div>
+  <div class="spines__scrubber" data-js-only hidden>
+    ${albums.map((album, i) => html`<button class="spines__scrub" type="button" data-spines-go="${i}" aria-label="Go to ${album.title}"></button>`)}
+  </div>
+  <div class="spines__foot mono" data-js-only hidden>
+    <p class="spines__now"><span class="spines__now-mark" aria-hidden="true">[▶]</span><span data-spines-now>${first.title}</span><span class="spines__now-meta" data-spines-foot>${footOf(first)}</span></p>
+    <div class="spines__actions">
+      <button class="spines__btn" type="button" data-spines-toggle aria-expanded="true" aria-controls="shelf-tracks">Tracklist</button>
+      <a class="spines__btn spines__btn--accent" href="${prefix}albums/${first.id}/" data-spines-open>Open release →</a>
+    </div>
+  </div>
+</section>
+<section class="spines-tracks" id="shelf-tracks" aria-label="Tracks on the centred release" data-js-only hidden>
+  ${albums.map((album, i) => {
+    const c = counts(album);
+    return html`<div class="spines-tracks__panel" data-spines-panel="${i}" ${i === 0 ? "" : "hidden"}>
+    <div class="spines-tracks__head">
+      <h3 class="spines-tracks__title">${album.title} <span class="mono">(${albumYear(album)}) — ${album.tracks.length} tracks</span></h3>
+      <span class="spines-tracks__sub mono">${c.charted ? `${c.charted} charted · bars show the mean across parts` : "No part charted yet"}</span>
+    </div>
+    <ol class="tracks spines-tracks__list">${album.tracks.map((tr, k) => trackRow(tr, songs, prefix, k + 1))}</ol>
+  </div>`;
+  })}
+</section>`;
+}
+
 export function discography(cat, prefix, covers) {
   const { albums, songs, stats } = cat;
   const seenYears = new Set();
@@ -119,19 +200,27 @@ export function discography(cat, prefix, covers) {
 
   return html`<main id="main" class="home">
   <section class="hero">
-    <div class="hero__copy">
-      <p class="hero__eyebrow mono">The Beatles &nbsp; / &nbsp; Vocal attribution archive</p>
-      <h1 class="hero__title">Who’s That <em>Beatle?</em></h1>
-      <p class="hero__dek"><strong>Who sings which part?</strong> Each Beatle starts at 25% per part. Follow the evidence from session logs, interviews, listening notes and models to see how the odds change.</p>
-      <dl class="hero__stats" aria-label="Catalogue totals">
+    <div class="hero__top">
+      <div>
+        <p class="hero__kicker mono">Vocal attribution archive</p>
+        <h1 class="hero__title">Who’s That Beatle?</h1>
+      </div>
+      <p class="hero__dek">Which Beatle sings which part? Each one starts at 25% per part. Interviews, session logs, close listening and models move the odds, and every step is shown.</p>
+    </div>
+    <div class="hero__strip sheen-frame">
+      <ul class="hero__key mono" aria-label="Singer colours">
+        ${MEMBERS.map((m) => html`<li><span class="hero__key-bar hero__key-bar--${m}" aria-hidden="true"></span>${MEMBER_NAME[m]}</li>`)}
+      </ul>
+      <dl class="hero__stats mono" aria-label="Catalogue totals">
         <div class="hero__stat"><dt>Releases</dt><dd>${stats.releases}</dd></div>
         <div class="hero__stat"><dt>Vocal tracks</dt><dd>${stats.songs}</dd></div>
         <div class="hero__stat"><dt>Charted</dt><dd>${stats.charted}</dd></div>
         <div class="hero__stat"><dt>Disputed parts</dt><dd>${stats.disputedParts}</dd></div>
       </dl>
     </div>
-    <img class="hero__deck" src="${prefix}assets/recorder.svg" width="520" height="320" alt="">
   </section>
+
+  ${spineShelf(cat, prefix, covers)}
 
   ${chartedSection(cat, prefix)}
 
