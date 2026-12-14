@@ -2,7 +2,9 @@ name: validate
 
 # paths で絞らない: どこに音声や画像が置かれても必ず検査する
 on:
+  # ready_for_review も拾う: draft を外しただけで automerge まで進むように
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main]
 
