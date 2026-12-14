@@ -16,21 +16,13 @@ export const CSP = [
   "object-src 'none'",
 ].join("; ");
 
-// Fraunces carries its SOFT and WONK axes so headings can use font-variation-settings.
 const FONTS =
-  "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,500..700,0..100,0..1;1,9..144,400..600,0..100,0..1&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap";
+  "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap";
 
 export const BRAND = "Who’s That Beatle?";
 
-// Four record grooves, one per member, outermost John to innermost Ringo, around a cream spindle.
-const brandMark = html`<svg class="brand-mark" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false">
-  <circle class="brand-mark__disc" cx="13" cy="13" r="13"/>
-  <circle class="brand-mark__groove brand-mark__groove--john" cx="13" cy="13" r="10.6"/>
-  <circle class="brand-mark__groove brand-mark__groove--paul" cx="13" cy="13" r="8.3"/>
-  <circle class="brand-mark__groove brand-mark__groove--george" cx="13" cy="13" r="6"/>
-  <circle class="brand-mark__groove brand-mark__groove--ringo" cx="13" cy="13" r="3.7"/>
-  <circle class="brand-mark__spindle" cx="13" cy="13" r="1.4"/>
-</svg>`;
+// One square per member, John to Ringo, in reading order.
+const brandMark = html`<span class="brand-mark" aria-hidden="true"><span class="brand-mark__john"></span><span class="brand-mark__paul"></span><span class="brand-mark__george"></span><span class="brand-mark__ringo"></span></span>`;
 
 export function legend() {
   return html`<ul class="legend" aria-label="Vocalist legend">
@@ -108,7 +100,7 @@ ${noindex ? html`<meta name="robots" content="noindex">` : ""}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F3EFE4">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
