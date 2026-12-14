@@ -205,12 +205,13 @@ if (!NO_OG) {
     "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf",
     "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf",
     "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
     "/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf",
   ];
   const fontFiles = FONT_CANDIDATES.filter((f) => existsSync(f));
   const font = fontFiles.length
-    ? { fontFiles, loadSystemFonts: false, defaultFontFamily: "Georgia" }
-    : { loadSystemFonts: true, defaultFontFamily: "serif" };
+    ? { fontFiles, loadSystemFonts: false, defaultFontFamily: fontFiles.some((f) => f.includes("HelveticaNeue")) ? "Helvetica Neue" : "Liberation Sans" }
+    : { loadSystemFonts: true, defaultFontFamily: "sans-serif" };
   const render = (svg) => new Resvg(svg, { fitTo: { mode: "width", value: 1200 }, font }).render().asPng();
   const png = (rel, svg) => {
     write(rel, render(svg));
