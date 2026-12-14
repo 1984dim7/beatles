@@ -112,3 +112,19 @@ for (const btn of document.querySelectorAll("[data-copy-hash]")) {
     } catch {}
   });
 }
+
+// Keep a deep-linked part visible in the structure index, including on narrow screens.
+const structure = document.querySelector(".minimap__list");
+if (structure) {
+  const markSection = () => {
+    const section = document.querySelector(".section:target, .section:has(.part:target)");
+    for (const link of structure.querySelectorAll("a")) {
+      if (section && link.hash === "#" + section.id) {
+        link.setAttribute("aria-current", "location");
+        structure.scrollLeft = link.offsetLeft - structure.offsetLeft;
+      } else link.removeAttribute("aria-current");
+    }
+  };
+  markSection();
+  window.addEventListener("hashchange", markSection);
+}
