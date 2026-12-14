@@ -7,7 +7,7 @@
   "disc": 1,
   "track_number": 7,
   "year": 1963,
-  "notes": "A perception puzzle rather than a personnel one: the melody is in the lowest voice, so many listeners hear Paul’s top line as the tune. The middle eight is John alone. Two takes are edited together at about 1:28. Compiled from a literature survey on 4 December 2026. Times are approximate (2009 stereo remaster, about ±5 s) and have not been measured against the audio.",
+  "notes": "A perception puzzle rather than a personnel one: the melody is in the lowest voice, so many listeners hear Paul’s top line as the tune. The middle eight is John alone. Two takes are edited together at about 1:28. Compiled from a literature survey on 4 December 2026. Pollack places John on the bottom part but does not say who sings the upper two; the names for those rest on transcriptions only (corrected 6 December 2026). Times are approximate (2009 stereo remaster, about ±5 s) and have not been measured against the audio.",
   "sections": [
     {
       "id": "verse-refrain",
@@ -20,19 +20,9 @@
         {
           "id": "upper",
           "role": "upper harmony",
-          "probabilities": { "john": 0.032, "paul": 0.904, "george": 0.032, "ringo": 0.032 },
-          "status": "consensus",
+          "probabilities": { "john": 0.175, "paul": 0.475, "george": 0.175, "ringo": 0.175 },
+          "status": "leaning",
           "evidence": [
-            {
-              "id": "pollack-paul",
-              "created_at": "2026-12-04",
-              "kind": "documentary",
-              "tier": "reference",
-              "summary": "Pollack assigns the top part to Paul.",
-              "supports": "paul",
-              "source": "Alan W. Pollack, “Notes on ‘This Boy’”",
-              "source_url": "https://sergegirard.be/Notes_on_This_Boy"
-            },
             {
               "id": "transcription-paul",
               "created_at": "2026-12-04",
@@ -47,19 +37,9 @@
         {
           "id": "middle",
           "role": "middle harmony",
-          "probabilities": { "john": 0.032, "paul": 0.032, "george": 0.904, "ringo": 0.032 },
-          "status": "consensus",
+          "probabilities": { "john": 0.175, "paul": 0.175, "george": 0.475, "ringo": 0.175 },
+          "status": "leaning",
           "evidence": [
-            {
-              "id": "pollack-george",
-              "created_at": "2026-12-04",
-              "kind": "documentary",
-              "tier": "reference",
-              "summary": "Pollack assigns the middle part to George.",
-              "supports": "george",
-              "source": "Alan W. Pollack, “Notes on ‘This Boy’”",
-              "source_url": "https://sergegirard.be/Notes_on_This_Boy"
-            },
             {
               "id": "transcription-george",
               "created_at": "2026-12-04",
