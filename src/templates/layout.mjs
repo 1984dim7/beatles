@@ -8,11 +8,11 @@ import { MEMBERS, MEMBER_NAME, MEMBER_INITIAL, REPO, SITE, KOFI } from "../lib/d
 // Album sleeves are loaded only from Spotify CDN and Cover Art Archive (redirects to archive.org).
 export const CSP = [
   "default-src 'none'",
-  "script-src 'self'",
+  "script-src 'self' https://cloud.umami.is",
   "style-src 'self' https://fonts.googleapis.com",
   "font-src https://fonts.gstatic.com",
   "img-src 'self' https://i.scdn.co https://*.spotifycdn.com https://coverartarchive.org https://archive.org https://*.archive.org",
-  "connect-src https://open.spotify.com",
+  "connect-src https://open.spotify.com https://gateway.umami.is",
   "base-uri 'none'",
   "form-action 'none'",
   "object-src 'none'",
@@ -29,6 +29,10 @@ const versioned = (name) => {
 };
 const STYLE = versioned("style.css");
 const SCRIPT = versioned("app.js");
+
+// Umami Cloud, cookieless. The same website as the rest of dim7.jp: filter by the path /beatles to see
+// this site alone. data-domains keeps local previews out of the numbers.
+const UMAMI_ID = "86235923-9d3f-4165-990f-37a9259ba37f";
 
 export const BRAND = "Who’s That Beatle?";
 
@@ -54,7 +58,7 @@ export function siteNav({ prefix, home = false }) {
       <a href="${discHref}">Discography</a>
       <a href="${safeUrl(`${REPO}/blob/main/METHODOLOGY.md`)}" rel="noopener noreferrer">Methodology</a>
       <a href="${safeUrl(`${REPO}/blob/main/CONTRIBUTING.md`)}" rel="noopener noreferrer">Contribute</a>
-      <a href="${safeUrl(KOFI)}" rel="noopener noreferrer">Support ↗</a>
+      <a href="${safeUrl(KOFI)}" rel="noopener noreferrer" data-umami-event="beatles-support">Support ↗</a>
     </nav>
   </div>
 </header>`;
@@ -81,7 +85,7 @@ export function supportBanner() {
         <p class="support-banner__body">This student project is ad-free and the data is open. A coffee helps fund the next round of research.</p>
       </div>
       <div class="support-banner__stub">
-        <a class="btn support-banner__cta" href="${safeUrl(KOFI)}" rel="noopener noreferrer">Support on Ko-fi</a>
+        <a class="btn support-banner__cta" href="${safeUrl(KOFI)}" rel="noopener noreferrer" data-umami-event="beatles-support">Support on Ko-fi</a>
       </div>
     </div>
   </div>
@@ -118,6 +122,7 @@ ${noindex ? html`<meta name="robots" content="noindex">` : ""}
 <link rel="stylesheet" href="${FONTS}">
 <link rel="stylesheet" href="${prefix}${STYLE}">
 <script type="module" src="${prefix}${SCRIPT}"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="${UMAMI_ID}" data-domains="dim7.jp"></script>
 </head>
 <body class="${bodyClass}">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -129,6 +134,7 @@ ${supportBanner()}
     <div class="colophon__main">
       <p class="colophon__brand">${BRAND} — <a href="https://dim7.jp/">dim7.jp</a></p>
       <p class="colophon__license">Code under MIT; data and evidence text under CC BY 4.0. No cover art is hosted here — sleeves are loaded from Spotify and the Cover Art Archive.</p>
+      <p class="colophon__license">Visits are counted with Umami, without cookies or advertising trackers.</p>
     </div>
     <ul class="colophon__links">
       <li><a href="${prefix}data/albums.json">Open data (JSON)</a></li>
