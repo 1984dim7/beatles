@@ -1,4 +1,6 @@
 // Shared page shell: CSP, OGP metadata, sticky site nav, breadcrumb, member legend, and footer.
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { html, toString, safeUrl } from "../lib/html.mjs";
 import { MEMBERS, MEMBER_NAME, MEMBER_INITIAL, REPO, SITE, KOFI } from "../lib/data.mjs";
 
@@ -18,6 +20,15 @@ export const CSP = [
 
 const FONTS =
   "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap";
+
+// GitHub Pages lets browsers keep files for ten minutes. A URL that changes with the content keeps a
+// new page from being drawn with the previous release's CSS or script.
+const versioned = (name) => {
+  const bytes = readFileSync(new URL(`../../assets/${name}`, import.meta.url));
+  return `assets/${name}?v=${createHash("sha256").update(bytes).digest("hex").slice(0, 10)}`;
+};
+const STYLE = versioned("style.css");
+const SCRIPT = versioned("app.js");
 
 export const BRAND = "Who’s That Beatle?";
 
@@ -105,8 +116,8 @@ ${noindex ? html`<meta name="robots" content="noindex">` : ""}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS}">
-<link rel="stylesheet" href="${prefix}assets/style.css">
-<script type="module" src="${prefix}assets/app.js"></script>
+<link rel="stylesheet" href="${prefix}${STYLE}">
+<script type="module" src="${prefix}${SCRIPT}"></script>
 </head>
 <body class="${bodyClass}">
 <a class="skip-link" href="#main">Skip to content</a>
