@@ -1,0 +1,84 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "from-me-to-you",
+  "title": "From Me to You",
+  "album": "Past Masters, Volume One",
+  "album_id": "past-masters-1",
+  "disc": 1,
+  "track_number": 2,
+  "year": 1963,
+  "notes": "Compiled on 22 December 2026 from Alan W. Pollack’s essay. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "verse",
+      "name": "Verse (two-part phrases)",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "probabilities": { "john": 0.625, "paul": 0.125, "george": 0.125, "ringo": 0.125 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack believes, without being certain, that John has the lead part. Weight lowered from 0.7 to 0.5 because Pollack is not certain here.",
+              "supports": "john",
+              "weight": 0.5,
+              "source": "Alan W. Pollack, “Notes on ‘From Me To You’” (#28, 2001-02-03 (rev.))",
+              "source_url": "https://awpnoteson.info/notes/fmty.html"
+            }
+          ]
+        },
+        {
+          "id": "harmony",
+          "role": "harmony",
+          "probabilities": { "john": 0.125, "paul": 0.625, "george": 0.125, "ringo": 0.125 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack believes the harmony is Paul’s. It starts above John and crosses below him in the next phrase. Weight lowered from 0.7 to 0.5 because Pollack is not certain here.",
+              "supports": "paul",
+              "weight": 0.5,
+              "source": "Alan W. Pollack, “Notes on ‘From Me To You’” (#28, 2001-02-03 (rev.))",
+              "source_url": "https://awpnoteson.info/notes/fmty.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unison",
+      "name": "Unison passages",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "unison",
+          "role": "unison",
+          "vocal_mode": "multi-singer-unison",
+          "probabilities": { "john": 0.425, "paul": 0.425, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: long stretches are sung in unison by Paul and John, and nobody has a solo.",
+              "supports": ["john", "paul"],
+              "source": "Alan W. Pollack, “Notes on ‘From Me To You’” (#28, 2001-02-03 (rev.))",
+              "source_url": "https://awpnoteson.info/notes/fmty.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

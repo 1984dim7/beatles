@@ -1,0 +1,70 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "youre-going-to-lose-that-girl",
+  "title": "You’re Going to Lose That Girl",
+  "album": "Help!",
+  "album_id": "help",
+  "disc": 1,
+  "side": "A",
+  "track_number": 6,
+  "year": 1965,
+  "notes": "Compiled on 22 December 2026 from Alan W. Pollack’s essay. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "whole-song",
+      "name": "Whole song",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "vocal_mode": "double-tracked",
+          "probabilities": { "john": 0.775, "paul": 0.075, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: John’s lead is double-tracked throughout.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘You’re Going To Lose That Girl’” (#7.1, 2000-05-19 (rev.))",
+              "source_url": "https://awpnoteson.info/notes/ygtltg.html"
+            }
+          ]
+        },
+        {
+          "id": "backing",
+          "role": "backing vocals",
+          "probabilities": { "john": 0.188, "paul": 0.563, "george": 0.187, "ringo": 0.062 },
+          "status": "disputed",
+          "evidence": [
+            {
+              "id": "pollack-arrangement",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Describing the arrangement, Pollack names Paul and John as the backing singers. Weight lowered from 0.7 to 0.5 because the same essay names a different pair elsewhere.",
+              "supports": ["paul", "john"],
+              "weight": 0.5,
+              "source": "Alan W. Pollack, “Notes on ‘You’re Going To Lose That Girl’” (#7.1, 2000-05-19 (rev.))",
+              "source_url": "https://awpnoteson.info/notes/ygtltg.html"
+            },
+            {
+              "id": "pollack-film",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Describing the film, the same essay has Paul and George sharing a microphone for the backing. The scene is evidence about the film, not directly about the recording. Weight lowered from 0.7 to 0.5 for that reason.",
+              "supports": ["paul", "george"],
+              "weight": 0.5,
+              "source": "Alan W. Pollack, “Notes on ‘You’re Going To Lose That Girl’” (#7.1, 2000-05-19 (rev.))",
+              "source_url": "https://awpnoteson.info/notes/ygtltg.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

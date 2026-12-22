@@ -1,0 +1,40 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "anna-go-to-him",
+  "title": "Anna (Go to Him)",
+  "album": "Please Please Me",
+  "album_id": "please-please-me",
+  "disc": 1,
+  "side": "A",
+  "track_number": 3,
+  "year": 1963,
+  "notes": "Pollack does not name the backing singers. Compiled on 22 December 2026 from Alan W. Pollack’s essay. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "whole-song",
+      "name": "Whole song",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "vocal_mode": "single",
+          "probabilities": { "john": 0.775, "paul": 0.075, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: the intense single-tracked lead is John’s.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘The cover songs on the “Please Please Me” album’” (covers 1)",
+              "source_url": "https://awpnoteson.info/notes/covers1.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

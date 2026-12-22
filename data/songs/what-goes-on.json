@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "what-goes-on",
+  "title": "What Goes On",
+  "album": "Rubber Soul",
+  "album_id": "rubber-soul",
+  "disc": 1,
+  "side": "B",
+  "track_number": 1,
+  "year": 1965,
+  "notes": "Compiled on 22 December 2026 from Alan W. Pollack’s essay. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "whole-song",
+      "name": "Whole song",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "vocal_mode": "single",
+          "probabilities": { "john": 0.075, "paul": 0.075, "george": 0.075, "ringo": 0.775 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-ringo",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Ringo, single-tracked, far left in the stereo mix.",
+              "supports": "ringo",
+              "source": "Alan W. Pollack, “Notes on ‘What Goes On’”",
+              "source_url": "https://awpnoteson.info/notes/wgo.html"
+            }
+          ]
+        },
+        {
+          "id": "backing",
+          "role": "backing vocals",
+          "probabilities": { "john": 0.425, "paul": 0.425, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: John and Paul, far right in the stereo mix. Pollack does not say who takes which line.",
+              "supports": ["john", "paul"],
+              "source": "Alan W. Pollack, “Notes on ‘What Goes On’”",
+              "source_url": "https://awpnoteson.info/notes/wgo.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "savoy-truffle",
+  "title": "Savoy Truffle",
+  "album": "The Beatles (White Album)",
+  "album_id": "the-beatles",
+  "disc": 2,
+  "side": "D",
+  "track_number": 3,
+  "year": 1968,
+  "notes": "Compiled on 22 December 2026 from Alan W. Pollack’s essay. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "whole-song",
+      "name": "Whole song",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "all",
+          "role": "all voices",
+          "probabilities": { "john": 0.125, "paul": 0.125, "george": 0.625, "ringo": 0.125 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-george",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: it sounds like George alone, double-tracked in most verses and the bridges and in harmony with himself in the refrains. Weight lowered from 0.7 to 0.5 because Pollack is not certain here.",
+              "supports": "george",
+              "weight": 0.5,
+              "source": "Alan W. Pollack, “Notes on ‘Savoy Truffle’” (#153, 1998-06-28)",
+              "source_url": "https://awpnoteson.info/notes/st.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

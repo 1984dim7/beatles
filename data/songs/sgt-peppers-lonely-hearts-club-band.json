@@ -1,0 +1,85 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "sgt-peppers-lonely-hearts-club-band",
+  "title": "Sgt. Pepper’s Lonely Hearts Club Band",
+  "album": "Sgt. Pepper’s Lonely Hearts Club Band",
+  "album_id": "sgt-pepper",
+  "disc": 1,
+  "side": "A",
+  "track_number": 1,
+  "year": 1967,
+  "notes": "Compiled on 22 December 2026 from Alan W. Pollack’s essay and the other sources cited here. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "verse",
+      "name": "Verse",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "vocal_mode": "single",
+          "probabilities": { "john": 0.075, "paul": 0.775, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Paul alone, single-tracked.",
+              "supports": "paul",
+              "source": "Alan W. Pollack, “Notes on ‘Sgt. Pepper’s Lonely Hearts Club Band’”",
+              "source_url": "https://awpnoteson.info/notes/splhcb.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refrain",
+      "name": "Refrain",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "harmony",
+          "role": "harmony voices",
+          "probabilities": { "john": 0.875, "paul": 0.028, "george": 0.085, "ringo": 0.012 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: the others sing as a chorus, with John’s voice prominent.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘Sgt. Pepper’s Lonely Hearts Club Band’”",
+              "source_url": "https://awpnoteson.info/notes/splhcb.html"
+            },
+            {
+              "id": "wikipedia-john-george",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Wikipedia’s personnel list names John and George on harmony vocals.",
+              "supports": ["john", "george"],
+              "source": "Wikipedia, song article, personnel list",
+              "source_url": "https://en.wikipedia.org/wiki/Sgt._Pepper%27s_Lonely_Hearts_Club_Band_(song)"
+            },
+            {
+              "id": "beatles-bible-john-paul-george",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible describes three-part harmony by Paul, John and George.",
+              "supports": ["john", "paul", "george"],
+              "source": "The Beatles Bible, song page",
+              "source_url": "https://www.beatlesbible.com/songs/sgt-peppers-lonely-hearts-club-band/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

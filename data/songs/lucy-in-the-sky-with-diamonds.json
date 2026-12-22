@@ -1,0 +1,184 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "lucy-in-the-sky-with-diamonds",
+  "title": "Lucy in the Sky with Diamonds",
+  "album": "Sgt. Pepper’s Lonely Hearts Club Band",
+  "album_id": "sgt-pepper",
+  "disc": 1,
+  "side": "A",
+  "track_number": 3,
+  "year": 1967,
+  "notes": "Compiled on 22 December 2026 from Alan W. Pollack’s essay and the other sources cited here. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "verse",
+      "name": "Verse",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "probabilities": { "john": 0.775, "paul": 0.075, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: John alone, with very little artificial double-tracking at first.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘Lucy In The Sky With Diamonds’” (#108, 1995-12-24)",
+              "source_url": "https://awpnoteson.info/notes/litswd.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "name": "Bridge",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "probabilities": { "john": 0.775, "paul": 0.075, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: John alone, with heavy echo and mild artificial double-tracking.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘Lucy In The Sky With Diamonds’” (#108, 1995-12-24)",
+              "source_url": "https://awpnoteson.info/notes/litswd.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refrain-1-phrase-1",
+      "name": "Refrain 1, first phrase",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "probabilities": { "john": 0.125, "paul": 0.625, "george": 0.125, "ringo": 0.125 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: it sounds to him like Paul alone, with artificial double-tracking. Weight lowered from 0.7 to 0.5 because Pollack is not certain here.",
+              "supports": "paul",
+              "weight": 0.5,
+              "source": "Alan W. Pollack, “Notes on ‘Lucy In The Sky With Diamonds’” (#108, 1995-12-24)",
+              "source_url": "https://awpnoteson.info/notes/litswd.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refrain-1-phrase-2",
+      "name": "Refrain 1, second phrase, and start of outro",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "unison",
+          "role": "unison",
+          "vocal_mode": "multi-singer-unison",
+          "probabilities": { "john": 0.425, "paul": 0.425, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: John and Paul in unison.",
+              "supports": ["john", "paul"],
+              "source": "Alan W. Pollack, “Notes on ‘Lucy In The Sky With Diamonds’” (#108, 1995-12-24)",
+              "source_url": "https://awpnoteson.info/notes/litswd.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refrain-thirds",
+      "name": "Refrain 1 (phrase 3), refrain 2, rest of outro",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "upper",
+          "role": "upper harmony",
+          "probabilities": { "john": 0.075, "paul": 0.775, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: parallel thirds with Paul on top, as usual.",
+              "supports": "paul",
+              "source": "Alan W. Pollack, “Notes on ‘Lucy In The Sky With Diamonds’” (#108, 1995-12-24)",
+              "source_url": "https://awpnoteson.info/notes/litswd.html"
+            }
+          ]
+        },
+        {
+          "id": "lower",
+          "role": "lower harmony",
+          "probabilities": { "john": 0.775, "paul": 0.075, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: John sings below Paul.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘Lucy In The Sky With Diamonds’” (#108, 1995-12-24)",
+              "source_url": "https://awpnoteson.info/notes/litswd.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "backing",
+      "name": "Backing (place not given)",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "backing",
+          "role": "backing vocals",
+          "probabilities": { "john": 0.125, "paul": 0.125, "george": 0.625, "ringo": 0.125 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "beatles-bible-george",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible’s personnel list names George on backing vocals, without saying where. Pollack does not mention him.",
+              "supports": "george",
+              "source": "The Beatles Bible, song page (personnel)",
+              "source_url": "https://www.beatlesbible.com/songs/lucy-in-the-sky-with-diamonds/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

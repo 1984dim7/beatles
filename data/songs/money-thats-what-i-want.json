@@ -1,0 +1,68 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "money-thats-what-i-want",
+  "title": "Money (That’s What I Want)",
+  "album": "With the Beatles",
+  "album_id": "with-the-beatles",
+  "disc": 1,
+  "side": "B",
+  "track_number": 7,
+  "year": 1963,
+  "notes": "Compiled on 22 December 2026 from Alan W. Pollack’s essay and the other sources cited here. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "whole-song",
+      "name": "Whole song",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "vocal_mode": "single",
+          "probabilities": { "john": 0.945, "paul": 0.019, "george": 0.018, "ringo": 0.018 },
+          "status": "consensus",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: John’s lead is single-tracked.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘The cover songs on the “With The Beatles” album’” (#42, 1991-12-17)",
+              "source_url": "https://awpnoteson.info/notes/covers2.html"
+            },
+            {
+              "id": "wikipedia-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Wikipedia’s personnel list gives the vocal to John.",
+              "supports": "john",
+              "source": "Wikipedia, song article, personnel list (after Neville Stannard)",
+              "source_url": "https://en.wikipedia.org/wiki/Money_(That%27s_What_I_Want)"
+            }
+          ]
+        },
+        {
+          "id": "backing",
+          "role": "backing vocals",
+          "probabilities": { "john": 0.125, "paul": 0.375, "george": 0.375, "ringo": 0.125 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "wikipedia-paul-george",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Wikipedia’s personnel list names Paul and George on backing vocals. Pollack describes the answering voices without naming them.",
+              "supports": ["paul", "george"],
+              "source": "Wikipedia, song article, personnel list (after Neville Stannard)",
+              "source_url": "https://en.wikipedia.org/wiki/Money_(That%27s_What_I_Want)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "please-please-me",
+  "title": "Please Please Me",
+  "album": "Please Please Me",
+  "album_id": "please-please-me",
+  "disc": 1,
+  "side": "A",
+  "track_number": 7,
+  "year": 1963,
+  "notes": "Compiled on 22 December 2026 from Alan W. Pollack’s essay. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "whole-song",
+      "name": "Whole song",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "vocal_mode": "single",
+          "probabilities": { "john": 0.775, "paul": 0.075, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: John carries the lead, single-tracked.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘Please Please Me’” (#22, 2000-12-31 (rev.))",
+              "source_url": "https://awpnoteson.info/notes/ppm.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verse",
+      "name": "Verse",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "upper",
+          "role": "upper harmony",
+          "probabilities": { "john": 0.075, "paul": 0.775, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Paul holds a single note above John’s tune.",
+              "supports": "paul",
+              "source": "Alan W. Pollack, “Notes on ‘Please Please Me’” (#22, 2000-12-31 (rev.))",
+              "source_url": "https://awpnoteson.info/notes/ppm.html"
+            }
+          ]
+        },
+        {
+          "id": "lower",
+          "role": "lower part (melody)",
+          "probabilities": { "john": 0.775, "paul": 0.075, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: John sings the melody, below Paul’s held note.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘Please Please Me’” (#22, 2000-12-31 (rev.))",
+              "source_url": "https://awpnoteson.info/notes/ppm.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verse-phrase-3",
+      "name": "Verse, third phrase",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "backing",
+          "role": "backing vocals",
+          "probabilities": { "john": 0.075, "paul": 0.425, "george": 0.425, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul-george",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Paul and George answer the lead. Pollack does not say who takes which line.",
+              "supports": ["paul", "george"],
+              "source": "Alan W. Pollack, “Notes on ‘Please Please Me’” (#22, 2000-12-31 (rev.))",
+              "source_url": "https://awpnoteson.info/notes/ppm.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

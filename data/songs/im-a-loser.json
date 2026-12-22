@@ -1,0 +1,84 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "im-a-loser",
+  "title": "I’m a Loser",
+  "album": "Beatles for Sale",
+  "album_id": "beatles-for-sale",
+  "disc": 1,
+  "side": "A",
+  "track_number": 2,
+  "year": 1964,
+  "notes": "Compiled on 22 December 2026 from Alan W. Pollack’s essay. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "verse",
+      "name": "Verse",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "vocal_mode": "single",
+          "probabilities": { "john": 0.775, "paul": 0.075, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: John sings alone, single-tracked.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘I’m A Loser’” (#57, 1992-05-28)",
+              "source_url": "https://awpnoteson.info/notes/ial.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refrain",
+      "name": "Refrain",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "upper",
+          "role": "upper harmony",
+          "probabilities": { "john": 0.075, "paul": 0.775, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Paul harmonises above John and drops out for the last half-phrase.",
+              "supports": "paul",
+              "source": "Alan W. Pollack, “Notes on ‘I’m A Loser’” (#57, 1992-05-28)",
+              "source_url": "https://awpnoteson.info/notes/ial.html"
+            }
+          ]
+        },
+        {
+          "id": "lower",
+          "role": "lower part (lead)",
+          "vocal_mode": "double-tracked",
+          "probabilities": { "john": 0.775, "paul": 0.075, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: John, double-tracked, below Paul.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘I’m A Loser’” (#57, 1992-05-28)",
+              "source_url": "https://awpnoteson.info/notes/ial.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

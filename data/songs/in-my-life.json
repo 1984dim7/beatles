@@ -1,0 +1,84 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "in-my-life",
+  "title": "In My Life",
+  "album": "Rubber Soul",
+  "album_id": "rubber-soul",
+  "disc": 1,
+  "side": "B",
+  "track_number": 4,
+  "year": 1965,
+  "notes": "Compiled on 22 December 2026 from Alan W. Pollack’s essay. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "verse-odd",
+      "name": "Verse, odd-numbered phrases",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "vocal_mode": "double-tracked",
+          "probabilities": { "john": 0.775, "paul": 0.075, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: John sings the lead, double-tracked.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘In My Life’” (#86, 1993-08-22)",
+              "source_url": "https://awpnoteson.info/notes/iml.html"
+            }
+          ]
+        },
+        {
+          "id": "harmony",
+          "role": "counterpoint",
+          "probabilities": { "john": 0.075, "paul": 0.775, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Paul sings free counterpoint with him.",
+              "supports": "paul",
+              "source": "Alan W. Pollack, “Notes on ‘In My Life’” (#86, 1993-08-22)",
+              "source_url": "https://awpnoteson.info/notes/iml.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verse-even",
+      "name": "Verse, even-numbered phrases",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "vocal_mode": "double-tracked",
+          "probabilities": { "john": 0.775, "paul": 0.075, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: John is left by himself, still double-tracked.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘In My Life’” (#86, 1993-08-22)",
+              "source_url": "https://awpnoteson.info/notes/iml.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "thank-you-girl",
+  "title": "Thank You Girl",
+  "album": "Past Masters, Volume One",
+  "album_id": "past-masters-1",
+  "disc": 1,
+  "track_number": 3,
+  "year": 1963,
+  "notes": "Compiled on 22 December 2026 from Alan W. Pollack’s essay. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "intro",
+      "name": "Intro",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "duet",
+          "role": "duet in thirds",
+          "probabilities": { "john": 0.425, "paul": 0.425, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: John and Paul sing in parallel thirds. Pollack does not say who takes which line.",
+              "supports": ["john", "paul"],
+              "source": "Alan W. Pollack, “Notes on ‘Thank You Girl’” (#16, 2000-10-19 (rev.))",
+              "source_url": "https://awpnoteson.info/notes/tyg.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verse-first-half",
+      "name": "Verse, first half",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "unison",
+          "role": "unison",
+          "vocal_mode": "multi-singer-unison",
+          "probabilities": { "john": 0.425, "paul": 0.425, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: John and Paul in unison.",
+              "supports": ["john", "paul"],
+              "source": "Alan W. Pollack, “Notes on ‘Thank You Girl’” (#16, 2000-10-19 (rev.))",
+              "source_url": "https://awpnoteson.info/notes/tyg.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verse-phrase-2",
+      "name": "Verse, second phrase",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "upper",
+          "role": "upper harmony",
+          "probabilities": { "john": 0.075, "paul": 0.775, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack gives John the lower line of this two-part phrase, which leaves the upper one to Paul.",
+              "supports": "paul",
+              "source": "Alan W. Pollack, “Notes on ‘Thank You Girl’” (#16, 2000-10-19 (rev.))",
+              "source_url": "https://awpnoteson.info/notes/tyg.html"
+            }
+          ]
+        },
+        {
+          "id": "lower",
+          "role": "lower part (melody)",
+          "probabilities": { "john": 0.775, "paul": 0.075, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: John sings the lower line, the tune both sang in the first phrase.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘Thank You Girl’” (#16, 2000-10-19 (rev.))",
+              "source_url": "https://awpnoteson.info/notes/tyg.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refrain-later",
+      "name": "Refrains after the first",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "upper",
+          "role": "upper harmony",
+          "probabilities": { "john": 0.075, "paul": 0.775, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Paul adds a new upper part.",
+              "supports": "paul",
+              "source": "Alan W. Pollack, “Notes on ‘Thank You Girl’” (#16, 2000-10-19 (rev.))",
+              "source_url": "https://awpnoteson.info/notes/tyg.html"
+            }
+          ]
+        },
+        {
+          "id": "lower",
+          "role": "lower part (melody)",
+          "probabilities": { "john": 0.775, "paul": 0.075, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: John keeps the line both sang in unison the first time.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘Thank You Girl’” (#16, 2000-10-19 (rev.))",
+              "source_url": "https://awpnoteson.info/notes/tyg.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

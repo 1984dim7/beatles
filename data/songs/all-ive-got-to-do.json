@@ -1,0 +1,118 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "all-ive-got-to-do",
+  "title": "All I’ve Got to Do",
+  "album": "With the Beatles",
+  "album_id": "with-the-beatles",
+  "disc": 1,
+  "side": "A",
+  "track_number": 2,
+  "year": 1963,
+  "notes": "Compiled on 22 December 2026 from Alan W. Pollack’s essay and the other sources cited here. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "whole-song",
+      "name": "Whole song",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "vocal_mode": "single",
+          "probabilities": { "john": 0.945, "paul": 0.019, "george": 0.018, "ringo": 0.018 },
+          "status": "consensus",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: John’s lead is single-tracked.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘All I’ve Got To Do’” (#36, 1991-10-01)",
+              "source_url": "https://awpnoteson.info/notes/aigtd.html"
+            },
+            {
+              "id": "wikipedia-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Wikipedia’s personnel list gives the lead to John.",
+              "supports": "john",
+              "source": "Wikipedia, song article, personnel list (after Ian MacDonald, Revolution in the Head)",
+              "source_url": "https://en.wikipedia.org/wiki/All_I%27ve_Got_to_Do"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verse-counterpoint",
+      "name": "Verse, brief counterpoint",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "harmony",
+          "role": "harmony",
+          "probabilities": { "john": 0.019, "paul": 0.945, "george": 0.018, "ringo": 0.018 },
+          "status": "consensus",
+          "evidence": [
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Paul adds a brief counterpoint, in thirds and then fourths.",
+              "supports": "paul",
+              "source": "Alan W. Pollack, “Notes on ‘All I’ve Got To Do’” (#36, 1991-10-01)",
+              "source_url": "https://awpnoteson.info/notes/aigtd.html"
+            },
+            {
+              "id": "beatlesebooks-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Beatlesebooks hears a higher harmony by Paul in the fifth and sixth measures of the verse.",
+              "supports": "paul",
+              "source": "Beatlesebooks song analysis"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "name": "Bridge",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "backing",
+          "role": "backing vocals",
+          "probabilities": { "john": 0.028, "paul": 0.472, "george": 0.472, "ringo": 0.028 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul-george",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Paul and George add chords behind John. Pollack does not say who takes which line.",
+              "supports": ["paul", "george"],
+              "source": "Alan W. Pollack, “Notes on ‘All I’ve Got To Do’” (#36, 1991-10-01)",
+              "source_url": "https://awpnoteson.info/notes/aigtd.html"
+            },
+            {
+              "id": "beatlesebooks-paul-george",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Beatlesebooks also names Paul and George. It calls this section the refrain.",
+              "supports": ["paul", "george"],
+              "source": "Beatlesebooks song analysis"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

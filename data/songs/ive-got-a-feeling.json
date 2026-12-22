@@ -1,0 +1,39 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "ive-got-a-feeling",
+  "title": "I’ve Got a Feeling",
+  "album": "Let It Be",
+  "album_id": "let-it-be",
+  "disc": 1,
+  "side": "B",
+  "track_number": 1,
+  "year": 1970,
+  "notes": "Pollack says Paul and John alternate on the lead elsewhere, without going section by section. Compiled on 22 December 2026 from Alan W. Pollack’s essay. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "bridge",
+      "name": "Bridge",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "probabilities": { "john": 0.075, "paul": 0.775, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Paul screams the lead while playing bass.",
+              "supports": "paul",
+              "source": "Alan W. Pollack, “Notes on ‘I’ve Got A Feeling’”",
+              "source_url": "https://awpnoteson.info/notes/igaf.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

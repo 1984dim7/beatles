@@ -1,0 +1,82 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "two-of-us",
+  "title": "Two of Us",
+  "album": "Let It Be",
+  "album_id": "let-it-be",
+  "disc": 1,
+  "side": "A",
+  "track_number": 1,
+  "year": 1970,
+  "notes": "Compiled on 22 December 2026 from Alan W. Pollack’s essay. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "verse",
+      "name": "Verse",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "probabilities": { "john": 0.075, "paul": 0.775, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Paul has the lead.",
+              "supports": "paul",
+              "source": "Alan W. Pollack, “Notes on ‘Two Of Us’” (#167, 1999-05-31)",
+              "source_url": "https://awpnoteson.info/notes/tou.html"
+            }
+          ]
+        },
+        {
+          "id": "harmony",
+          "role": "harmony",
+          "probabilities": { "john": 0.775, "paul": 0.075, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: John harmonises in thirds for almost the whole verse. He does not say whether above or below.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘Two Of Us’” (#167, 1999-05-31)",
+              "source_url": "https://awpnoteson.info/notes/tou.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "name": "Bridge",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "probabilities": { "john": 0.075, "paul": 0.775, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Paul alone for most of the bridge; John returns for the last couple of measures.",
+              "supports": "paul",
+              "source": "Alan W. Pollack, “Notes on ‘Two Of Us’” (#167, 1999-05-31)",
+              "source_url": "https://awpnoteson.info/notes/tou.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

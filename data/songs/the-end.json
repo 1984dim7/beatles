@@ -1,0 +1,64 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "the-end",
+  "title": "The End",
+  "album": "Abbey Road",
+  "album_id": "abbey-road",
+  "disc": 1,
+  "side": "B",
+  "track_number": 10,
+  "year": 1969,
+  "notes": "Compiled on 22 December 2026 from Alan W. Pollack’s essay. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "outer-parts",
+      "name": "First and last parts",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "probabilities": { "john": 0.075, "paul": 0.775, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Paul is nominally the soloist.",
+              "supports": "paul",
+              "source": "Alan W. Pollack, “Notes on ‘The End’” (#191, 2000-01-30)",
+              "source_url": "https://awpnoteson.info/notes/te.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "final-harmony",
+      "name": "Last part, from the second line",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "harmony",
+          "role": "three-part harmony",
+          "probabilities": { "john": 0.309, "paul": 0.308, "george": 0.308, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul-john-george",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Paul’s single line spreads into three parts with John and George. Pollack does not say who takes which line.",
+              "supports": ["paul", "john", "george"],
+              "source": "Alan W. Pollack, “Notes on ‘The End’” (#191, 2000-01-30)",
+              "source_url": "https://awpnoteson.info/notes/te.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

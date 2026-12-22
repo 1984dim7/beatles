@@ -1,0 +1,84 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "little-child",
+  "title": "Little Child",
+  "album": "With the Beatles",
+  "album_id": "with-the-beatles",
+  "disc": 1,
+  "side": "A",
+  "track_number": 5,
+  "year": 1963,
+  "notes": "Compiled on 22 December 2026 from Alan W. Pollack’s essay and the other sources cited here. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "whole-song",
+      "name": "Whole song",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "probabilities": { "john": 0.951, "paul": 0.029, "george": 0.01, "ringo": 0.01 },
+          "status": "disputed",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: a double-tracked John is featured solo.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘Little Child’” (#38, 1991-10-21)",
+              "source_url": "https://awpnoteson.info/notes/lc.html"
+            },
+            {
+              "id": "wikipedia-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Wikipedia reports MacDonald’s view that the vocal is more likely John double-tracked than John and Paul. Weight lowered from 0.5 to 0.35 because MacDonald is not certain.",
+              "supports": "john",
+              "weight": 0.35,
+              "source": "Wikipedia, song article, personnel list (after Ian MacDonald, Revolution in the Head)",
+              "source_url": "https://en.wikipedia.org/wiki/Little_Child"
+            },
+            {
+              "id": "beatlesebooks-john-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Beatlesebooks hears John and Paul singing the verse phrases together.",
+              "supports": ["john", "paul"],
+              "source": "Beatlesebooks song analysis"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "harmony",
+      "name": "Flashes of harmony (place not given)",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "harmony",
+          "role": "harmony",
+          "probabilities": { "john": 0.075, "paul": 0.775, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Paul joins John for brief moments of harmony. He does not say where, or whether above or below.",
+              "supports": "paul",
+              "source": "Alan W. Pollack, “Notes on ‘Little Child’” (#38, 1991-10-21)",
+              "source_url": "https://awpnoteson.info/notes/lc.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "dig-a-pony",
+  "title": "Dig a Pony",
+  "album": "Let It Be",
+  "album_id": "let-it-be",
+  "disc": 1,
+  "side": "A",
+  "track_number": 2,
+  "year": 1970,
+  "notes": "Compiled on 22 December 2026 from Alan W. Pollack’s essay. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "whole-song",
+      "name": "Whole song",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "probabilities": { "john": 0.775, "paul": 0.075, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: John’s lead carries most of the song.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘Dig A Pony’”",
+              "source_url": "https://awpnoteson.info/notes/dap.html"
+            }
+          ]
+        },
+        {
+          "id": "backing",
+          "role": "backing",
+          "probabilities": { "john": 0.075, "paul": 0.775, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Paul adds minor, carefully placed backing.",
+              "supports": "paul",
+              "source": "Alan W. Pollack, “Notes on ‘Dig A Pony’”",
+              "source_url": "https://awpnoteson.info/notes/dap.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

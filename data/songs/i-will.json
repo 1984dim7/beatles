@@ -1,0 +1,40 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "i-will",
+  "title": "I Will",
+  "album": "The Beatles (White Album)",
+  "album_id": "the-beatles",
+  "disc": 1,
+  "side": "B",
+  "track_number": 8,
+  "year": 1968,
+  "notes": "Compiled on 22 December 2026 from Alan W. Pollack’s essay. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "whole-song",
+      "name": "Whole song",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "both",
+          "role": "lead and harmony overdub",
+          "probabilities": { "john": 0.125, "paul": 0.625, "george": 0.125, "ringo": 0.125 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Paul appears to handle both the lead and the harmony himself. Weight lowered from 0.7 to 0.5 because Pollack is not certain here.",
+              "supports": "paul",
+              "weight": 0.5,
+              "source": "Alan W. Pollack, “Notes on ‘I Will’”",
+              "source_url": "https://awpnoteson.info/notes/iw.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

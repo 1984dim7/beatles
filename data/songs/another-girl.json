@@ -1,0 +1,40 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "another-girl",
+  "title": "Another Girl",
+  "album": "Help!",
+  "album_id": "help",
+  "disc": 1,
+  "side": "A",
+  "track_number": 5,
+  "year": 1965,
+  "notes": "Pollack does not name the voices that join on the title phrase. Compiled on 22 December 2026 from Alan W. Pollack’s essay. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "whole-song",
+      "name": "Whole song",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "vocal_mode": "double-tracked",
+          "probabilities": { "john": 0.075, "paul": 0.775, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Paul’s lead is double-tracked.",
+              "supports": "paul",
+              "source": "Alan W. Pollack, “Notes on ‘Another Girl’” (#72, 1992-12-22)",
+              "source_url": "https://awpnoteson.info/notes/ag.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
