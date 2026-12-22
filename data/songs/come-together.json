@@ -20,6 +20,19 @@
           "role": "harmony",
           "probabilities": { "john": 0.015, "paul": 0.983, "george": 0.001, "ringo": 0.001 },
           "status": "disputed",
+          "question": "Did Paul sing the harmony, or did John overdub it himself?",
+          "accounts": [
+            {
+              "label": "Paul",
+              "members": ["paul"],
+              "evidence": ["macdonald-paul", "howlett-paul", "everett-winn-paul"]
+            },
+            {
+              "label": "John",
+              "members": ["john"],
+              "evidence": ["emerick-john"]
+            }
+          ],
           "evidence": [
             {
               "id": "macdonald-paul",

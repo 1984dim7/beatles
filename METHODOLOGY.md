@@ -112,6 +112,12 @@ status は編集者が決めますが、`npm run check` が数字と合ってい
 
 **Breaker.** Separation output comes in without the audio: the source is identified by `provenance.audio_sha256`, regions by half-open sample ranges, voices by `voice_id` / `layer_id`. Re-exports keep human-added evidence, keyed by `section.id` and `part.id`.
 
+## 論争の見せ方 / Disputed parts
+
+`disputed` のパートには、問い（`question`）と対立する説（`accounts`）を書きます。説ごとに、支える根拠の id を並べます。どちらの説も認める根拠は両方に入れます。確率の計算は変わりません。4人の割合では「1人の二重録音か、2人か」を表せないので、画面では説を先に並べ、割合は折りたたみます。
+
+A disputed part states its `question` and the competing `accounts`, each listing the evidence ids behind it. Accounts never move a probability.
+
 ## 声の地図 / Voice map
 
 `data/voicemap.json` は、歌を機械で分離した音から測った「同時に鳴っている音の数」と「左右の位置」です（0.5 秒刻み）。誰が歌っているかの根拠には使いません。確率の計算にも入りません。

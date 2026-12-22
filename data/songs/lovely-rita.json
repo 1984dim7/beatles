@@ -48,6 +48,23 @@
           "vocal_mode": "multi-singer-unison",
           "probabilities": { "john": 0.451, "paul": 0.079, "george": 0.451, "ringo": 0.019 },
           "status": "disputed",
+          "question": "Who is in the backing group?",
+          "accounts": [
+            {
+              "label": "John and George",
+              "members": ["john", "george"],
+              "evidence": ["macdonald-john-george"]
+            },
+            {
+              "label": "John, Paul and George",
+              "members": ["john", "paul", "george"],
+              "evidence": ["lewisohn-overdub"]
+            },
+            {
+              "label": "Outside singers too",
+              "evidence": ["phillips-outsider"]
+            }
+          ],
           "evidence": [
             {
               "id": "macdonald-john-george",
