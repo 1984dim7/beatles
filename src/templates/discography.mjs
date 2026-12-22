@@ -91,7 +91,7 @@ function chartedSection(cat, prefix) {
       <h3 class="empty-card__title">First analyses in progress</h3>
       <p class="empty-card__body">Every vocal part begins from a uniform 25% prior across John, Paul, George, and Ringo. Model output, documentary citations, studio logs, and close listening notes move the distribution as evidence is reviewed.</p>
       <div class="empty-card__actions">
-        <a class="btn btn--submit" href="${safeUrl(`${REPO}/issues/new?template=evidence.yml`)}" rel="noopener noreferrer">Submit evidence on GitHub</a>
+        <a class="btn btn--submit" href="${safeUrl(`${REPO}/issues/new?template=evidence.yml`)}" rel="noopener noreferrer" data-umami-event="beatles-submit-evidence">Submit evidence on GitHub</a>
         <a class="btn" href="${safeUrl(`${REPO}/blob/main/METHODOLOGY.md`)}" rel="noopener noreferrer">Read the methodology</a>
       </div>
     </div>`}

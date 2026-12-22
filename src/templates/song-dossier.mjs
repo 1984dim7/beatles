@@ -167,7 +167,7 @@ function partBlock(song, section, part, sid, index) {
     ? html`<ol class="evidence">${part.evidence.map((ev) => evidenceCard(ev, part))}</ol>`
     : html`<p class="part__empty">No evidence yet</p>`}
   <footer class="part__foot">
-    <a class="part__add" href="${safeUrl(issueUrl({ song: song.data, section, part }))}" rel="noopener noreferrer" aria-label="Submit evidence for ${name}">Submit evidence for this part</a>
+    <a class="part__add" href="${safeUrl(issueUrl({ song: song.data, section, part }))}" rel="noopener noreferrer" data-umami-event="beatles-submit-evidence" aria-label="Submit evidence for ${name}">Submit evidence for this part</a>
     <button class="btn btn--copy" type="button" data-copy-hash="#${anchor}" aria-label="Copy link to ${name}" hidden><span data-copy-label>Copy link</span></button>
   </footer>
 </article>`;
@@ -190,7 +190,7 @@ function uncharted(song) {
   return html`<section class="uncharted surface-card" aria-labelledby="uncharted-h">
   <h2 class="uncharted__title" id="uncharted-h">No one has charted this song yet</h2>
   <p class="uncharted__body">${credit ? `The usual credit is ${credit}. ` : ""}Nobody has cited a source for the individual parts yet. One book page, session record or careful listening note is enough to start.</p>
-  <p class="uncharted__cta"><a class="btn btn--submit" href="${safeUrl(issueUrl({ song }))}" rel="noopener noreferrer">Submit evidence</a></p>
+  <p class="uncharted__cta"><a class="btn btn--submit" href="${safeUrl(issueUrl({ song }))}" rel="noopener noreferrer" data-umami-event="beatles-submit-evidence">Submit evidence</a></p>
 </section>`;
 }
 
@@ -317,9 +317,9 @@ export function dossier(song, prefix) {
       : ""}
     <div class="dossier__actions">
       ${summary?.disputedParts ? html`<a class="btn" href="#part-${summary.focus.section.id}-${summary.focus.part.id}">Disputed part ↓</a>` : ""}
-      ${listen ? html`<a class="btn" href="${safeUrl(listen)}" rel="noopener noreferrer">Listen on Spotify</a>` : ""}
-      <a class="btn btn--submit" href="${safeUrl(issueUrl({ song: song.data ?? song }))}" rel="noopener noreferrer">Submit evidence</a>
-      ${reelUrl ? html`<a class="btn" href="${safeUrl(reelUrl)}" rel="noopener noreferrer">Watch explainer reel</a>` : ""}
+      ${listen ? html`<a class="btn" href="${safeUrl(listen)}" rel="noopener noreferrer" data-umami-event="beatles-spotify">Listen on Spotify</a>` : ""}
+      <a class="btn btn--submit" href="${safeUrl(issueUrl({ song: song.data ?? song }))}" rel="noopener noreferrer" data-umami-event="beatles-submit-evidence">Submit evidence</a>
+      ${reelUrl ? html`<a class="btn" href="${safeUrl(reelUrl)}" rel="noopener noreferrer" data-umami-event="beatles-reel">Watch explainer reel</a>` : ""}
     </div>
     ${charted && splitNotes(d.notes).story ? html`<p class="dossier__notes">${splitNotes(d.notes).story}</p>` : ""}
   </header>

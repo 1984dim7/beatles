@@ -98,7 +98,7 @@ export function albumPage(album, { albums, songs }, prefix, cover) {
         : ""}
       <p class="album-hero__progress mono">${charted} of ${vocalTracks.length} vocal tracks charted · ${album.tracks.length} total tracks</p>
       ${spotify
-        ? html`<div class="album-hero__actions"><a class="btn" href="${safeUrl(spotifyAlbum(spotify))}" rel="noopener noreferrer">Listen on Spotify</a></div>`
+        ? html`<div class="album-hero__actions"><a class="btn" href="${safeUrl(spotifyAlbum(spotify))}" rel="noopener noreferrer" data-umami-event="beatles-spotify">Listen on Spotify</a></div>`
         : ""}
     </div>
   </header>
