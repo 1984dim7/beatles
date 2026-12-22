@@ -1,0 +1,40 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "youve-got-to-hide-your-love-away",
+  "title": "You’ve Got to Hide Your Love Away",
+  "album": "Help!",
+  "album_id": "help",
+  "disc": 1,
+  "side": "A",
+  "track_number": 3,
+  "year": 1965,
+  "notes": "Compiled on 22 December 2026 from Alan W. Pollack’s essay. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "whole-song",
+      "name": "Whole song",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "vocal_mode": "single",
+          "probabilities": { "john": 0.775, "paul": 0.075, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: the single-tracked vocal is John’s.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘You’ve Got To Hide Your Love Away’”",
+              "source_url": "https://awpnoteson.info/notes/ygthyla.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

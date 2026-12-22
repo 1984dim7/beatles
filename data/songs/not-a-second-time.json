@@ -1,0 +1,50 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "not-a-second-time",
+  "title": "Not a Second Time",
+  "album": "With the Beatles",
+  "album_id": "with-the-beatles",
+  "disc": 1,
+  "side": "B",
+  "track_number": 6,
+  "year": 1963,
+  "notes": "Compiled on 22 December 2026 from Alan W. Pollack’s essay and the other sources cited here. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "whole-song",
+      "name": "Whole song",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "vocal_mode": "double-tracked",
+          "probabilities": { "john": 0.945, "paul": 0.019, "george": 0.018, "ringo": 0.018 },
+          "status": "consensus",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: John is double-tracked throughout, with no other voices.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘Not A Second Time’” (#41, 1991-12-08)",
+              "source_url": "https://awpnoteson.info/notes/nast.html"
+            },
+            {
+              "id": "wikipedia-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Wikipedia’s personnel list gives the double-tracked vocal to John and names no other singer.",
+              "supports": "john",
+              "source": "Wikipedia, song article, personnel list (after Ian MacDonald, Revolution in the Head)",
+              "source_url": "https://en.wikipedia.org/wiki/Not_a_Second_Time"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

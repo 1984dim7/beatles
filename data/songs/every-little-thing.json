@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "every-little-thing",
+  "title": "Every Little Thing",
+  "album": "Beatles for Sale",
+  "album_id": "beatles-for-sale",
+  "disc": 1,
+  "side": "B",
+  "track_number": 4,
+  "year": 1964,
+  "notes": "Compiled on 22 December 2026 from Alan W. Pollack’s essay. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "verse",
+      "name": "Verse",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "vocal_mode": "double-tracked",
+          "probabilities": { "john": 0.775, "paul": 0.075, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: John has a double-tracked solo.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘Every Little Thing’” (#61, 1992-07-08)",
+              "source_url": "https://awpnoteson.info/notes/elt.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refrain",
+      "name": "Refrain",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "duet",
+          "role": "duet in open fifths",
+          "probabilities": { "john": 0.425, "paul": 0.425, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Paul joins John in open-fifth harmony. Pollack does not say who takes which line.",
+              "supports": ["john", "paul"],
+              "source": "Alan W. Pollack, “Notes on ‘Every Little Thing’” (#61, 1992-07-08)",
+              "source_url": "https://awpnoteson.info/notes/elt.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

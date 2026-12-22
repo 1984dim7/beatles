@@ -1,0 +1,82 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "mean-mr-mustard",
+  "title": "Mean Mr. Mustard",
+  "album": "Abbey Road",
+  "album_id": "abbey-road",
+  "disc": 1,
+  "side": "B",
+  "track_number": 5,
+  "year": 1969,
+  "notes": "Compiled on 22 December 2026 from Alan W. Pollack’s essay. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "verse-1-start",
+      "name": "Verse 1, start",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "probabilities": { "john": 0.775, "paul": 0.075, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: John has the lead to himself, with artificial double-tracking.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘Mean Mr Mustard’” (#186, 1999-12-26)",
+              "source_url": "https://awpnoteson.info/notes/mmm.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rest",
+      "name": "From the end of verse 1 onwards",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "probabilities": { "john": 0.775, "paul": 0.075, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: John keeps the lead.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘Mean Mr Mustard’” (#186, 1999-12-26)",
+              "source_url": "https://awpnoteson.info/notes/mmm.html"
+            }
+          ]
+        },
+        {
+          "id": "harmony",
+          "role": "harmony",
+          "probabilities": { "john": 0.075, "paul": 0.775, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Paul harmonises at the third for the rest of the song. He does not say whether above or below.",
+              "supports": "paul",
+              "source": "Alan W. Pollack, “Notes on ‘Mean Mr Mustard’” (#186, 1999-12-26)",
+              "source_url": "https://awpnoteson.info/notes/mmm.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

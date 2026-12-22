@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "dont-bother-me",
+  "title": "Don’t Bother Me",
+  "album": "With the Beatles",
+  "album_id": "with-the-beatles",
+  "disc": 1,
+  "side": "A",
+  "track_number": 4,
+  "year": 1963,
+  "notes": "Compiled on 22 December 2026 from Alan W. Pollack’s essay and the other sources cited here. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "whole-song",
+      "name": "Whole song",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "vocal_mode": "double-tracked",
+          "probabilities": { "john": 0.019, "paul": 0.018, "george": 0.945, "ringo": 0.018 },
+          "status": "consensus",
+          "evidence": [
+            {
+              "id": "pollack-george",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: George is double-tracked throughout, with no other voices.",
+              "supports": "george",
+              "source": "Alan W. Pollack, “Notes on ‘Don’t Bother Me’” (#37, 1991-10-14)",
+              "source_url": "https://awpnoteson.info/notes/dbm.html"
+            },
+            {
+              "id": "beatlesebooks-george",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Beatlesebooks also describes George double-tracking the lead.",
+              "supports": "george",
+              "source": "Beatlesebooks song analysis"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

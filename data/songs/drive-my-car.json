@@ -1,0 +1,57 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "drive-my-car",
+  "title": "Drive My Car",
+  "album": "Rubber Soul",
+  "album_id": "rubber-soul",
+  "disc": 1,
+  "side": "A",
+  "track_number": 1,
+  "year": 1965,
+  "notes": "Compiled on 22 December 2026 from Alan W. Pollack’s essay. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "whole-song",
+      "name": "Whole song",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "upper",
+          "role": "upper part",
+          "probabilities": { "john": 0.075, "paul": 0.775, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Paul is on top.",
+              "supports": "paul",
+              "source": "Alan W. Pollack, “Notes on ‘Drive My Car’” (#77, 2001-02-24 (rev.))",
+              "source_url": "https://awpnoteson.info/notes/dmc.html"
+            }
+          ]
+        },
+        {
+          "id": "lower",
+          "role": "lower part",
+          "probabilities": { "john": 0.775, "paul": 0.075, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: John is below, less distinct.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘Drive My Car’” (#77, 2001-02-24 (rev.))",
+              "source_url": "https://awpnoteson.info/notes/dmc.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

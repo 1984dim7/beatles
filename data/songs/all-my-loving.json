@@ -1,0 +1,139 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "all-my-loving",
+  "title": "All My Loving",
+  "album": "With the Beatles",
+  "album_id": "with-the-beatles",
+  "disc": 1,
+  "side": "A",
+  "track_number": 3,
+  "year": 1963,
+  "notes": "On stage George and Paul shared the final verse; this entry is about the studio recording. Compiled on 22 December 2026 from Alan W. Pollack’s essay and the other sources cited here. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "verses-1-2",
+      "name": "Verses 1 and 2",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "vocal_mode": "double-tracked",
+          "probabilities": { "john": 0.019, "paul": 0.945, "george": 0.018, "ringo": 0.018 },
+          "status": "consensus",
+          "evidence": [
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Paul, double-tracked.",
+              "supports": "paul",
+              "source": "Alan W. Pollack, “Notes on ‘All My Loving’”",
+              "source_url": "https://awpnoteson.info/notes/aml.html"
+            },
+            {
+              "id": "wikipedia-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Wikipedia’s personnel list gives the double-tracked lead to Paul.",
+              "supports": "paul",
+              "source": "Wikipedia, song article, personnel list (after Ian MacDonald, Revolution in the Head)",
+              "source_url": "https://en.wikipedia.org/wiki/All_My_Loving"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refrain",
+      "name": "Refrain",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "vocal_mode": "single",
+          "probabilities": { "john": 0.075, "paul": 0.775, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Paul, single-tracked.",
+              "supports": "paul",
+              "source": "Alan W. Pollack, “Notes on ‘All My Loving’”",
+              "source_url": "https://awpnoteson.info/notes/aml.html"
+            }
+          ]
+        },
+        {
+          "id": "backing",
+          "role": "backing vocals",
+          "probabilities": { "john": 0.472, "paul": 0.028, "george": 0.472, "ringo": 0.028 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-george-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: George and John sustain a harmony behind him. Pollack does not say who takes which line.",
+              "supports": ["george", "john"],
+              "source": "Alan W. Pollack, “Notes on ‘All My Loving’”",
+              "source_url": "https://awpnoteson.info/notes/aml.html"
+            },
+            {
+              "id": "wikipedia-john-george",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Wikipedia’s personnel list names John and George on backing vocals.",
+              "supports": ["john", "george"],
+              "source": "Wikipedia, song article, personnel list (after Ian MacDonald, Revolution in the Head)",
+              "source_url": "https://en.wikipedia.org/wiki/All_My_Loving"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verse-3",
+      "name": "Final verse",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "both",
+          "role": "both voices (parallel thirds)",
+          "probabilities": { "john": 0.019, "paul": 0.945, "george": 0.018, "ringo": 0.018 },
+          "status": "consensus",
+          "evidence": [
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Paul duets with himself.",
+              "supports": "paul",
+              "source": "Alan W. Pollack, “Notes on ‘All My Loving’”",
+              "source_url": "https://awpnoteson.info/notes/aml.html"
+            },
+            {
+              "id": "wikipedia-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Wikipedia’s personnel list gives the harmony vocals to Paul as well as the lead.",
+              "supports": "paul",
+              "source": "Wikipedia, song article, personnel list (after Ian MacDonald, Revolution in the Head)",
+              "source_url": "https://en.wikipedia.org/wiki/All_My_Loving"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

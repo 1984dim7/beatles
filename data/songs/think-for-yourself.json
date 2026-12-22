@@ -1,0 +1,90 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "think-for-yourself",
+  "title": "Think for Yourself",
+  "album": "Rubber Soul",
+  "album_id": "rubber-soul",
+  "disc": 1,
+  "side": "A",
+  "track_number": 5,
+  "year": 1965,
+  "notes": "Compiled on 22 December 2026 from Alan W. Pollack’s essay. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "whole-song",
+      "name": "Whole song",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "vocal_mode": "double-tracked",
+          "probabilities": { "john": 0.075, "paul": 0.075, "george": 0.775, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-george",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: George’s lead is double-tracked throughout, one take in each stereo channel.",
+              "supports": "george",
+              "source": "Alan W. Pollack, “Notes on ‘Think For Yourself’” (#80, 1993-04-25)",
+              "source_url": "https://awpnoteson.info/notes/tfy.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verse-even-lines",
+      "name": "Verse, even-numbered lines",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "harmony",
+          "role": "harmony (two voices)",
+          "probabilities": { "john": 0.425, "paul": 0.425, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Paul and John join George in three-part block harmony. Pollack does not say who takes which line.",
+              "supports": ["paul", "john"],
+              "source": "Alan W. Pollack, “Notes on ‘Think For Yourself’” (#80, 1993-04-25)",
+              "source_url": "https://awpnoteson.info/notes/tfy.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refrain",
+      "name": "Refrain, after the first line",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "harmony",
+          "role": "counterpoint",
+          "probabilities": { "john": 0.075, "paul": 0.775, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Paul, mixed far back, sings free counterpoint against George.",
+              "supports": "paul",
+              "source": "Alan W. Pollack, “Notes on ‘Think For Yourself’” (#80, 1993-04-25)",
+              "source_url": "https://awpnoteson.info/notes/tfy.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

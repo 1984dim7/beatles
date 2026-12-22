@@ -1,0 +1,40 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "long-long-long",
+  "title": "Long, Long, Long",
+  "album": "The Beatles (White Album)",
+  "album_id": "the-beatles",
+  "disc": 2,
+  "side": "C",
+  "track_number": 7,
+  "year": 1968,
+  "notes": "Compiled on 22 December 2026 from Alan W. Pollack’s essay. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "whole-song",
+      "name": "Whole song",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "all",
+          "role": "all voices",
+          "probabilities": { "john": 0.125, "paul": 0.125, "george": 0.625, "ringo": 0.125 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-george",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: it sounds like George double- or triple-tracked, in places in harmony with himself. Weight lowered from 0.7 to 0.5 because Pollack is not certain here.",
+              "supports": "george",
+              "weight": 0.5,
+              "source": "Alan W. Pollack, “Notes on ‘Long, Long, Long’” (#151, 1998-06-07)",
+              "source_url": "https://awpnoteson.info/notes/lll.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

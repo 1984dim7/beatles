@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "ticket-to-ride",
+  "title": "Ticket to Ride",
+  "album": "Help!",
+  "album_id": "help",
+  "disc": 1,
+  "side": "A",
+  "track_number": 7,
+  "year": 1965,
+  "notes": "Compiled on 22 December 2026 from Alan W. Pollack’s essay. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "verse-opening",
+      "name": "Verse, first half of the first phrase",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "vocal_mode": "single",
+          "probabilities": { "john": 0.775, "paul": 0.075, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: John alone, single-tracked.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘Ticket To Ride’” (#65, 1992-08-25)",
+              "source_url": "https://awpnoteson.info/notes/ttr.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verse-middle",
+      "name": "Verse, end of phrase 1 into phrase 2",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "upper",
+          "role": "upper counterpoint",
+          "probabilities": { "john": 0.075, "paul": 0.775, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Paul joins above John, then drops out for the end of the second phrase.",
+              "supports": "paul",
+              "source": "Alan W. Pollack, “Notes on ‘Ticket To Ride’” (#65, 1992-08-25)",
+              "source_url": "https://awpnoteson.info/notes/ttr.html"
+            }
+          ]
+        },
+        {
+          "id": "lower",
+          "role": "lower part (lead)",
+          "probabilities": { "john": 0.775, "paul": 0.075, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: John’s lead lies below Paul.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘Ticket To Ride’” (#65, 1992-08-25)",
+              "source_url": "https://awpnoteson.info/notes/ttr.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verse-phrase-3",
+      "name": "Verse, third phrase",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "vocal_mode": "double-tracked",
+          "probabilities": { "john": 0.775, "paul": 0.075, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: John, double-tracked. Paul adds a last touch of counterpoint at the end of the fourth phrase.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘Ticket To Ride’” (#65, 1992-08-25)",
+              "source_url": "https://awpnoteson.info/notes/ttr.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

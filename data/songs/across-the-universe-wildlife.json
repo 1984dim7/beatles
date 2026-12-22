@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "across-the-universe-wildlife",
+  "title": "Across the Universe",
+  "album": "Past Masters, Volume Two",
+  "album_id": "past-masters-2",
+  "disc": 1,
+  "track_number": 13,
+  "year": 1969,
+  "notes": "Two fans, who are not Beatles, also sing in the refrains; the probabilities cannot show them. Compiled on 22 December 2026 from Alan W. Pollack’s essay. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "whole-song",
+      "name": "Whole song",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "probabilities": { "john": 0.775, "paul": 0.075, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: John sings the lead.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘Across The Universe’” (#169, 1999-07-04)",
+              "source_url": "https://awpnoteson.info/notes/atu.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refrain-off-phrases",
+      "name": "Refrain, off phrases",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "backing",
+          "role": "backing vocals",
+          "probabilities": { "john": 0.075, "paul": 0.425, "george": 0.425, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul-george",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: on this version Paul and George sing in parallel thirds. Pollack does not say who takes which line.",
+              "supports": ["paul", "george"],
+              "source": "Alan W. Pollack, “Notes on ‘Across The Universe’” (#169, 1999-07-04)",
+              "source_url": "https://awpnoteson.info/notes/atu.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

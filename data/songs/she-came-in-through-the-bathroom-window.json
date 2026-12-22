@@ -1,0 +1,40 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "she-came-in-through-the-bathroom-window",
+  "title": "She Came In Through the Bathroom Window",
+  "album": "Abbey Road",
+  "album_id": "abbey-road",
+  "disc": 1,
+  "side": "B",
+  "track_number": 7,
+  "year": 1969,
+  "notes": "Pollack does not name the backing singers. Compiled on 22 December 2026 from Alan W. Pollack’s essay. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "whole-song",
+      "name": "Whole song",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "vocal_mode": "double-tracked",
+          "probabilities": { "john": 0.075, "paul": 0.775, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Paul’s lead is double-tracked throughout.",
+              "supports": "paul",
+              "source": "Alan W. Pollack, “Notes on ‘She Came In Through The Bathroom Window’” (#188, 2000-01-02)",
+              "source_url": "https://awpnoteson.info/notes/scittbw.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

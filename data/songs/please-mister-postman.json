@@ -1,0 +1,76 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "please-mister-postman",
+  "title": "Please Mister Postman",
+  "album": "With the Beatles",
+  "album_id": "with-the-beatles",
+  "disc": 1,
+  "side": "A",
+  "track_number": 7,
+  "year": 1963,
+  "notes": "Compiled on 22 December 2026 from Alan W. Pollack’s essay and the other sources cited here. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "whole-song",
+      "name": "Whole song",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "vocal_mode": "double-tracked",
+          "probabilities": { "john": 0.945, "paul": 0.019, "george": 0.018, "ringo": 0.018 },
+          "status": "consensus",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: John is double-tracked.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘The cover songs on the “With The Beatles” album’” (#42, 1991-12-17)",
+              "source_url": "https://awpnoteson.info/notes/covers2.html"
+            },
+            {
+              "id": "wikipedia-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Wikipedia’s personnel list gives the double-tracked vocal to John.",
+              "supports": "john",
+              "source": "Wikipedia, song article, personnel list (after Ian MacDonald, Revolution in the Head)",
+              "source_url": "https://en.wikipedia.org/wiki/Please_Mr._Postman"
+            }
+          ]
+        },
+        {
+          "id": "backing",
+          "role": "backing vocals",
+          "probabilities": { "john": 0.05, "paul": 0.45, "george": 0.45, "ringo": 0.05 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "beatlesebooks-paul-george",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Beatlesebooks names Paul and George on the answering voices.",
+              "supports": ["paul", "george"],
+              "source": "Beatlesebooks song analysis"
+            },
+            {
+              "id": "barrow-george-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Tony Barrow’s original sleeve notes credit George and Paul with vocal support.",
+              "supports": ["george", "paul"],
+              "source": "Tony Barrow, sleeve notes to With The Beatles (1963)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "you-like-me-too-much",
+  "title": "You Like Me Too Much",
+  "album": "Help!",
+  "album_id": "help",
+  "disc": 1,
+  "side": "B",
+  "track_number": 3,
+  "year": 1965,
+  "notes": "Compiled on 22 December 2026 from Alan W. Pollack’s essay. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "verse-start",
+      "name": "Verse, start",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "vocal_mode": "double-tracked",
+          "probabilities": { "john": 0.075, "paul": 0.075, "george": 0.775, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-george",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: George, double-tracked in unison.",
+              "supports": "george",
+              "source": "Alan W. Pollack, “Notes on ‘You Like Me Too Much’” (#68, 1992-11-02)",
+              "source_url": "https://awpnoteson.info/notes/ylmtm.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hook-bridge",
+      "name": "Title hook and most of the bridge",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "harmony",
+          "role": "harmony",
+          "probabilities": { "john": 0.125, "paul": 0.375, "george": 0.375, "ringo": 0.125 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul-george",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: a second voice harmonises, either Paul or George overdubbed. Weight lowered from 0.7 to 0.5 because Pollack is not certain here.",
+              "supports": ["paul", "george"],
+              "weight": 0.5,
+              "source": "Alan W. Pollack, “Notes on ‘You Like Me Too Much’” (#68, 1992-11-02)",
+              "source_url": "https://awpnoteson.info/notes/ylmtm.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

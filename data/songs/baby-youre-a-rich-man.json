@@ -1,0 +1,39 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "baby-youre-a-rich-man",
+  "title": "Baby, You’re a Rich Man",
+  "album": "Magical Mystery Tour",
+  "album_id": "magical-mystery-tour",
+  "disc": 1,
+  "side": "B",
+  "track_number": 4,
+  "year": 1967,
+  "notes": "Pollack leaves the rest of the vocal layout unexamined. Compiled on 22 December 2026 from Alan W. Pollack’s essay. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "b-phrase-ends",
+      "name": "Verse, end of each B phrase",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "probabilities": { "john": 0.775, "paul": 0.075, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: the arrangement switches to John singing alone.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘Baby You’re A Rich Man’” (#119, 1996-10-20)",
+              "source_url": "https://awpnoteson.info/notes/byarm.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

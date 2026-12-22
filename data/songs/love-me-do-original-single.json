@@ -1,0 +1,83 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "love-me-do-original-single",
+  "title": "Love Me Do",
+  "album": "Past Masters, Volume One",
+  "album_id": "past-masters-1",
+  "disc": 1,
+  "track_number": 1,
+  "year": 1962,
+  "notes": "The September 1962 recording with Ringo on drums. Compiled on 22 December 2026 from Alan W. Pollack’s essay. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "verse",
+      "name": "Verse (duet)",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "upper",
+          "role": "upper harmony",
+          "probabilities": { "john": 0.125, "paul": 0.625, "george": 0.125, "ringo": 0.125 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack hears Paul on top, partly in falsetto, but says the two voices are hard to tell apart here. The essay treats both released recordings as one arrangement. Weight lowered from 0.7 to 0.5 because Pollack is not certain here.",
+              "supports": "paul",
+              "weight": 0.5,
+              "source": "Alan W. Pollack, “Notes on ‘Love Me Do’” (#21, 1990-12-26 (rev.))",
+              "source_url": "https://awpnoteson.info/notes/lmd.html"
+            }
+          ]
+        },
+        {
+          "id": "lower",
+          "role": "lower harmony",
+          "probabilities": { "john": 0.625, "paul": 0.125, "george": 0.125, "ringo": 0.125 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack is fairly sure, not certain, that John has the bottom line. The essay treats both released recordings as one arrangement. Weight lowered from 0.7 to 0.5 because Pollack is not certain here.",
+              "supports": "john",
+              "weight": 0.5,
+              "source": "Alan W. Pollack, “Notes on ‘Love Me Do’” (#21, 1990-12-26 (rev.))",
+              "source_url": "https://awpnoteson.info/notes/lmd.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verse-close",
+      "name": "Verse, closing title phrase",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "probabilities": { "john": 0.075, "paul": 0.775, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Paul sings this alone, an octave below his duet part. Pollack cites Paul’s account in Lewisohn that it was meant for John, who had to play the harmonica. The essay treats both released recordings as one arrangement.",
+              "supports": "paul",
+              "source": "Alan W. Pollack, “Notes on ‘Love Me Do’” (#21, 1990-12-26 (rev.))",
+              "source_url": "https://awpnoteson.info/notes/lmd.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

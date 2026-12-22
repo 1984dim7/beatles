@@ -1,0 +1,64 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "carry-that-weight",
+  "title": "Carry That Weight",
+  "album": "Abbey Road",
+  "album_id": "abbey-road",
+  "disc": 1,
+  "side": "B",
+  "track_number": 9,
+  "year": 1969,
+  "notes": "Compiled on 22 December 2026 from Alan W. Pollack’s essay. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "refrain",
+      "name": "Refrain",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "audible-voice",
+          "role": "one audible voice in the group",
+          "probabilities": { "john": 0.075, "paul": 0.075, "george": 0.075, "ringo": 0.775 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-ringo",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: a group vocal in which Ringo’s voice can be picked out. This part covers that voice only; he does not name the others here.",
+              "supports": "ringo",
+              "source": "Alan W. Pollack, “Notes on ‘Carry That Weight’” (#190, 2000-01-17)",
+              "source_url": "https://awpnoteson.info/notes/ctw.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "name": "Bridge",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "dominant voice in the group",
+          "probabilities": { "john": 0.075, "paul": 0.775, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Paul’s voice clearly dominates.",
+              "supports": "paul",
+              "source": "Alan W. Pollack, “Notes on ‘Carry That Weight’” (#190, 2000-01-17)",
+              "source_url": "https://awpnoteson.info/notes/ctw.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

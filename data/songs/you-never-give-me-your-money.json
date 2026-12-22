@@ -1,0 +1,116 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "you-never-give-me-your-money",
+  "title": "You Never Give Me Your Money",
+  "album": "Abbey Road",
+  "album_id": "abbey-road",
+  "disc": 1,
+  "side": "B",
+  "track_number": 3,
+  "year": 1969,
+  "notes": "Compiled on 22 December 2026 from Alan W. Pollack’s essay. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "verse-1",
+      "name": "Verse 1",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "probabilities": { "john": 0.075, "paul": 0.775, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Paul, single-tracked, with a unison overdub at points.",
+              "supports": "paul",
+              "source": "Alan W. Pollack, “Notes on ‘You Never Give Me Your Money’” (#13.1, 2000-08-23 (rev.))",
+              "source_url": "https://awpnoteson.info/notes/yngmym.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verse-2",
+      "name": "Verse 2",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "all",
+          "role": "all voices",
+          "probabilities": { "john": 0.075, "paul": 0.775, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Paul in two- or three-part harmony with himself.",
+              "supports": "paul",
+              "source": "Alan W. Pollack, “Notes on ‘You Never Give Me Your Money’” (#13.1, 2000-08-23 (rev.))",
+              "source_url": "https://awpnoteson.info/notes/yngmym.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2-first-half",
+      "name": "Second part, first half",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "vocal_mode": "single",
+          "probabilities": { "john": 0.075, "paul": 0.775, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Paul’s lead, single-tracked.",
+              "supports": "paul",
+              "source": "Alan W. Pollack, “Notes on ‘You Never Give Me Your Money’” (#13.1, 2000-08-23 (rev.))",
+              "source_url": "https://awpnoteson.info/notes/yngmym.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2-second-half",
+      "name": "Second part, second half",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "chorus",
+          "role": "group vocals",
+          "probabilities": { "john": 0.292, "paul": 0.292, "george": 0.291, "ringo": 0.125 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul-john-george",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: it sounds like Paul, John and George together. Pollack does not say who takes which line. Weight lowered from 0.7 to 0.5 because Pollack is not certain here.",
+              "supports": ["paul", "john", "george"],
+              "weight": 0.5,
+              "source": "Alan W. Pollack, “Notes on ‘You Never Give Me Your Money’” (#13.1, 2000-08-23 (rev.))",
+              "source_url": "https://awpnoteson.info/notes/yngmym.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

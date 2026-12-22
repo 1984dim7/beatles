@@ -1,0 +1,144 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "i-dont-want-to-spoil-the-party",
+  "title": "I Don’t Want to Spoil the Party",
+  "album": "Beatles for Sale",
+  "album_id": "beatles-for-sale",
+  "disc": 1,
+  "side": "B",
+  "track_number": 5,
+  "year": 1964,
+  "notes": "Compiled on 22 December 2026 from Alan W. Pollack’s essay. Pollack works by ear from the released record. Section times have not been measured.",
+  "sections": [
+    {
+      "id": "verse-first-half",
+      "name": "Verse, first half",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "upper",
+          "role": "upper part",
+          "probabilities": { "john": 0.775, "paul": 0.075, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: John sings the top part.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘I Don’t Want To Spoil The Party’” (#62, 1992-07-15)",
+              "source_url": "https://awpnoteson.info/notes/idwtstp.html"
+            }
+          ]
+        },
+        {
+          "id": "lower",
+          "role": "lower counter-melody",
+          "probabilities": { "john": 0.375, "paul": 0.375, "george": 0.125, "ringo": 0.125 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack offers two readings: Paul, unusually on the bottom, or John overdubbed with himself. Weight lowered from 0.7 to 0.5 because Pollack is not certain here.",
+              "supports": ["paul", "john"],
+              "weight": 0.5,
+              "source": "Alan W. Pollack, “Notes on ‘I Don’t Want To Spoil The Party’” (#62, 1992-07-15)",
+              "source_url": "https://awpnoteson.info/notes/idwtstp.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verse-phrase-3",
+      "name": "Verse, third phrase",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "probabilities": { "john": 0.775, "paul": 0.075, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: John sings alone in front of the backing.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘I Don’t Want To Spoil The Party’” (#62, 1992-07-15)",
+              "source_url": "https://awpnoteson.info/notes/idwtstp.html"
+            }
+          ]
+        },
+        {
+          "id": "backing",
+          "role": "backing vocals",
+          "probabilities": { "john": 0.075, "paul": 0.425, "george": 0.425, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul-george",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Paul and George sing wordless backing. Pollack does not say who takes which line.",
+              "supports": ["paul", "george"],
+              "source": "Alan W. Pollack, “Notes on ‘I Don’t Want To Spoil The Party’” (#62, 1992-07-15)",
+              "source_url": "https://awpnoteson.info/notes/idwtstp.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "name": "Bridge",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "upper",
+          "role": "upper harmony",
+          "probabilities": { "john": 0.075, "paul": 0.775, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack is definite that Paul is on top.",
+              "supports": "paul",
+              "source": "Alan W. Pollack, “Notes on ‘I Don’t Want To Spoil The Party’” (#62, 1992-07-15)",
+              "source_url": "https://awpnoteson.info/notes/idwtstp.html"
+            }
+          ]
+        },
+        {
+          "id": "lower",
+          "role": "lower harmony",
+          "probabilities": { "john": 0.775, "paul": 0.075, "george": 0.075, "ringo": 0.075 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-22",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack is definite that John is on the bottom.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘I Don’t Want To Spoil The Party’” (#62, 1992-07-15)",
+              "source_url": "https://awpnoteson.info/notes/idwtstp.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
