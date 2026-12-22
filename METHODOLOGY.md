@@ -111,3 +111,14 @@ status は編集者が決めますが、`npm run check` が数字と合ってい
 **Unison, double-tracking, unresolved.** `double-tracked` is one singer over themselves. `multi-singer-unison` is two or more people on the same line; split the probability between them and write `supports: ["john", "paul"]`. `unresolved` marks components the separation could not split; keep the probabilities broad and set a high `uncertainty`.
 
 **Breaker.** Separation output comes in without the audio: the source is identified by `provenance.audio_sha256`, regions by half-open sample ranges, voices by `voice_id` / `layer_id`. Re-exports keep human-added evidence, keyed by `section.id` and `part.id`.
+
+## 声の地図 / Voice map
+
+`data/voicemap.json` は、歌を機械で分離した音から測った「同時に鳴っている音の数」と「左右の位置」です（0.5 秒刻み）。誰が歌っているかの根拠には使いません。確率の計算にも入りません。
+
+- 数は音高の数です。2人が同じ高さで歌う区間（ユニゾン、ダブルトラック）は 1 と数えます。
+- 分離しきれなかった楽器が 1 音として混ざることがあります。
+- 音高、音声、歌詞は載せていません。
+- トップの色は通説のリード・ボーカル（`credited_lead`）で、計測値ではありません。
+
+The voice map counts how many notes are sung at once, and where the voice sits between left and right, every half second on a machine-separated vocal. It is not evidence of who is singing and never moves a probability. Singers in unison count as one note, and leaked instruments can add one. Colour on the home page is the credited lead, not a measurement.

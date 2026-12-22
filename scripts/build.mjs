@@ -175,7 +175,7 @@ write(
 // Static assets & open data
 cpSync(join(root, "assets"), join(dist, "assets"), { recursive: true });
 mkdirSync(join(dist, "data/songs"), { recursive: true });
-for (const f of ["albums.json", "index.json", "LICENSE"]) cpSync(join(root, "data", f), join(dist, "data", f));
+for (const f of ["albums.json", "index.json", "voicemap.json", "LICENSE"]) cpSync(join(root, "data", f), join(dist, "data", f));
 for (const f of readdirSync(join(root, "data/songs")).filter((x) => x.endsWith(".json"))) {
   cpSync(join(root, "data/songs", f), join(dist, "data/songs", f));
 }

@@ -357,3 +357,90 @@ if (shelf) {
   render();
   addEventListener("resize", render);
 }
+
+/* ── career band: one column per song, read by pointer, touch or arrow keys ── */
+const career = document.querySelector("[data-career]");
+if (career) {
+  const band = career.querySelector("[data-career-band]");
+  const cursor = career.querySelector("[data-career-cursor]");
+  const link = career.querySelector("[data-career-link]");
+  const from = career.querySelector("[data-career-from]");
+  const notes = career.querySelector("[data-career-notes]");
+  const columns = [...band.querySelectorAll("a")];
+  let current = -1;
+
+  const show = (i) => {
+    if (i === current || !columns[i]) return;
+    current = i;
+    const a = columns[i];
+    const [one, two, three] = a.dataset.notes.split(",");
+    link.textContent = a.dataset.title;
+    link.href = a.getAttribute("href");
+    from.textContent = `${a.dataset.from} · credited lead ${a.dataset.lead}`;
+    notes.textContent = `One note ${one}% · two ${two}% · three or more ${three}%`;
+    cursor.setAttribute("x", a.dataset.x);
+    cursor.setAttribute("visibility", "visible");
+  };
+  // Columns are a few pixels wide, so take the nearest one instead of the element under the pointer.
+  const nearest = (e) => {
+    const box = band.getBoundingClientRect();
+    const x = ((e.clientX - box.left) / box.width) * band.viewBox.baseVal.width - 0.5;
+    let best = 0;
+    columns.forEach((a, i) => {
+      if (Math.abs(a.dataset.x - x) < Math.abs(columns[best].dataset.x - x)) best = i;
+    });
+    return best;
+  };
+  const focusColumn = (i) => {
+    columns.forEach((a, k) => a.setAttribute("tabindex", k === i ? "0" : "-1"));
+    columns[i].focus({ preventScroll: true });
+    show(i);
+  };
+  let touch = false;
+  band.addEventListener("pointerdown", (e) => { touch = e.pointerType !== "mouse"; show(nearest(e)); });
+  band.addEventListener("pointermove", (e) => show(nearest(e)));
+  // A finger picks a song; the title under the band opens it. A mouse click opens it directly.
+  band.addEventListener("click", (e) => {
+    if (e.detail === 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    const i = nearest(e);
+    show(i);
+    if (!touch) location.href = columns[i].href;
+  });
+  columns.forEach((a, i) => a.addEventListener("focus", () => show(i)));
+  band.addEventListener("keydown", (e) => {
+    const i = columns.indexOf(document.activeElement);
+    const to = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: columns.length - 1 }[e.key];
+    if (i < 0 || to === undefined) return;
+    e.preventDefault();
+    focusColumn(Math.max(0, Math.min(columns.length - 1, to)));
+  });
+}
+
+/* ── voice map: read one moment ─────────────────────────── */
+const vmap = document.querySelector("[data-vmap]");
+if (vmap) {
+  const plot = vmap.querySelector("[data-vmap-plot]");
+  const chart = plot.querySelector(".vmap__notes");
+  const cursor = vmap.querySelector("[data-vmap-cursor]");
+  const read = vmap.querySelector("[data-vmap-read]");
+  const { voices, pan } = vmap.dataset;
+  const step = Number(vmap.dataset.step);
+  const duration = Number(vmap.dataset.duration);
+  const COUNT = ["No singing", "One note", "Two notes", "Three or more notes"];
+  const PLACE = ["hard left", "left", "left", "just left of centre", "centre", "just right of centre", "right", "right", "hard right"];
+  read.hidden = false;
+  const at = (e) => {
+    const box = chart.getBoundingClientRect();
+    const x = (e.clientX - box.left) / box.width;
+    if (x < 0 || x > 1) return;
+    const i = Math.min(voices.length - 1, Math.floor((x * duration) / step));
+    const s = Math.floor(i * step);
+    const side = pan[i] === "-" ? "" : ` · ${PLACE[pan[i]]}`;
+    read.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")} · ${COUNT[voices[i]]}${side}`;
+    cursor.hidden = false;
+    plot.style.setProperty("--at", String(x));
+  };
+  plot.addEventListener("pointermove", at);
+  plot.addEventListener("pointerdown", at);
+}

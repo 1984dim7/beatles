@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Voice map",
+  "description": "How many notes are sung at once, and where the voice sits in the stereo image, in fixed steps. Counts and positions only: no pitches, no audio, no lyrics. It says nothing about who is singing.",
+  "type": "object",
+  "required": ["version", "step_seconds", "extractors", "separation", "songs"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "const": 1 },
+    "step_seconds": { "type": "number", "exclusiveMinimum": 0 },
+    "extractors": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9]+@[0-9]+$" } },
+    "separation": { "type": "string", "maxLength": 60 },
+    "songs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["duration", "voices", "pan"],
+        "additionalProperties": false,
+        "properties": {
+          "duration": { "type": "number", "exclusiveMinimum": 0, "description": "Seconds, of the recording that was measured" },
+          "voices": { "type": "string", "pattern": "^[0-3]+$", "description": "One digit per step: 0 = no singing, 1 = one note, 2 = two notes, 3 = three or more" },
+          "pan": { "type": "string", "pattern": "^[0-8-]+$", "description": "One character per step: 0 = hard left, 4 = centre, 8 = hard right, - = no singing" }
+        }
+      }
+    }
+  }
+}
