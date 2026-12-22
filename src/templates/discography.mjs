@@ -4,6 +4,7 @@ import { ERAS, MEMBERS, MEMBER_INITIAL, MEMBER_NAME, REPO, albumYear, eraOf, evi
 import { microBar, stamp } from "./bands.mjs";
 import { legend } from "./layout.mjs";
 import { trackRow } from "./album-page.mjs";
+import { careerBand } from "./voice-map.mjs";
 
 const CAA = (mbid) => `https://coverartarchive.org/release-group/${mbid}/front-500`;
 const YEARS = ["1963", "1964", "1965", "1966", "1967", "1968", "1969", "1970"];
@@ -207,17 +208,7 @@ export function discography(cat, prefix, covers) {
       </div>
       <p class="hero__dek">Which Beatle sings which part? Each one starts at 25% per part. Interviews, session logs, close listening and models move the odds, and every step is shown.</p>
     </div>
-    <div class="hero__strip sheen-frame">
-      <ul class="hero__key mono" aria-label="Singer colours">
-        ${MEMBERS.map((m) => html`<li><span class="hero__key-bar hero__key-bar--${m}" aria-hidden="true"></span>${MEMBER_NAME[m]}</li>`)}
-      </ul>
-      <dl class="hero__stats mono" aria-label="Catalogue totals">
-        <div class="hero__stat"><dt>Releases</dt><dd>${stats.releases}</dd></div>
-        <div class="hero__stat"><dt>Vocal tracks</dt><dd>${stats.songs}</dd></div>
-        <div class="hero__stat"><dt>Charted</dt><dd>${stats.charted}</dd></div>
-        <div class="hero__stat"><dt>Disputed parts</dt><dd>${stats.disputedParts}</dd></div>
-      </dl>
-    </div>
+    ${careerBand(cat, prefix)}
   </section>
 
   ${spineShelf(cat, prefix, covers)}

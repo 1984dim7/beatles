@@ -5,6 +5,7 @@
 // 2. JSON Schema: data/albums.json, data/index.json, data/songs/*.json, examples/*.json
 // 3. 歌詞の転載防止: 文字数の上限と、詩行のような改行構造
 // 4. ディスコグラフィの整合性: albums.json ⇄ index.json ⇄ data/songs/
+// 5. 声の地図: data/voicemap.json と albums.json の対応、長さ、歌のない区間の一致
 // 5. 確率: 合計 1、open のときは 4人とも 0.25、open 以外は evidence が必要
 // 6. クライアントコード: 危険な DOM API とインライン style の禁止
 import { readFileSync, readdirSync, existsSync, openSync, readSync, closeSync, statSync } from "node:fs";
@@ -127,6 +128,7 @@ const validators = {
   album: schema("album.schema.json"),
   index: schema("index.schema.json"),
   song: schema("song.schema.json"),
+  voicemap: schema("voicemap.schema.json"),
 };
 function validate(kind, path, data) {
   if (data == null) return false;
@@ -293,6 +295,21 @@ for (const f of existsSync(examplesDir) ? readdirSync(examplesDir).filter((x) =>
   const p = join(examplesDir, f);
   const song = loadJson(p);
   if (validate("song", p, song)) checkSong(p, song, { inCatalogue: false });
+}
+
+// ─── 5b. 声の地図（計測値。文字は 0-8 と - だけ、schema で見る） ───
+const mapPath = join(root, "data/voicemap.json");
+const mapDoc = existsSync(mapPath) ? loadJson(mapPath) : null;
+if (mapDoc && validate("voicemap", mapPath, mapDoc)) {
+  for (const [id, m] of Object.entries(mapDoc.songs)) {
+    const at = `voicemap.json / ${id}`;
+    const home = songHome.get(id);
+    if (!home) fail(`${at}: data/albums.json に無い曲`);
+    else if (home.track.is_instrumental) fail(`${at}: インストゥルメンタル扱いの曲`);
+    if (m.voices.length !== m.pan.length) fail(`${at}: voices と pan の長さが違う`);
+    if (Math.abs(m.voices.length * mapDoc.step_seconds - m.duration) > 2) fail(`${at}: 長さが duration と合わない`);
+    if ([...m.voices].some((c, i) => (c === "0") !== (m.pan[i] === "-"))) fail(`${at}: 歌のない区間の印が voices と pan で食い違う`);
+  }
 }
 
 // ─── 6. クライアントコード ──────────────────────────────────────

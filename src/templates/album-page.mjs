@@ -3,6 +3,7 @@ import { html, safeUrl } from "../lib/html.mjs";
 import { MEMBER_INITIAL, ranked, adjacentAlbums, albumYear, creditLabel, longDate, pad2 } from "../lib/data.mjs";
 import { microBar, stamp } from "./bands.mjs";
 import { sleeve } from "./discography.mjs";
+import { mapStrip } from "./voice-map.mjs";
 import { breadcrumb, legend } from "./layout.mjs";
 
 const spotifyAlbum = (id) => `https://open.spotify.com/album/${id}`;
@@ -26,8 +27,9 @@ function sideHeading(album, g) {
 }
 
 // `number` overrides the per-side track number (the shelf numbers the whole release in one run).
-export function trackRow(track, songs, prefix, number = track.track_number) {
+export function trackRow(track, songs, prefix, number = track.track_number, { strip = false } = {}) {
   const song = songs.get(track.song_id);
+  const map = strip ? mapStrip(song.map) : "";
   const no = html`<span class="track__no mono">${pad2(number)}</span>`;
   if (track.is_instrumental) {
     return html`<li class="track track--instrumental">
@@ -49,7 +51,7 @@ export function trackRow(track, songs, prefix, number = track.track_number) {
     return html`<li class="track" data-state="${s.status}">
       <a class="track__row track__row--link" href="${href}">
         ${no}
-        <span class="track__body"><span class="track__title">${track.title}</span>${origin}</span>
+        <span class="track__body"><span class="track__title">${track.title}</span>${origin}${map}</span>
         <span class="track__state"><span class="track__mean"><span class="mono">${s.status === "open" ? "?" : initials}</span>${microBar(s.mean, s.status)}</span>${stamp(s.status)}</span>
       </a>
     </li>`;
@@ -57,7 +59,7 @@ export function trackRow(track, songs, prefix, number = track.track_number) {
   return html`<li class="track" data-state="uncharted">
     <a class="track__row track__row--link" href="${href}">
       ${no}
-      <span class="track__body"><span class="track__title">${track.title}</span>${origin}</span>
+      <span class="track__body"><span class="track__title">${track.title}</span>${origin}${map}</span>
       <span class="track__state"><span class="track__uncharted">Uncharted</span></span>
     </a>
   </li>`;
@@ -111,7 +113,7 @@ export function albumPage(album, { albums, songs }, prefix, cover) {
       ${groups.map(
         (g) => html`<section class="side">
         <h3 class="side__head"><span class="side__name">${sideHeading(album, g)}</span><span class="side__count mono">· ${g.tracks.length} ${g.tracks.length === 1 ? "track" : "tracks"}</span>${album.side_notes?.[g.side] ? html`<span class="side__note">${album.side_notes[g.side]}</span>` : ""}</h3>
-        <ol class="tracks surface-card">${g.tracks.map((tr) => trackRow(tr, songs, prefix))}</ol>
+        <ol class="tracks surface-card">${g.tracks.map((tr) => trackRow(tr, songs, prefix, tr.track_number, { strip: true }))}</ol>
       </section>`,
       )}
     </div>

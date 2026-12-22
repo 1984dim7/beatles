@@ -3,6 +3,7 @@ import { html, safeUrl } from "../lib/html.mjs";
 import { MEMBER_INITIAL, MEMBER_NAME, MEMBERS, adjacentTracks, clock, creditLabel, evidenceLabel, issueUrl, positionLabel, longDate, ranked, sectionTime, sentenceCase } from "../lib/data.mjs";
 import { band, stamp } from "./bands.mjs";
 import { breadcrumb } from "./layout.mjs";
+import { songMap } from "./voice-map.mjs";
 
 const MIX_LABEL = {
   "stereo-original": "Original stereo",
@@ -141,10 +142,10 @@ function sectionBlock(song, section, index) {
 }
 
 function uncharted(song) {
+  const credit = creditLabel(song.home?.track.credited_lead);
   return html`<section class="uncharted surface-card" aria-labelledby="uncharted-h">
   <h2 class="uncharted__title" id="uncharted-h">No one has charted this song yet</h2>
-  <p class="uncharted__body">Every estimate starts from a uniform prior (25% each) per section and part. One piece of evidence — a document, session record, careful listening, or model output — is enough to get it moving.</p>
-  ${band({ john: 0.25, paul: 0.25, george: 0.25, ringo: 0.25 }, "open")}
+  <p class="uncharted__body">${credit ? `The usual credit is ${credit}. ` : ""}Nobody has cited a source for the individual parts yet. One book page, session record or careful listening note is enough to start.</p>
   <p class="uncharted__cta"><a class="btn btn--submit" href="${safeUrl(issueUrl({ song }))}" rel="noopener noreferrer">Submit evidence</a></p>
 </section>`;
 }
@@ -278,6 +279,8 @@ export function dossier(song, prefix) {
     </div>
     ${charted && splitNotes(d.notes).story ? html`<p class="dossier__notes">${splitNotes(d.notes).story}</p>` : ""}
   </header>
+
+  ${songMap(song)}
 
   <div class="dossier__body">
   ${charted ? minimap(song) : ""}

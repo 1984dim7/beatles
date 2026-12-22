@@ -1,6 +1,7 @@
 // data/ を読み、テンプレートが使う形に組み直す。
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
+import { loadVoicemap } from "./voicemap.mjs";
 
 export const MEMBERS = ["john", "paul", "george", "ringo"];
 export const MEMBER_NAME = { john: "John", paul: "Paul", george: "George", ringo: "Ringo" };
@@ -47,6 +48,8 @@ export function loadCatalogue(root, { withExample = false } = {}) {
     s.data = readJson(join(root, "data/songs", `${id}.json`));
     s.summary = summarize(s.data);
   }
+  const maps = loadVoicemap(root);
+  for (const s of songs.values()) s.map = maps.get(s.id) ?? null;
   let example = null;
   if (withExample && existsSync(join(root, "examples/song.example.json"))) {
     const data = readJson(join(root, "examples/song.example.json"));
@@ -57,6 +60,7 @@ export function loadCatalogue(root, { withExample = false } = {}) {
     tracks: albums.reduce((n, a) => n + a.tracks.length, 0),
     songs: [...songs.values()].filter((s) => !s.home.track.is_instrumental).length,
     charted: [...songs.values()].filter((s) => s.data).length,
+    measured: maps.size,
     disputedParts: [...songs.values()].reduce((n, s) => n + (s.summary?.disputedParts ?? 0), 0),
   };
   return { albums, songs, stats, example };
