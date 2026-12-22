@@ -20,6 +20,19 @@
           "role": "lead",
           "probabilities": { "john": 0.951, "paul": 0.029, "george": 0.01, "ringo": 0.01 },
           "status": "disputed",
+          "question": "One singer recorded twice, or two singers?",
+          "accounts": [
+            {
+              "label": "John, double-tracked",
+              "members": ["john"],
+              "evidence": ["pollack-john", "wikipedia-john"]
+            },
+            {
+              "label": "John and Paul",
+              "members": ["john", "paul"],
+              "evidence": ["beatlesebooks-john-paul"]
+            }
+          ],
           "evidence": [
             {
               "id": "pollack-john",

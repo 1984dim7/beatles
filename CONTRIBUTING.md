@@ -27,7 +27,7 @@
 - セクションには `id`（例: `bridge-1`）、パートにも `id` を付けます。直リンク `#sec-bridge-1` と Issue の突合に使います。一度公開した `id` は変えないでください。
 - ユニゾンや候補の絞り込みは `"supports": ["john", "paul"]`、1パートを2人で歌っている場合は `"vocal_mode": "multi-singer-unison"`、分離しきれていない成分は `"vocal_mode": "unresolved"` で表します。
 - 確率を動かす PR には、どの根拠でどう動かしたかを説明に書いてください。
-- 他の人が出した根拠は消さないでください。反対の根拠を足し、必要なら `disputed` にします。
+- 他の人が出した根拠は消さないでください。反対の根拠を足し、必要なら `disputed` にします。`disputed` には `question`（問い）と `accounts`（対立する説と、それぞれの根拠の id）も書きます。
 
 ## やらないこと
 
@@ -64,7 +64,7 @@ Rules (mostly enforced by `npm run check`):
 - Sections and parts carry stable `id`s (e.g. `bridge-1`). They are used for deep links and for merging evidence; never rename a published id.
 - Use `"supports": ["john", "paul"]` for unison or a narrowed-down pair, `"vocal_mode": "multi-singer-unison"` when two people share one part, and `"vocal_mode": "unresolved"` for components the separation could not split.
 - Explain in the PR which evidence moved which probability, and why.
-- Never delete someone else's evidence. Add counter-evidence and mark the part `disputed` if needed.
+- Never delete someone else's evidence. Add counter-evidence and mark the part `disputed` if needed. A `disputed` part also needs a `question` and `accounts` (each side, with the ids of its evidence).
 
 ### Please don't
 

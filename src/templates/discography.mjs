@@ -1,7 +1,7 @@
 // Home page: compact hero, Charted & Under Review showcase, and full discography grid.
 import { html, safeUrl } from "../lib/html.mjs";
 import { ERAS, MEMBERS, MEMBER_INITIAL, MEMBER_NAME, REPO, albumYear, eraOf, evidenceLabel, percent, catalogueShort, positionLabel, pad2 } from "../lib/data.mjs";
-import { microBar, stamp } from "./bands.mjs";
+import { accountChips, microBar, stamp } from "./bands.mjs";
 import { legend } from "./layout.mjs";
 import { trackRow } from "./album-page.mjs";
 import { careerBand } from "./voice-map.mjs";
@@ -45,9 +45,9 @@ function chartedCard(song, prefix) {
       ${stamp(part.status)}
     </div>
     <h3 class="charted-card__title">${song.title}</h3>
-    <p class="charted-card__focus">${where}</p>
-    <div class="charted-card__band">${microBar(part.probabilities, part.status)}</div>
-    <div class="charted-card__values mono">${MEMBERS.map(m => html`<span><b aria-hidden="true">${MEMBER_INITIAL[m]}</b><span class="vh">${MEMBER_NAME[m]}</span> ${percent(part.probabilities[m])}</span>`)}</div>
+    <p class="charted-card__focus">${part.question ?? where}</p>
+    ${part.accounts ? html`<ul class="charted-card__accounts">${part.accounts.map((a) => html`<li>${accountChips(a)}<span>${a.label}</span></li>`)}</ul>` : html`<div class="charted-card__band">${microBar(part.probabilities, part.status)}</div>
+    <div class="charted-card__values mono">${MEMBERS.map(m => html`<span><b aria-hidden="true">${MEMBER_INITIAL[m]}</b><span class="vh">${MEMBER_NAME[m]}</span> ${percent(part.probabilities[m])}</span>`)}</div>`}
     <div class="charted-card__foot">${evidenceLabel(part.evidence?.length ?? 0)}<span aria-hidden="true">→</span></div>
   </a>
 </article>`;

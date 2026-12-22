@@ -23,6 +23,19 @@
           "role": "quoted refrain",
           "probabilities": { "john": 0.279, "paul": 0.515, "george": 0.103, "ringo": 0.103 },
           "status": "disputed",
+          "question": "Who sings the quoted refrain in the fade-out?",
+          "accounts": [
+            {
+              "label": "Paul",
+              "members": ["paul"],
+              "evidence": ["wgo-paul"]
+            },
+            {
+              "label": "John",
+              "members": ["john"],
+              "evidence": ["rmb-john"]
+            }
+          ],
           "evidence": [
             {
               "id": "wgo-paul",

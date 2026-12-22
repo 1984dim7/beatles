@@ -1,7 +1,7 @@
 // Song analysis page: vocal attribution first, cited evidence, and recording/provenance metadata below.
 import { html, safeUrl } from "../lib/html.mjs";
 import { MEMBER_INITIAL, MEMBER_NAME, MEMBERS, adjacentTracks, clock, creditLabel, evidenceLabel, issueUrl, positionLabel, longDate, ranked, sectionTime, sentenceCase } from "../lib/data.mjs";
-import { band, stamp } from "./bands.mjs";
+import { accountChips, band, stamp } from "./bands.mjs";
 import { breadcrumb } from "./layout.mjs";
 import { songMap } from "./voice-map.mjs";
 
@@ -33,10 +33,11 @@ const TIER_LABEL = {
 const STATUS_WORD = { open: "no evidence yet", leaning: "leaning", consensus: "consensus", disputed: "disputed" };
 
 // The survey boilerplate ("Compiled from…", "Times are approximate…") is method, not story:
-// it goes to Recording & Provenance so the notes under the title stay about the song.
-const METHOD_SENTENCE = /^(Compiled from |Times are approximate)/;
+// "Compiled on…" and the like included; an initial ("Alan W. Pollack") does not end a sentence.
+// It goes to Recording & Provenance so the notes under the title stay about the song.
+const METHOD_SENTENCE = /^(Compiled (from|on) |Times are approximate|Section times have not been measured|Pollack works by ear)/;
 function splitNotes(notes) {
-  const sentences = (notes ?? "").split(/(?<=\.)\s+(?=[A-Z])/).filter(Boolean);
+  const sentences = (notes ?? "").split(/(?<=[^A-Z]\.)\s+(?=[A-Z])/).filter(Boolean);
   return {
     story: sentences.filter((x) => !METHOD_SENTENCE.test(x)).join(" "),
     method: sentences.filter((x) => METHOD_SENTENCE.test(x)).join(" "),
@@ -67,6 +68,10 @@ function minimap(song) {
 // evidence a dashed blank, so the state reads without colour.
 function partsLeads(section) {
   return html`<span class="minimap__leads">${section.parts.map((p) => {
+    if (p.accounts) {
+      const said = `${sentenceCase(p.role)}: ${p.accounts.map((a) => a.label).join(", or ")}, disputed`;
+      return html`<span class="minimap__part minimap__part--disputed">${p.accounts.map((a, i) => html`${i ? html`<span class="minimap__vs" aria-hidden="true">/</span>` : ""}${accountChips(a)}`)}<span class="vh">${said}</span></span>`;
+    }
     // A near tie (two singers on one line, or a split verdict) shows both.
     const [a, b] = ranked(p.probabilities);
     const leads = p.probabilities[b] >= 0.8 * p.probabilities[a] ? [a, b] : [a];
@@ -77,15 +82,54 @@ function partsLeads(section) {
   })}</span>`;
 }
 
-const supportsLabel = (s) => (Array.isArray(s) ? s.map((m) => MEMBER_NAME[m]).join(" + ") : MEMBER_NAME[s]);
+const supportsLabel = (s, either) => (Array.isArray(s) ? s.map((m) => MEMBER_NAME[m]).join(either ? " or " : " + ") : MEMBER_NAME[s]);
 
-function evidenceCard(ev) {
+const TIER_COUNT = {
+  primary: ["primary source", "primary sources"],
+  reference: ["reference work", "reference works"],
+  secondary: ["secondary source", "secondary sources"],
+  community: ["community source", "community sources"],
+};
+
+// The competing accounts of a disputed part, side by side. A per-singer percentage cannot show
+// "one voice doubled, or two people", so it is folded away underneath.
+function accountsView(part) {
+  const byId = new Map(part.evidence.map((e) => [e.id, e]));
+  const sides = part.accounts.map((a) => {
+    const evidence = a.evidence.map((id) => byId.get(id));
+    const tiers = Object.keys(TIER_COUNT)
+      .map((t) => [t, new Set(evidence.filter((e) => e.tier === t).map((e) => e.source)).size])
+      .filter(([, n]) => n);
+    return { ...a, sources: new Set(evidence.map((e) => e.source)), tiers };
+  });
+  const seen = new Map();
+  for (const side of sides) for (const s of side.sources) seen.set(s, (seen.get(s) ?? 0) + 1);
+  const both = [...seen.values()].filter((n) => n > 1).length;
+  const neutral = part.evidence.filter((e) => !part.accounts.some((a) => a.evidence.includes(e.id))).length;
+  const notes = [
+    both ? `${both === 1 ? "One source is" : `${both} sources are`} cited on more than one side.` : "",
+    neutral ? `${neutral === 1 ? "One further source names" : `${neutral} further sources name`} no singer.` : "",
+  ].filter(Boolean).join(" ");
+  return html`<div class="accounts">
+    <p class="accounts__question">${part.question}</p>
+    <ul class="accounts__list">${sides.map((a) => html`<li class="account">
+      ${accountChips(a)}
+      <strong class="account__label">${a.label}</strong>
+      <span class="account__tiers">${a.tiers.map(([t, n]) => `${n} ${TIER_COUNT[t][n === 1 ? 0 : 1]}`).join(", ")}</span>
+    </li>`)}</ul>
+    ${notes ? html`<p class="accounts__note">${notes}</p>` : ""}
+    <details class="accounts__fold"><summary>Estimate per singer, from the same evidence</summary>${band(part.probabilities, part.status)}</details>
+  </div>`;
+}
+
+function evidenceCard(ev, part) {
+  const either = part.accounts?.some((a) => a.mode === "either" && a.evidence.includes(ev.id));
   const sourceText = ev.source ?? (ev.source_url ? new URL(ev.source_url).hostname : null);
   return html`<li class="ev ev--${ev.kind}">
   <p class="ev__head">
     <span class="ev__kind">${KIND_LABEL[ev.kind] ?? ev.kind}</span>
     ${ev.tier ? html`<span class="ev__tier">${TIER_LABEL[ev.tier]}</span>` : ""}
-    ${ev.supports ? html`<span class="ev__supports">→ ${supportsLabel(ev.supports)}</span>` : ""}
+    ${ev.supports ? html`<span class="ev__supports">→ ${supportsLabel(ev.supports, either)}</span>` : ""}
     ${ev.weight != null ? html`<span class="ev__weight mono">Weight ${ev.weight}</span>` : ""}
     ${ev.created_at ? html`<span class="ev__date mono">${ev.created_at}</span>` : ""}
   </p>
@@ -117,10 +161,10 @@ function partBlock(song, section, part, sid, index) {
     </p>
     ${stamp(part.status)}
   </header>
-  ${band(part.probabilities, part.status)}
+  ${part.accounts ? accountsView(part) : band(part.probabilities, part.status)}
   ${part.evidence?.length ? html`<h4 class="evidence-title mono">Evidence (${part.evidence.length})</h4>` : ""}
   ${part.evidence?.length
-    ? html`<ol class="evidence">${part.evidence.map(evidenceCard)}</ol>`
+    ? html`<ol class="evidence">${part.evidence.map((ev) => evidenceCard(ev, part))}</ol>`
     : html`<p class="part__empty">No evidence yet</p>`}
   <footer class="part__foot">
     <a class="part__add" href="${safeUrl(issueUrl({ song: song.data, section, part }))}" rel="noopener noreferrer" aria-label="Submit evidence for ${name}">Submit evidence for this part</a>

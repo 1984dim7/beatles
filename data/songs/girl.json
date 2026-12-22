@@ -24,6 +24,19 @@
           "vocal_mode": "multi-singer-unison",
           "probabilities": { "john": 0.042, "paul": 0.708, "george": 0.236, "ringo": 0.014 },
           "status": "disputed",
+          "question": "Who sings the backing with Paul in the bridge?",
+          "accounts": [
+            {
+              "label": "Paul and George",
+              "members": ["paul", "george"],
+              "evidence": ["macdonald-paul-george", "bb-personnel-paul-george"]
+            },
+            {
+              "label": "John and Paul",
+              "members": ["john", "paul"],
+              "evidence": ["bb-text-john-paul"]
+            }
+          ],
           "evidence": [
             {
               "id": "macdonald-paul-george",

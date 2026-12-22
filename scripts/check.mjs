@@ -272,6 +272,16 @@ function checkSong(path, song, { inCatalogue }) {
         if (part.status === "consensus" && top < CONSENSUS_MIN - 1e-9) fail(`${pw}: consensus なのに上位${singers}人の確率が ${top.toFixed(3)}（${CONSENSUS_MIN} 以上が必要）`);
         if (part.status === "disputed" && part.evidence.length < 2) fail(`${pw}: disputed には対立する根拠が2件以上必要`);
       }
+      if (part.status === "disputed" && !(part.question && part.accounts)) fail(`${pw}: disputed には question と accounts（対立する説）が必要`);
+      if (part.accounts && part.status !== "disputed") fail(`${pw}: accounts は disputed のパートだけ`);
+      const evidenceById = new Map((part.evidence ?? []).map((e) => [e.id, e]));
+      for (const acc of part.accounts ?? []) {
+        for (const id of acc.evidence) if (!evidenceById.has(id)) fail(`${pw}: 説 "${acc.label}" の根拠 "${id}" が evidence に無い`);
+      }
+      const cited = new Set((part.accounts ?? []).flatMap((a) => a.evidence));
+      if (part.accounts) for (const e of part.evidence ?? []) {
+        if (e.supports && !cited.has(e.id)) fail(`${pw}: 根拠 "${e.id}" がどの説にも入っていない`);
+      }
       for (const ev of part.evidence ?? []) {
         if (ev.scores) {
           const s = Object.values(ev.scores).reduce((a, b) => a + b, 0);

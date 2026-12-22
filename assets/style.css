@@ -588,6 +588,25 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .vmap__read { margin: 0.5rem 0 0; font-size: 0.875rem; min-height: 1.5em; }
 .vmap__note { margin: 0.6rem 0 0; max-width: 46rem; font-size: 0.8125rem; line-height: 1.55; color: var(--ink-muted); }
 
+/* ── Competing accounts of a disputed part ── */
+.chips { display: inline-flex; align-items: center; gap: 2px; flex: none; }
+.chips__or { padding: 0 0.2rem; font-size: 0.75rem; color: var(--ink-secondary); }
+.chip--blank { color: var(--ink-primary); }
+.accounts { padding-top: 1rem; }
+.accounts__question { margin: 0 0 0.9rem; font-size: 1.1rem; font-weight: 600; line-height: 1.4; text-wrap: balance; }
+.accounts__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1px; margin: 0; padding: 0; list-style: none; background: var(--rule-strong); border: 1px solid var(--rule-strong); }
+.account { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; padding: 1rem 1.1rem 1.05rem; background: var(--bg-card); }
+.account .chip { width: 1.75rem; height: 1.75rem; font-size: 0.875rem; }
+.account__label { margin-top: 0.45rem; font-size: 1.1rem; font-weight: 600; line-height: 1.3; }
+.account__tiers, .accounts__note { font-size: 0.875rem; color: var(--ink-secondary); }
+.accounts__note { margin: 0.7rem 0 0; }
+.accounts__fold { margin-top: 0.9rem; }
+.accounts__fold summary { width: fit-content; padding: 0.3rem 0; font-size: 0.875rem; color: var(--ink-secondary); cursor: pointer; }
+.accounts__fold summary:hover { color: var(--ink-primary); }
+.minimap__vs { align-self: center; padding: 0 0.15rem; font-size: 0.75rem; }
+.charted-card__accounts { display: grid; gap: 0.4rem; margin: auto 0 0; padding: 0; list-style: none; font-size: 0.9rem; }
+.charted-card__accounts li { display: flex; align-items: center; gap: 0.6rem; }
+
 .strip { width: 100%; height: 12px; margin-top: 0.4rem; }
 
 @media (max-width: 640px) {

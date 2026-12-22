@@ -74,6 +74,19 @@
           "role": "falsetto",
           "probabilities": { "john": 0.833, "paul": 0.081, "george": 0.043, "ringo": 0.043 },
           "status": "disputed",
+          "question": "Is the falsetto John alone, or John with Paul?",
+          "accounts": [
+            {
+              "label": "John alone",
+              "members": ["john"],
+              "evidence": ["macdonald-john", "listeners-john-paul"]
+            },
+            {
+              "label": "John and Paul",
+              "members": ["john", "paul"],
+              "evidence": ["listeners-john-paul"]
+            }
+          ],
           "evidence": [
             {
               "id": "macdonald-john",

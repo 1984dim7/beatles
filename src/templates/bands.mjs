@@ -11,6 +11,12 @@ const STATUS_LABEL = {
   disputed: "Disputed",
 };
 
+// "J + P", or "J or P" when an account leaves it between two singers.
+export function accountChips(account) {
+  if (!account.members) return html`<span class="chip chip--blank" aria-hidden="true">+</span>`;
+  return html`<span class="chips" aria-hidden="true">${account.members.map((m, i) => html`${i && account.mode === "either" ? html`<span class="chips__or">or</span>` : ""}<span class="chip chip--${m}">${MEMBER_INITIAL[m]}</span>`)}</span>`;
+}
+
 const fmt = (n) => `${Number(n.toFixed(3))}%`;
 
 function segments(p) {

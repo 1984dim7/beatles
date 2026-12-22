@@ -23,6 +23,24 @@
           "role": "lead vocalise",
           "probabilities": { "john": 0.087, "paul": 0.903, "george": 0.005, "ringo": 0.005 },
           "status": "disputed",
+          "question": "Who sings the wordless vocal after the bridge?",
+          "accounts": [
+            {
+              "label": "John",
+              "members": ["john"],
+              "evidence": ["emerick-john"]
+            },
+            {
+              "label": "Paul",
+              "members": ["paul"],
+              "evidence": ["okell-paul", "winn-ryan-kehew-paul"]
+            },
+            {
+              "label": "All four",
+              "members": ["john", "paul", "george", "ringo"],
+              "evidence": ["paul-all-sang"]
+            }
+          ],
           "evidence": [
             {
               "id": "emerick-john",

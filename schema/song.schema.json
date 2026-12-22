@@ -130,9 +130,40 @@
           "enum": ["open", "leaning", "consensus", "disputed"],
           "description": "open=未検証 / leaning=傾いている / consensus=根拠が揃っている / disputed=根拠同士が矛盾"
         },
+        "question": { "type": "string", "minLength": 1, "maxLength": 120, "description": "論争の問い（disputed で必須）/ The question in dispute" },
+        "accounts": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": { "$ref": "#/definitions/account" },
+          "description": "対立する説（disputed で必須）。確率には影響しない / The competing accounts; never moves a probability"
+        },
         "evidence": {
           "type": "array",
           "items": { "$ref": "#/definitions/evidence" }
+        }
+      }
+    },
+    "account": {
+      "type": "object",
+      "required": ["label", "evidence"],
+      "additionalProperties": false,
+      "properties": {
+        "label": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "members": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/definitions/member" },
+          "description": "この説で歌っているメンバー。4人以外だけなら省く"
+        },
+        "mode": { "enum": ["together", "either"], "description": "together（省略時）= 全員 / either = そのうちの誰か" },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/definitions/slug" },
+          "description": "この説を支える evidence の id"
         }
       }
     },

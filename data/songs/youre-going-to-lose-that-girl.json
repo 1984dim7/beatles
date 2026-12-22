@@ -39,6 +39,19 @@
           "role": "backing vocals",
           "probabilities": { "john": 0.188, "paul": 0.563, "george": 0.187, "ringo": 0.062 },
           "status": "disputed",
+          "question": "Who sings the backing with Paul?",
+          "accounts": [
+            {
+              "label": "John and Paul",
+              "members": ["john", "paul"],
+              "evidence": ["pollack-arrangement"]
+            },
+            {
+              "label": "Paul and George",
+              "members": ["paul", "george"],
+              "evidence": ["pollack-film"]
+            }
+          ],
           "evidence": [
             {
               "id": "pollack-arrangement",
