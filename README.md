@@ -32,6 +32,7 @@ Which Beatle sings which part? This is an open, data-driven attempt to answer th
 | `scripts/build.mjs` | 静的サイトを `dist/` に書き出す（曲ごとの OGP 画像も） |
 | `src/` | ビルド用のテンプレート |
 | `assets/` | CSS・クライアント JS・フォント（Archivo、[OFL](assets/fonts/OFL.txt)）・ファビコン |
+| `scripts/fonts/` | 共有画像用に書き出した Archivo（[OFL](assets/fonts/OFL.txt)） |
 | `worker/` | 投票とメモを受ける Cloudflare Worker（[説明](worker/README.md)）。`data/questions.json` を変えたら `node worker/sync-questions.mjs` のあとに再デプロイする |
 | `METHODOLOGY.md` | 確率の出し方 |
 | `CONTRIBUTING.md` | 参加のしかた |

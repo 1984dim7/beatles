@@ -13,7 +13,7 @@ import { protectTitles } from "../src/lib/names.mjs";
 import { questionsPage } from "../src/templates/questions.mjs";
 import { methodPage, findingPage, findingsPage } from "../src/templates/research.mjs";
 import { page, hash, stylesheet } from "../src/templates/layout.mjs";
-import { discography } from "../src/templates/discography.mjs";
+import { home, songsPage } from "../src/templates/discography.mjs";
 import { albumPage } from "../src/templates/album-page.mjs";
 import { dossier } from "../src/templates/song-dossier.mjs";
 import { songCard, albumCard, siteCard } from "../src/templates/og-card.mjs";
@@ -137,6 +137,7 @@ for (const song of cat.songs.values()) {
 
 const siteDescription = "Which Beatle sings which part? Follow each vocal line, compare the published accounts and hear the recording.";
 const sections = [
+  ["songs/", "Songs", songsPage(cat,"../",covers), "Every Beatles album track by track, with the lead credits and who sings when."],
   ["method/", "How we know", methodPage(cat), siteDescription],
   ["questions/", "Open questions", questionsPage(cat,"../"), "Compare the evidence for disputed vocal parts and add your own reading."],
   ["findings/", "Findings", findingsPage(cat), "What we heard while mapping the Beatles’ vocal harmonies."],
@@ -156,7 +157,7 @@ write(
     title: "Who’s That Beatle? — Beatles Vocal Attribution | dim7.jp",
     description: siteDescription,
     ogImage: "og/site.png",
-    body: discography(cat, "./", covers),
+    body: home(cat, "./", covers),
     bodyClass: "page-home",
     home: true,
   }),
@@ -215,7 +216,7 @@ write(
     description: siteDescription,
     ogImage: "og/site.png",
     noindex: true,
-    body: html`<main id="main"><h1>Page not found</h1><a class="button" href="/beatles/#discography">Browse songs</a></main>`,
+    body: html`<main id="main"><h1>Page not found</h1><a class="button" href="/beatles/songs/">Browse songs</a></main>`,
     bodyClass: "page-404",
   }),
 );
@@ -242,37 +243,14 @@ write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
 let ogCount = 0;
 if (!NO_OG) {
   const { Resvg } = await import("@resvg/resvg-js");
-  const FONT_CANDIDATES = [
-    "/System/Library/Fonts/Supplemental/Georgia.ttf",
-    "/System/Library/Fonts/Supplemental/Georgia Bold.ttf",
-    "/System/Library/Fonts/HelveticaNeue.ttc",
-    "/System/Library/Fonts/Menlo.ttc",
-    "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf",
-    "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf",
-    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-    "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
-    "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf",
-    "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf",
-    "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
-    "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
-    "/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf",
-  ];
-  const fontFiles = FONT_CANDIDATES.filter((f) => existsSync(f));
-  const font = fontFiles.length
-    ? { fontFiles, loadSystemFonts: false, defaultFontFamily: fontFiles.some((f) => f.includes("HelveticaNeue")) ? "Helvetica Neue" : "Liberation Sans" }
-    : { loadSystemFonts: true, defaultFontFamily: "sans-serif" };
+  const font = { fontFiles: ["display","text"].map((n) => join(root, `scripts/fonts/archivo-card-${n}.ttf`)), loadSystemFonts: false, defaultFontFamily: "Archivo Card Text" };
   const render = (svg) => new Resvg(svg, { fitTo: { mode: "width", value: 1200 }, font }).render().asPng();
   const png = (rel, svg) => {
     write(rel, render(svg));
     ogCount++;
   };
-  png("og/site.png", siteCard(cat.stats));
-  for (const album of cat.albums) {
-    png(
-      `og/albums/${album.id}.png`,
-      albumCard(album, album.tracks.filter((tr) => !tr.is_instrumental && cat.songs.get(tr.song_id).summary).length),
-    );
-  }
+  png("og/site.png", siteCard(cat.albums));
+  for (const album of cat.albums) png(`og/albums/${album.id}.png`, albumCard(album));
   for (const song of songPages) png(`og/${song.id}.png`, songCard(song));
 }
 

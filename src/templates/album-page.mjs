@@ -1,6 +1,6 @@
 import { html, safeUrl } from "../lib/html.mjs";
 import { MEMBER_NAME, MEMBERS, adjacentAlbums, albumYear, catalogueShort, clock, longDate, pad2, percent } from "../lib/data.mjs";
-import { key, strip, initial } from "./voice-map.mjs";
+import { key, strip, initial, leadCredits } from "./voice-map.mjs";
 
 export function sleeve(album,cover,eager=false) {
   const {musicbrainz_release_group_id:mbid,spotify_album_id:spotify}=album.external_ids;
@@ -12,7 +12,7 @@ export function sleeve(album,cover,eager=false) {
 }
 
 export function trackKey() {
-  return html`<div class="keys">Credited lead ${MEMBERS.map(key)}</div>`;
+  return html`<div class="keys">${MEMBERS.map(key)}</div>`;
 }
 
 function row(track,songs,prefix) {
@@ -39,7 +39,7 @@ export function tracks(album,songs,prefix) {
 function totals(album,songs,threshold) {
   const tracks=album.tracks.map(t=>songs.get(t.song_id).stats).filter(s=>s?.seconds);
   if (!tracks.length) {
-    const leads = MEMBERS.map(m=>[m,album.tracks.filter(t=>t.credited_lead?.lead.includes(m)).length]).filter(([,n])=>n);
+    const leads = leadCredits(album);
     return leads.length ? html`<section class="block grid facts"><div><h2>Lead credits</h2><p>Includes shared leads.</p></div>
       <table><tbody>${leads.map(([m,n])=>html`<tr><th>${key(m)}</th><td>${n} ${n===1?"track":"tracks"}</td></tr>`)}</tbody></table></section>` : "";
   }
