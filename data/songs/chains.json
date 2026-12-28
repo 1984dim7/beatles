@@ -1,0 +1,208 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "chains",
+  "title": "Chains",
+  "album": "Please Please Me",
+  "album_id": "please-please-me",
+  "disc": 1,
+  "side": "A",
+  "track_number": 4,
+  "year": 1963,
+  "notes": "Compiled on 28 December 2026. Measured times were read from our line map of a CD copy of the 1987–88 release (mono); other masters may differ slightly. Our map shows George alone in two passages; elsewhere there are three voices with George lowest. The sources name the backing singers but not who takes which line. Pollack’s essay on this track was opened and does not assign the voices.",
+  "sections": [
+    {
+      "id": "verses",
+      "name": "Verses with three voices",
+      "time_basis": "measured",
+      "start": 7.7,
+      "end": 49.7,
+      "source_mix": "mono-original",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "probabilities": { "john": 0.125, "paul": 0.125, "george": 0.625, "ringo": 0.125 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "bb-george",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible says George sang the lead.",
+              "supports": "george",
+              "source": "The Beatles Bible, song page",
+              "source_url": "https://www.beatlesbible.com/songs/chains/"
+            }
+          ]
+        },
+        {
+          "id": "backing",
+          "role": "backing harmonies",
+          "probabilities": { "john": 0.375, "paul": 0.375, "george": 0.125, "ringo": 0.125 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "bb-john-paul",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible says John and Paul sang the backing harmonies. It does not say who is higher.",
+              "supports": ["john", "paul"],
+              "source": "The Beatles Bible, song page",
+              "source_url": "https://www.beatlesbible.com/songs/chains/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bridge-1",
+      "name": "First solo passage",
+      "time_basis": "measured",
+      "start": 52.2,
+      "end": 66.2,
+      "source_mix": "mono-original",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "probabilities": { "john": 0.125, "paul": 0.125, "george": 0.625, "ringo": 0.125 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "bb-george",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible says George sang the lead.",
+              "supports": "george",
+              "source": "The Beatles Bible, song page",
+              "source_url": "https://www.beatlesbible.com/songs/chains/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verses-2",
+      "name": "Later verses with three voices",
+      "time_basis": "measured",
+      "start": 66.8,
+      "end": 86.9,
+      "source_mix": "mono-original",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "probabilities": { "john": 0.125, "paul": 0.125, "george": 0.625, "ringo": 0.125 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "bb-george",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible says George sang the lead.",
+              "supports": "george",
+              "source": "The Beatles Bible, song page",
+              "source_url": "https://www.beatlesbible.com/songs/chains/"
+            }
+          ]
+        },
+        {
+          "id": "backing",
+          "role": "backing harmonies",
+          "probabilities": { "john": 0.375, "paul": 0.375, "george": 0.125, "ringo": 0.125 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "bb-john-paul",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible says John and Paul sang the backing harmonies. It does not say who is higher.",
+              "supports": ["john", "paul"],
+              "source": "The Beatles Bible, song page",
+              "source_url": "https://www.beatlesbible.com/songs/chains/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bridge-2",
+      "name": "Second solo passage",
+      "time_basis": "measured",
+      "start": 89.5,
+      "end": 103.4,
+      "source_mix": "mono-original",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "probabilities": { "john": 0.125, "paul": 0.125, "george": 0.625, "ringo": 0.125 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "bb-george",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible says George sang the lead.",
+              "supports": "george",
+              "source": "The Beatles Bible, song page",
+              "source_url": "https://www.beatlesbible.com/songs/chains/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "final",
+      "name": "Final verses",
+      "time_basis": "measured",
+      "start": 103.8,
+      "end": 141.8,
+      "source_mix": "mono-original",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "probabilities": { "john": 0.125, "paul": 0.125, "george": 0.625, "ringo": 0.125 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "bb-george",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible says George sang the lead.",
+              "supports": "george",
+              "source": "The Beatles Bible, song page",
+              "source_url": "https://www.beatlesbible.com/songs/chains/"
+            }
+          ]
+        },
+        {
+          "id": "backing",
+          "role": "backing harmonies",
+          "probabilities": { "john": 0.375, "paul": 0.375, "george": 0.125, "ringo": 0.125 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "bb-john-paul",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible says John and Paul sang the backing harmonies. It does not say who is higher.",
+              "supports": ["john", "paul"],
+              "source": "The Beatles Bible, song page",
+              "source_url": "https://www.beatlesbible.com/songs/chains/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

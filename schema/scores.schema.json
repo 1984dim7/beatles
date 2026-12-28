@@ -1,0 +1,365 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Vocal score or score index",
+  "oneOf": [
+    {
+      "$ref": "#/definitions/score"
+    },
+    {
+      "$ref": "#/definitions/index"
+    }
+  ],
+  "definitions": {
+    "partial": {
+      "description": "Time spans of added pitch traces in seconds. An existing lead may extend beyond them.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "$ref": "#/definitions/seconds"
+        }
+      }
+    },
+    "singer": {
+      "enum": [
+        "john",
+        "paul",
+        "george",
+        "ringo",
+        "unison",
+        "unknown"
+      ]
+    },
+    "seconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "coverage": {
+      "description": "Fraction of sung time with at least one locked pitch line.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "s",
+        "c",
+        "t",
+        "p"
+      ],
+      "properties": {
+        "s": {
+          "$ref": "#/definitions/singer"
+        },
+        "c": {
+          "enum": [
+            0,
+            1
+          ],
+          "description": "1 for an ear-checked contour. Identity can still be unknown."
+        },
+        "t": {
+          "$ref": "#/definitions/seconds"
+        },
+        "p": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Sounding MIDI pitch times ten at 50 ms intervals.",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1270
+          }
+        },
+        "m": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 2,
+          "maxItems": 4,
+          "items": {
+            "enum": [
+              "john",
+              "paul",
+              "george",
+              "ringo"
+            ]
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "s": {
+            "const": "unison"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "m"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "m"
+          ]
+        }
+      }
+    },
+    "score": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "duration",
+        "checked",
+        "draft",
+        "step",
+        "recording",
+        "offset_cents",
+        "lines"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "partial": {
+          "$ref": "#/definitions/partial"
+        },
+        "duration": {
+          "$ref": "#/definitions/seconds"
+        },
+        "checked": {
+          "$ref": "#/definitions/coverage"
+        },
+        "draft": {
+          "type": "boolean"
+        },
+        "step": {
+          "const": 0.05
+        },
+        "recording": {
+          "type": "string",
+          "pattern": "^[^/]+, (near-mono|stereo)$",
+          "maxLength": 100
+        },
+        "offset_cents": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": -50,
+          "maximum": 50
+        },
+        "lines": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/line"
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "checked": {
+            "type": "number",
+            "exclusiveMaximum": 0.6
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "draft": {
+            "const": true
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "draft": {
+            "const": false
+          }
+        }
+      }
+    },
+    "totals": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/definitions/singer"
+      },
+      "additionalProperties": {
+        "$ref": "#/definitions/seconds"
+      }
+    },
+    "range": {
+      "description": "Held notes in MIDI after tuning correction. high_at is the first qualifying onset in seconds.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "low",
+        "high",
+        "high_at"
+      ],
+      "properties": {
+        "low": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 127
+        },
+        "high": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 127
+        },
+        "high_at": {
+          "$ref": "#/definitions/seconds"
+        }
+      }
+    },
+    "x": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "segment": {
+      "description": "Singer name, start and end in thousandths of duration, relative pitch from 0 (low) to 100 (high), then 1 for checked or 0 for unchecked.",
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "additionalItems": false,
+      "items": [
+        {
+          "$ref": "#/definitions/singer"
+        },
+        {
+          "$ref": "#/definitions/x"
+        },
+        {
+          "$ref": "#/definitions/x"
+        },
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        {
+          "enum": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "entry": {
+      "description": "Statistics count locked fragments of at least 120 ms. Unison counts as one line. Top excludes ties.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "duration",
+        "checked",
+        "draft",
+        "seconds",
+        "together",
+        "three",
+        "top",
+        "range",
+        "mini"
+      ],
+      "properties": {
+        "partial": {
+          "$ref": "#/definitions/partial"
+        },
+        "duration": {
+          "$ref": "#/definitions/seconds"
+        },
+        "checked": {
+          "$ref": "#/definitions/coverage"
+        },
+        "draft": {
+          "type": "boolean"
+        },
+        "seconds": true,
+        "together": true,
+        "three": true,
+        "top": true,
+        "range": true,
+        "mini": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 90,
+          "items": {
+            "$ref": "#/definitions/segment"
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "checked": {
+            "type": "number",
+            "exclusiveMaximum": 0.8
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "seconds": {
+            "type": "null"
+          },
+          "together": {
+            "type": "null"
+          },
+          "three": {
+            "type": "null"
+          },
+          "top": {
+            "type": "null"
+          },
+          "range": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "seconds": {
+            "$ref": "#/definitions/totals"
+          },
+          "together": {
+            "$ref": "#/definitions/seconds"
+          },
+          "three": {
+            "$ref": "#/definitions/seconds"
+          },
+          "top": {
+            "$ref": "#/definitions/totals"
+          },
+          "range": {
+            "type": "object",
+            "propertyNames": {
+              "$ref": "#/definitions/singer"
+            },
+            "additionalProperties": {
+              "$ref": "#/definitions/range"
+            }
+          }
+        }
+      }
+    },
+    "index": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z0-9-]+$"
+      },
+      "additionalProperties": {
+        "$ref": "#/definitions/entry"
+      }
+    }
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "kansas-city-hey-hey-hey-hey",
+  "title": "Kansas City / Hey-Hey-Hey-Hey!",
+  "album": "Beatles for Sale",
+  "album_id": "beatles-for-sale",
+  "disc": 1,
+  "side": "A",
+  "track_number": 7,
+  "year": 1964,
+  "notes": "Compiled on 28 December 2026. Measured times were read from our line map of a CD copy of the 1987–88 release (mono); other masters may differ slightly. Paul leads. The other two answer in the later passages; our map marks those answers as John and George together.",
+  "sections": [
+    {
+      "id": "kansas-city",
+      "name": "Kansas City, first part",
+      "time_basis": "measured",
+      "start": 7.5,
+      "end": 48.9,
+      "source_mix": "mono-original",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "probabilities": { "john": 0.012, "paul": 0.966, "george": 0.011, "ringo": 0.011 },
+          "status": "consensus",
+          "evidence": [
+            {
+              "id": "paul-disc",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "primary",
+              "summary": "Paul said at the time that he did most of the singing on this one.",
+              "supports": "paul",
+              "source": "Paul McCartney in Disc, 14 November 1964, as quoted by The Beatles Bible",
+              "source_url": "https://www.beatlesbible.com/songs/kansas-city-hey-hey-hey-hey/"
+            },
+            {
+              "id": "bb-paul",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible credits Paul with the lead vocal.",
+              "supports": "paul",
+              "source": "The Beatles Bible, song page",
+              "source_url": "https://www.beatlesbible.com/songs/kansas-city-hey-hey-hey-hey/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "answers",
+      "name": "Kansas City, with answering voices",
+      "time_basis": "measured",
+      "start": 72.2,
+      "end": 116.8,
+      "source_mix": "mono-original",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "probabilities": { "john": 0.012, "paul": 0.966, "george": 0.011, "ringo": 0.011 },
+          "status": "consensus",
+          "evidence": [
+            {
+              "id": "paul-disc",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "primary",
+              "summary": "Paul said at the time that he did most of the singing on this one.",
+              "supports": "paul",
+              "source": "Paul McCartney in Disc, 14 November 1964, as quoted by The Beatles Bible",
+              "source_url": "https://www.beatlesbible.com/songs/kansas-city-hey-hey-hey-hey/"
+            },
+            {
+              "id": "bb-paul",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible credits Paul with the lead vocal.",
+              "supports": "paul",
+              "source": "The Beatles Bible, song page",
+              "source_url": "https://www.beatlesbible.com/songs/kansas-city-hey-hey-hey-hey/"
+            }
+          ]
+        },
+        {
+          "id": "backing",
+          "role": "answering backing",
+          "vocal_mode": "multi-singer-unison",
+          "probabilities": { "john": 0.482, "paul": 0.018, "george": 0.482, "ringo": 0.018 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "paul-disc-backing",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "primary",
+              "summary": "Paul said at the time that John and George join in on the vocals. He does not say who takes which line.",
+              "supports": ["john", "george"],
+              "source": "Paul McCartney in Disc, 14 November 1964, as quoted by The Beatles Bible",
+              "source_url": "https://www.beatlesbible.com/songs/kansas-city-hey-hey-hey-hey/"
+            },
+            {
+              "id": "bb-john-george",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible lists John and George on backing vocals.",
+              "supports": ["john", "george"],
+              "source": "The Beatles Bible, song page",
+              "source_url": "https://www.beatlesbible.com/songs/kansas-city-hey-hey-hey-hey/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hey-hey",
+      "name": "Hey-Hey-Hey-Hey call and response",
+      "time_basis": "measured",
+      "start": 118,
+      "end": 147.4,
+      "source_mix": "mono-original",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "probabilities": { "john": 0.012, "paul": 0.966, "george": 0.011, "ringo": 0.011 },
+          "status": "consensus",
+          "evidence": [
+            {
+              "id": "paul-disc",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "primary",
+              "summary": "Paul said at the time that he did most of the singing on this one.",
+              "supports": "paul",
+              "source": "Paul McCartney in Disc, 14 November 1964, as quoted by The Beatles Bible",
+              "source_url": "https://www.beatlesbible.com/songs/kansas-city-hey-hey-hey-hey/"
+            },
+            {
+              "id": "bb-paul",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible credits Paul with the lead vocal.",
+              "supports": "paul",
+              "source": "The Beatles Bible, song page",
+              "source_url": "https://www.beatlesbible.com/songs/kansas-city-hey-hey-hey-hey/"
+            }
+          ]
+        },
+        {
+          "id": "backing",
+          "role": "call and response backing",
+          "probabilities": { "john": 0.482, "paul": 0.018, "george": 0.482, "ringo": 0.018 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "paul-disc-backing",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "primary",
+              "summary": "Paul said at the time that John and George join in on the vocals. He does not say who takes which line.",
+              "supports": ["john", "george"],
+              "source": "Paul McCartney in Disc, 14 November 1964, as quoted by The Beatles Bible",
+              "source_url": "https://www.beatlesbible.com/songs/kansas-city-hey-hey-hey-hey/"
+            },
+            {
+              "id": "bb-john-george",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible lists John and George on backing vocals.",
+              "supports": ["john", "george"],
+              "source": "The Beatles Bible, song page",
+              "source_url": "https://www.beatlesbible.com/songs/kansas-city-hey-hey-hey-hey/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

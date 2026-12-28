@@ -322,6 +322,93 @@ if (mapDoc && validate("voicemap", mapPath, mapDoc)) {
   }
 }
 
+// Additional data sets are optional. Validate files that are present and cross-
+// check them against the catalogue, including questions without a written dossier.
+for (const kind of ["scores", "questions", "findings", "playback"]) {
+  const file = kind+".schema.json";
+  if (existsSync(join(root,"schema",file))) validators[kind] = schema(file);
+}
+function readOptional(kind, file) {
+  const path = join(root,"data",file);
+  if (!existsSync(path)) return null;
+  if (!validators[kind]) {
+    fail(file+": missing "+kind+".schema.json");
+    return null;
+  }
+  const doc = loadJson(path);
+  if (!validate(kind,path,doc)) return null;
+  if (kind !== "scores") scanStrings(doc,file);
+  return doc;
+}
+function vocal(id, where) {
+  const home = songHome.get(id);
+  if (!home || home.track.is_instrumental) fail(where+": no vocal track "+id);
+}
+const scores = readOptional("scores","scores/index.json");
+const scoreDir = join(root,"data/scores");
+const files = existsSync(scoreDir) ? readdirSync(scoreDir).filter(f=>f.endsWith(".json") && f!=="index.json") : [];
+for (const [id,entry] of Object.entries(scores ?? {})) {
+  vocal(id,"scores/index.json");
+  if (!files.includes(id+".json")) fail("Missing score for "+id);
+  if (!Array.isArray(entry.mini) || entry.mini.some(([,a,b])=>a>=b)) fail(id+": invalid mini score interval");
+  for (const range of Object.values(entry.range ?? {})) {
+    if (range.low > range.high || range.high_at >= entry.duration) fail(id+": invalid vocal range");
+  }
+}
+for (const file of files) {
+  const doc = readOptional("scores","scores/"+file);
+  if (!doc) continue;
+  if (!doc.lines || file !== doc.id+".json") { fail(file+": incorrect score id"); continue; }
+  vocal(doc.id,file);
+  const summary = scores?.[doc.id];
+  if (scores && !summary) fail(file+": missing from score index");
+  for (const prop of ["duration","checked","draft","partial"]) {
+    if (summary && JSON.stringify(summary[prop])!==JSON.stringify(doc[prop])) fail(file+": inconsistent "+prop);
+  }
+  if (doc.lines.some((l,i)=>l.t < doc.lines[i-1]?.t || l.t+l.p.length*doc.step > doc.duration+doc.step+.001)) fail(file+": score lines out of order or out of bounds");
+  if (doc.partial?.some(([a,b])=>a>=b || b>doc.duration+.05)) fail(file+": invalid mapped interval");
+}
+const questions = readOptional("questions","questions.json");
+if (questions) {
+  if (questions.filter(q=>q.featured).length!==1) fail("questions.json: expected one featured question");
+  const ids = new Set();
+  for (const q of questions) {
+    vocal(q.song,q.id);
+    if (ids.has(q.id) || q.id!==[q.song,q.section,q.part].join("/")) fail(q.id+": duplicate or incorrect question id");
+    ids.add(q.id);
+    if (q.mark && [q.question,q.short].some(text=>text && !text.includes(q.mark))) fail(q.id+": mark is not part of the question");
+    if (q.from>=q.to || q.to-q.from>12.001) fail(q.id+": invalid question interval");
+    if (q.options.at(-1).id!=="cant-tell" || new Set(q.options.map(o=>o.id)).size!==q.options.length) fail(q.id+": check question options");
+  }
+}
+const findingsDir = join(root,"data/findings");
+for (const file of existsSync(findingsDir) ? readdirSync(findingsDir).filter(f=>f.endsWith(".json")) : []) {
+  const doc = readOptional("findings","findings/"+file);
+  if (!doc) continue;
+  if (doc.slug+".json" !== file) fail(file+": slug must match filename");
+  doc.songs.forEach(id=>vocal(id,file));
+  for (const b of doc.body) {
+    if (b.type==="score" && (!doc.songs.includes(b.song) || b.from>=b.to || b.to>scores?.[b.song]?.duration)) fail(file+": invalid excerpt for "+b.song);
+    if (b.type==="table" && b.rows.some(r=>r.length!==b.head.length)) fail(file+": wrong number of cells");
+  }
+}
+for (const [id,v] of Object.entries(readOptional("playback","playback.json") ?? {})) {
+  vocal(id,"playback.json");
+  if (Math.abs(v.delta)>=v.duration) fail(id+": invalid video offset");
+}
+
+const fonts = join(root,"assets/fonts");
+const archivo = join(fonts,"archivo.woff2");
+const licence = join(fonts,"OFL.txt");
+if (!existsSync(archivo)) fail("Missing Archivo");
+else {
+  const header = head(archivo,48);
+  if (header.length<48 || header.toString("ascii",0,4)!=="wOF2" || header.readUInt32BE(8)!==statSync(archivo).size || header.readUInt16BE(12)===0)
+    fail("Invalid Archivo WOFF2 header");
+}
+if (!existsSync(licence) || !/Archivo[\s\S]+SIL OPEN FONT LICENSE Version 1\.1[\s\S]+DISCLAIMER/i.test(readFileSync(licence,"utf8")))
+  fail("Missing Archivo OFL licence text");
+
 // ─── 6. クライアントコード ──────────────────────────────────────
 const CODE_DIRS = ["assets", "scripts", "src"];
 const CODE_EXT = new Set([".js", ".mjs", ".html", ".css", ".svg"]);

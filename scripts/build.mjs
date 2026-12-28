@@ -9,7 +9,10 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadCatalogue, albumYear, SITE } from "../src/lib/data.mjs";
 import { html } from "../src/lib/html.mjs";
-import { page } from "../src/templates/layout.mjs";
+import { protectTitles } from "../src/lib/names.mjs";
+import { questionsPage } from "../src/templates/questions.mjs";
+import { methodPage, findingPage, findingsPage } from "../src/templates/research.mjs";
+import { page, hash, stylesheet } from "../src/templates/layout.mjs";
 import { discography } from "../src/templates/discography.mjs";
 import { albumPage } from "../src/templates/album-page.mjs";
 import { dossier } from "../src/templates/song-dossier.mjs";
@@ -24,6 +27,7 @@ const NO_OG = args.has("--no-og");
 const t0 = Date.now();
 
 const cat = loadCatalogue(root, { withExample: WITH_EXAMPLE });
+protectTitles([...cat.songs.values(), ...cat.albums].map((item) => item.title));
 
 // ─── Cover layer 1: resolve Spotify oEmbed thumbnail_url at build time ───
 const COVER_HOST = /^(i\.scdn\.co|[a-z0-9-]+\.spotifycdn\.com)$/;
@@ -97,8 +101,51 @@ const { covers, note: coverNote } = await resolveCovers();
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist, { recursive: true });
 
-const siteDescription =
-  "Which Beatle sings which part? Model output, documentary sources, session records, and close listening—laid side by side and published as probabilities.";
+// Score maps are runtime assets, separate from the open-data export.
+function optional(path, fallback) {
+  const file = join(root, "data", path);
+  return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : fallback;
+}
+const summaries = optional("scores/index.json", {});
+const videos = optional("playback.json", {});
+const scoreSchema = join(root,"schema/scores.schema.json");
+if (existsSync(scoreSchema)) {
+  const schema = JSON.parse(readFileSync(scoreSchema,"utf8"));
+  cat.threshold = schema.definitions?.entry?.if?.properties?.checked?.exclusiveMaximum;
+}
+cat.questions = optional("questions.json", []);
+// Strongest first; a finding not listed here (a new one) goes on top.
+const order = ["mr-moonlight-low-voice","this-boy-bridge-three-parts","spoil-the-party-low-part","love-me-do-paul-solo","tell-me-why-middle-voice",
+  "help-shouts-and-chorus","ticket-to-ride-verse-upper","because-three-parts","little-help-two-backing-lines","lose-that-girl-backing",
+  "eight-days-a-week-one-pitch","words-of-love-shared-overtones","yellow-submarine-answering-voice","voice-model-confuses-george-with-john"];
+const notes = join(root, "data/findings");
+cat.findings = existsSync(notes) ? readdirSync(notes).filter(f=>f.endsWith(".json"))
+  .map(f=>optional("findings/"+f)).sort((a,b)=>order.indexOf(a.slug)-order.indexOf(b.slug) || b.date.localeCompare(a.date)) : [];
+for (const song of cat.songs.values()) {
+  song.questions = cat.questions.filter(q=>q.song===song.id);
+  song.findings = cat.findings.filter(f=>f.songs.includes(song.id));
+  song.score = optional("scores/"+song.id+".json", null);
+  if (song.score) {
+    const bytes = JSON.stringify(song.score);
+    const path = "assets/maps/"+song.id+".json";
+    write(path, bytes);
+    song.scoreUrl = path+"?v="+hash(bytes);
+    song.stats = summaries[song.id];
+    song.playback = videos[song.id];
+  }
+}
+
+const siteDescription = "Which Beatle sings which part? Follow each vocal line, compare the published accounts and hear the recording.";
+const sections = [
+  ["method/", "How we know", methodPage(cat), siteDescription],
+  ["questions/", "Open questions", questionsPage(cat,"../"), "Compare the evidence for disputed vocal parts and add your own reading."],
+  ["findings/", "Findings", findingsPage(cat), "What we heard while mapping the Beatles’ vocal harmonies."],
+  ...cat.findings.map(f=>["findings/"+f.slug+"/",f.title,findingPage(f,cat),f.summary]),
+];
+for (const [path,title,body,description] of sections) {
+  write(path+"index.html",page({prefix:"../".repeat(path.split("/").length-1),path,
+    title:title+" — Who’s That Beatle?",description,body}));
+}
 
 // Home
 write(
@@ -125,7 +172,7 @@ for (const album of cat.albums) {
       prefix,
       path: `albums/${album.id}/`,
       title: `${album.title} (${albumYear(album)}) — Who’s That Beatle?`,
-      description: `${album.title}${album.catalog_number ? ` (${album.catalog_number})` : ""} — vocal attribution probabilities and cited evidence across ${album.tracks.length} tracks (${charted} charted).`,
+      description: `${album.title}${album.catalog_number ? ` (${album.catalog_number})` : ""} — vocal credits and cited evidence across ${album.tracks.length} tracks (${charted} charted).`,
       ogImage: `og/albums/${album.id}.png`,
       body: albumPage(album, cat, prefix, covers.get(album.id)),
       bodyClass: "page-album",
@@ -135,12 +182,13 @@ for (const album of cat.albums) {
 
 // Song pages (all non-instrumental tracks; uncharted songs invite evidence)
 const songPages = [...cat.songs.values()].filter((s) => !s.home.track.is_instrumental);
+write("assets/search.json", JSON.stringify(songPages.map(s=>[s.id,s.title]).sort((a,b)=>a[1].localeCompare(b[1],"en"))));
 if (cat.example) songPages.push(cat.example);
 for (const song of songPages) {
   const prefix = "../../";
   const albumTitle = song.home?.album.title ?? song.data?.album ?? "Example";
-  const description = song.data
-    ? `${song.title} (${albumTitle}): vocal attribution probabilities and cited evidence across ${song.summary.parts} ${song.summary.parts === 1 ? "part" : "parts"}.`
+  const description = song.score ? `${song.title} (${albumTitle}) — follow the vocal lines by pitch and time and compare the evidence for each singer.` : song.data
+    ? `${song.title} (${albumTitle}): vocal credits and cited evidence across ${song.summary.parts} ${song.summary.parts === 1 ? "part" : "parts"}.`
     : `${song.title} (${albumTitle}) is currently uncharted. Submit documentary, session, or listening evidence to attribute each vocal part.`;
   write(
     `songs/${song.id}/index.html`,
@@ -167,22 +215,23 @@ write(
     description: siteDescription,
     ogImage: "og/site.png",
     noindex: true,
-    body: html`<main id="main" class="not-found"><p class="not-found__code mono">404</p><h1 class="not-found__title">Page not found</h1><p class="not-found__body">The requested release or song page could not be found.</p><p class="not-found__cta"><a class="btn" href="/beatles/">← Back to home</a></p></main>`,
+    body: html`<main id="main"><h1>Page not found</h1><a class="button" href="/beatles/#discography">Browse songs</a></main>`,
     bodyClass: "page-404",
   }),
 );
 
 // Static assets & open data
 cpSync(join(root, "assets"), join(dist, "assets"), { recursive: true });
+write("assets/style.css",stylesheet);
 mkdirSync(join(dist, "data/songs"), { recursive: true });
-for (const f of ["albums.json", "index.json", "voicemap.json", "LICENSE"]) cpSync(join(root, "data", f), join(dist, "data", f));
+for (const f of ["albums.json", "index.json", "voicemap.json", "LICENSE"]) if (existsSync(join(root, "data", f))) cpSync(join(root, "data", f), join(dist, "data", f));
 for (const f of readdirSync(join(root, "data/songs")).filter((x) => x.endsWith(".json"))) {
   cpSync(join(root, "data/songs", f), join(dist, "data/songs", f));
 }
 cpSync(join(root, "schema"), join(dist, "schema"), { recursive: true });
 write(".nojekyll", "");
 
-const urls = ["", ...cat.albums.map((a) => `albums/${a.id}/`), ...songPages.filter((s) => !s.isExample).map((s) => `songs/${s.id}/`)];
+const urls = ["", ...sections.map(([path])=>path), ...cat.albums.map((a) => `albums/${a.id}/`), ...songPages.filter((s) => !s.isExample).map((s) => `songs/${s.id}/`)];
 write(
   "sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join("\n")}\n</urlset>\n`,
@@ -230,7 +279,7 @@ if (!NO_OG) {
 console.log(
   [
     `built dist/ in ${((Date.now() - t0) / 1000).toFixed(1)}s`,
-    `  pages: 1 index + ${cat.albums.length} albums + ${songPages.length} songs`,
+    `  pages: 1 index + ${cat.albums.length} albums + ${songPages.length} songs + ${sections.length} research pages`,
     `  og images: ${ogCount}`,
     `  covers: ${coverNote}`,
   ].join("\n"),

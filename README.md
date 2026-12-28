@@ -21,13 +21,18 @@ Which Beatle sings which part? This is an open, data-driven attempt to answer th
 | `data/index.json` | 解析を公開している曲の id 一覧 |
 | `data/songs/<id>.json` | 1曲ぶんの推定と根拠。`<id>` は `albums.json` の `song_id`。最初の56曲は2026年12月4日の文献調査（論争パート、リードが確実な曲、3声ハーモニー）から作った |
 | `data/voicemap.json` | 217曲の「声の地図」: 同時に鳴っている音の数と左右の位置（0.5秒刻みの計測値。音高・音声・歌詞は含まない） |
+| `data/scores/<id>.json` | 声の譜面: どの音をいつ誰が歌っているか（0.05秒刻みの音高。音声・歌詞は含まない）。`checked` は耳で確かめた割合 |
+| `data/findings/*.json` | 声を分けて聴いて分かったこと。確かでないものはそう書く |
+| `data/questions.json` | 投票を受け付けている問い。一度公開した `id` は変えない |
+| `data/playback.json` | 譜面と並べて再生する YouTube 動画 |
 | `schema/*.schema.json` | データの形式 |
 | `examples/song.example.json` | 書き方の見本 |
 | `scripts/check.mjs` | 検査（ファイル全体・スキーマ・確率・歌詞の転載・クライアントコード） |
 | `scripts/recompute-probabilities.mjs` | 根拠から確率を計算して `data/songs/` に書き込む（`npm run recompute`） |
 | `scripts/build.mjs` | 静的サイトを `dist/` に書き出す（曲ごとの OGP 画像も） |
 | `src/` | ビルド用のテンプレート |
-| `assets/` | CSS・クライアント JS・ファビコン |
+| `assets/` | CSS・クライアント JS・フォント（Archivo、[OFL](assets/fonts/OFL.txt)）・ファビコン |
+| `worker/` | 投票とメモを受ける Cloudflare Worker（[説明](worker/README.md)）。`data/questions.json` を変えたら `node worker/sync-questions.mjs` のあとに再デプロイする |
 | `METHODOLOGY.md` | 確率の出し方 |
 | `CONTRIBUTING.md` | 参加のしかた |
 
@@ -73,7 +78,8 @@ npm run dev
 
 ## ライセンス / License
 
-- コード（`assets/`、`scripts/`、`src/`、`schema/`、`.github/`）: [MIT](LICENSE)
-- データ（`data/`）と `METHODOLOGY.md`: [CC BY 4.0](data/LICENSE)。使うときは「Beatles Vocal Attribution, dim7.jp/beatles (CC BY 4.0)」とクレジットしてください。
+- コード（`assets/`、`scripts/`、`src/`、`schema/`、`worker/`、`.github/`）: [MIT](LICENSE)
+- 声の譜面（`data/scores/`）: どちらのライセンスにも含みません。
+- それ以外のデータ（`data/`）と `METHODOLOGY.md`: [CC BY 4.0](data/LICENSE)。使うときは「Beatles Vocal Attribution, dim7.jp/beatles (CC BY 4.0)」とクレジットしてください。
 
 PR を送った時点で、その変更をこのライセンスで公開することに同意したものとします。

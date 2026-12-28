@@ -1,0 +1,52 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "sie-liebt-dich",
+  "title": "Sie liebt dich",
+  "album": "Past Masters, Volume One",
+  "album_id": "past-masters-1",
+  "disc": 1,
+  "track_number": 9,
+  "year": 1964,
+  "notes": "Compiled on 28 December 2026. Measured times were read from our line map of a CD copy of the 1987–88 release (mono); other masters may differ slightly. This is a separate German vocal recording, so credits for the English ‘She Loves You’ are not used here. The sources name John, Paul and George as singers without saying who sings which line or when. Our map of this song has not been checked by ear.",
+  "sections": [
+    {
+      "id": "whole",
+      "name": "Whole song",
+      "time_basis": "measured",
+      "start": 1,
+      "end": 135.6,
+      "source_mix": "mono-original",
+      "parts": [
+        {
+          "id": "voices",
+          "role": "vocals",
+          "vocal_mode": "unresolved",
+          "probabilities": { "john": 0.314, "paul": 0.314, "george": 0.314, "ringo": 0.058 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "bb-vocals",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible lists John, Paul and George on vocals, without separating lead from harmony.",
+              "supports": ["john", "paul", "george"],
+              "source": "The Beatles Bible, song page",
+              "source_url": "https://www.beatlesbible.com/songs/sie-liebt-dich/"
+            },
+            {
+              "id": "pmp-vocals",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Paul McCartney Project also lists all three on vocals.",
+              "supports": ["john", "paul", "george"],
+              "source": "The Paul McCartney Project, song page (personnel)",
+              "source_url": "https://www.the-paulmccartney-project.com/song/sie-liebt-dich/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

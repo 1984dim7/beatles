@@ -1,0 +1,161 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "mr-moonlight",
+  "title": "Mr. Moonlight",
+  "album": "Beatles for Sale",
+  "album_id": "beatles-for-sale",
+  "disc": 1,
+  "side": "A",
+  "track_number": 6,
+  "year": 1964,
+  "notes": "Compiled on 28 December 2026. Measured times were read from our line map of a CD copy of the 1987–88 release (mono); other masters may differ slightly. John sings the solo lines. In the chorus our ear puts John on the lower note. Printed credits name Paul and George on harmony without saying who is low, and Paul’s 1964 remark mentions only himself and John.",
+  "sections": [
+    {
+      "id": "intro",
+      "name": "Solo opening",
+      "time_basis": "measured",
+      "start": 0.5,
+      "end": 5.4,
+      "source_mix": "mono-original",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "probabilities": { "john": 0.893, "paul": 0.036, "george": 0.036, "ringo": 0.035 },
+          "status": "consensus",
+          "evidence": [
+            {
+              "id": "bb-john",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible credits John with the vocal.",
+              "supports": "john",
+              "source": "The Beatles Bible, song page",
+              "source_url": "https://www.beatlesbible.com/songs/mr-moonlight/"
+            },
+            {
+              "id": "wikipedia-john",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Wikipedia says John sings the lead.",
+              "supports": "john",
+              "source": "Wikipedia, song article",
+              "source_url": "https://en.wikipedia.org/wiki/Mr._Moonlight_(song)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chorus",
+      "name": "Chorus (first time)",
+      "time_basis": "measured",
+      "start": 9.4,
+      "end": 14.6,
+      "source_mix": "mono-original",
+      "parts": [
+        {
+          "id": "lower",
+          "role": "lower harmony",
+          "probabilities": { "john": 0.528, "paul": 0.195, "george": 0.194, "ringo": 0.083 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "owner-ear-john",
+              "created_at": "2026-12-28",
+              "kind": "listening",
+              "tier": "community",
+              "summary": "Listening again as the solo opening gives way to the chorus, the lower note sounds like John to us, and in our map it never overlaps his lead. We changed it from George. Two singers could still share a note.",
+              "supports": "john",
+              "source": "Who’s That Beatle?, our own listening (28 December 2026)"
+            },
+            {
+              "id": "bb-credits-all",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible credits John with vocals and Paul and George with harmony vocals. It does not say who sings low.",
+              "supports": ["john", "paul", "george"],
+              "source": "The Beatles Bible, song page",
+              "source_url": "https://www.beatlesbible.com/songs/mr-moonlight/"
+            }
+          ]
+        },
+        {
+          "id": "upper",
+          "role": "upper harmony",
+          "probabilities": { "john": 0.028, "paul": 0.69, "george": 0.254, "ringo": 0.028 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "owner-ear-paul",
+              "created_at": "2026-12-28",
+              "kind": "listening",
+              "tier": "community",
+              "summary": "Our checked line map puts Paul on the upper note.",
+              "supports": "paul",
+              "source": "Who’s That Beatle?, our own listening (28 December 2026)"
+            },
+            {
+              "id": "bb-harmony",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible names Paul and George on harmony vocals, without saying who is higher.",
+              "supports": ["paul", "george"],
+              "source": "The Beatles Bible, song page",
+              "source_url": "https://www.beatlesbible.com/songs/mr-moonlight/"
+            },
+            {
+              "id": "wikipedia-harmony",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Wikipedia’s personnel list (after MacDonald) names Paul and George on harmony vocals, without saying who is higher.",
+              "supports": ["paul", "george"],
+              "source": "Wikipedia, song article, personnel list (after Ian MacDonald, Revolution in the Head)",
+              "source_url": "https://en.wikipedia.org/wiki/Mr._Moonlight_(song)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verses",
+      "name": "Later solo lines",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "probabilities": { "john": 0.893, "paul": 0.036, "george": 0.036, "ringo": 0.035 },
+          "status": "consensus",
+          "evidence": [
+            {
+              "id": "bb-john",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible credits John with the vocal.",
+              "supports": "john",
+              "source": "The Beatles Bible, song page",
+              "source_url": "https://www.beatlesbible.com/songs/mr-moonlight/"
+            },
+            {
+              "id": "wikipedia-john",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Wikipedia says John sings the lead.",
+              "supports": "john",
+              "source": "Wikipedia, song article",
+              "source_url": "https://en.wikipedia.org/wiki/Mr._Moonlight_(song)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

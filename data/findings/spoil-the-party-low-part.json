@@ -1,0 +1,70 @@
+{
+  "slug": "spoil-the-party-low-part",
+  "title": "Three sources disagree on who sings low in I Don’t Want to Spoil the Party",
+  "date": "2026-12-28",
+  "songs": [
+    "i-dont-want-to-spoil-the-party"
+  ],
+  "certainty": "open",
+  "summary": "Wikipedia summarizes three readings of the part below John. Ian MacDonald’s credits suggest George, Walter Everett hears John overdubbed and John C. Winn hears Paul.",
+  "body": [
+    {
+      "type": "p",
+      "text": "Follow the lower tune in the first half of the verse. Alan W. Pollack hears either Paul below John or John harmonizing with himself. In the bridge he puts Paul above John."
+    },
+    {
+      "type": "p",
+      "text": "We tested four verse passages. Our model picked George twice, then Paul, then John. It often confused the singers in harmony, so the test can’t resolve the disagreement."
+    },
+    {
+      "type": "score",
+      "song": "i-dont-want-to-spoil-the-party",
+      "from": 9.5,
+      "to": 19.2,
+      "caption": "Follow the lower line under John in the first verse."
+    },
+    {
+      "type": "claims",
+      "rows": [
+        {
+          "answer": "George",
+          "members": [
+            "george"
+          ],
+          "who": "Ian MacDonald, Revolution in the Head, via Wikipedia",
+          "basis": "The summary names George as the second singer without specifying his part.",
+          "url": "https://en.wikipedia.org/wiki/I_Don%27t_Want_to_Spoil_the_Party"
+        },
+        {
+          "answer": "John, overdubbed",
+          "members": [
+            "john"
+          ],
+          "who": "Walter Everett, The Beatles as Musicians, via Wikipedia",
+          "basis": "Describes the verse as John harmonizing with a second take of himself.",
+          "url": "https://en.wikipedia.org/wiki/I_Don%27t_Want_to_Spoil_the_Party"
+        },
+        {
+          "answer": "Paul",
+          "members": [
+            "paul"
+          ],
+          "who": "John C. Winn, Way Beyond Compare, via Wikipedia",
+          "basis": "Hears Paul singing below John and sounding unusually like him.",
+          "url": "https://en.wikipedia.org/wiki/I_Don%27t_Want_to_Spoil_the_Party"
+        }
+      ]
+    }
+  ],
+  "settle": "A tape breakdown naming the singer below John in the verse could settle it.",
+  "sources": [
+    {
+      "label": "Wikipedia, summarizing MacDonald, Everett and Winn",
+      "url": "https://en.wikipedia.org/wiki/I_Don%27t_Want_to_Spoil_the_Party"
+    },
+    {
+      "label": "Alan W. Pollack’s listening notes",
+      "url": "https://awpnoteson.info/notes/idwtstp.html"
+    }
+  ]
+}

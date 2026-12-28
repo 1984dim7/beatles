@@ -1,0 +1,34 @@
+{
+  "slug": "ticket-to-ride-verse-upper",
+  "title": "Paul joins above John in the verse of Ticket to Ride",
+  "date": "2026-12-28",
+  "songs": [
+    "ticket-to-ride"
+  ],
+  "certainty": "sources",
+  "summary": "Alan W. Pollack places Paul’s entrance halfway through the first phrase. We found no equally specific credit for the upper part in the bridge.",
+  "body": [
+    {
+      "type": "p",
+      "text": "Listen to John start alone. Paul comes in above him, stays through the first half of the next phrase and drops out before it ends. That’s how Pollack describes the verse."
+    },
+    {
+      "type": "p",
+      "text": "Our model usually picked Paul for the upper line across the passages we tested. At the end of the bridge, one run picked George for both lines. We found no credit for George singing on this recording."
+    },
+    {
+      "type": "score",
+      "song": "ticket-to-ride",
+      "from": 7.5,
+      "to": 18.2,
+      "caption": "Follow Paul’s entry above John and into the next phrase."
+    }
+  ],
+  "settle": "A session account naming the two bridge singers and their parts could settle the upper line.",
+  "sources": [
+    {
+      "label": "Alan W. Pollack’s verse analysis",
+      "url": "https://awpnoteson.info/notes/ttr.html"
+    }
+  ]
+}

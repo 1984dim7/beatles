@@ -8,14 +8,14 @@
   "side": "B",
   "track_number": 6,
   "year": 1967,
-  "notes": "The sustained wordless vocalise after the bridge is the most contested vocal on the album: three named accounts disagree. Multitrack evidence currently points to Paul. Compiled from a literature survey on 4 December 2026. Times are approximate (2009 stereo remaster, about ±5 s) and have not been measured against the audio.",
+  "notes": "The sustained wordless vocalise after the bridge is the most contested vocal on the album: three named accounts disagree. Multitrack evidence currently points to Paul. Compiled from a literature survey on 4 December 2026. Times are approximate (2009 stereo remaster, about ±5 s) and have not been measured against the audio. The vocalise time (2:50–3:20, including the orchestra that joins it) follows the listening guide for David Lee Joyner, American Popular Music, 3rd ed.: https://highered.mheducation.com/sites/0073526576/student_view0/chapter17/listening_guides.html (corrected 28 December 2026).",
   "sections": [
     {
       "id": "vocalise",
       "name": "Vocalise after the bridge",
       "time_basis": "approximate",
-      "start": 138,
-      "end": 165,
+      "start": 170,
+      "end": 200,
       "source_mix": "2009-stereo-remaster",
       "parts": [
         {

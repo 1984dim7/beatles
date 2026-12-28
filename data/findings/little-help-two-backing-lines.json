@@ -1,0 +1,34 @@
+{
+  "slug": "little-help-two-backing-lines",
+  "title": "Two backing lines answer Ringo in With a Little Help From My Friends",
+  "date": "2026-12-28",
+  "songs": [
+    "with-a-little-help-from-my-friends"
+  ],
+  "certainty": "measured",
+  "summary": "The lines often sit about a major third apart. We put Paul on top and John and George below in the video, but the split is uncertain.",
+  "body": [
+    {
+      "type": "p",
+      "text": "Follow the two notes above Ringo in the first refrain. The lower backing line is louder, but that alone can’t tell us whether two people sing it. Even the distance from the microphone could account for the difference."
+    },
+    {
+      "type": "p",
+      "text": "The Beatles Bible credits John, Paul and George on backing vocals. Our model rarely picked Paul for the low line. It favored George on the high one, but it also mistook 40 of Ringo’s 121 lead phrases for George."
+    },
+    {
+      "type": "score",
+      "song": "with-a-little-help-from-my-friends",
+      "from": 34.87,
+      "to": 38.2,
+      "caption": "Follow both pitches in the first refrain answer."
+    }
+  ],
+  "settle": "A take with the singers audible separately could tell us who shares a note and who sings above.",
+  "sources": [
+    {
+      "label": "The Beatles Bible personnel credits",
+      "url": "https://www.beatlesbible.com/songs/with-a-little-help-from-my-friends/"
+    }
+  ]
+}

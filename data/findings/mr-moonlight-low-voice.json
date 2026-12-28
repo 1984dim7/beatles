@@ -1,0 +1,38 @@
+{
+  "slug": "mr-moonlight-low-voice",
+  "title": "The low voice in Mr. Moonlight sounds like John to us",
+  "date": "2026-12-28",
+  "songs": [
+    "mr-moonlight"
+  ],
+  "certainty": "ear",
+  "summary": "We changed the lower chorus line from George to John after listening again. The credits name Paul and George on harmony without saying who sings low.",
+  "body": [
+    {
+      "type": "p",
+      "text": "Listen as John’s solo gives way to the chorus. The lower note sounds like John to us, and it never overlaps his lead in our map. We found two main pitches in all ten chorus passages. Two singers could still be sharing a note."
+    },
+    {
+      "type": "p",
+      "text": "The Beatles Bible and Wikipedia credit Paul and George on harmony. Our model picked John for 18 of 27 low phrases, but in two pitch ranges it also mistook about half of George’s harmonies for John. We based the change on what we heard."
+    },
+    {
+      "type": "score",
+      "song": "mr-moonlight",
+      "from": 9,
+      "to": 15,
+      "caption": "The low chorus line enters after John’s solo opening."
+    }
+  ],
+  "settle": "A separate chorus track could reveal who sings the low note and whether anyone doubles it.",
+  "sources": [
+    {
+      "label": "The Beatles Bible personnel credits",
+      "url": "https://www.beatlesbible.com/songs/mr-moonlight/"
+    },
+    {
+      "label": "Wikipedia personnel credits, citing Ian MacDonald",
+      "url": "https://en.wikipedia.org/wiki/Mr._Moonlight_(song)"
+    }
+  ]
+}

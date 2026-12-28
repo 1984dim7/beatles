@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "rock-and-roll-music",
+  "title": "Rock and Roll Music",
+  "album": "Beatles for Sale",
+  "album_id": "beatles-for-sale",
+  "disc": 1,
+  "side": "A",
+  "track_number": 4,
+  "year": 1964,
+  "notes": "Compiled on 28 December 2026. Measured times were read from our line map of a CD copy of the 1987–88 release (mono); other masters may differ slightly. One singer throughout.",
+  "sections": [
+    {
+      "id": "whole",
+      "name": "Whole song",
+      "time_basis": "measured",
+      "start": 1.2,
+      "end": 147.6,
+      "source_mix": "mono-original",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "vocal_mode": "single",
+          "probabilities": { "john": 0.988, "paul": 0.004, "george": 0.004, "ringo": 0.004 },
+          "status": "consensus",
+          "evidence": [
+            {
+              "id": "pollack-john",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack refers to the vocal performance as John’s.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘Rock And Roll Music’ (Beatles For Sale covers)”",
+              "source_url": "https://awpnoteson.info/notes/covers3.html#q1"
+            },
+            {
+              "id": "bb-john",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible credits John with the vocal.",
+              "supports": "john",
+              "source": "The Beatles Bible, song page",
+              "source_url": "https://www.beatlesbible.com/songs/rock-and-roll-music/"
+            },
+            {
+              "id": "wikipedia-john",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Wikipedia says John provided the vocal.",
+              "supports": "john",
+              "source": "Wikipedia, song article",
+              "source_url": "https://en.wikipedia.org/wiki/Rock_and_Roll_Music_(song)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "slug": "this-boy-bridge-three-parts",
+  "title": "Three backing lines keep going through John’s rests in This Boy",
+  "date": "2026-12-28",
+  "songs": [
+    "this-boy"
+  ],
+  "certainty": "measured",
+  "summary": "Between John’s first two pauses in the bridge, the top note rises as the other two fall. We can follow three parts without being sure who sings each one.",
+  "body": [
+    {
+      "type": "p",
+      "text": "Listen to the chord left hanging when John pauses. At the next pause the top note has moved up against the other two. That makes it unlikely that the high note is simply an overtone of either lower note."
+    },
+    {
+      "type": "p",
+      "text": "We chose pitches by ear and from a spectrogram, then tracked them through the bridge. Around 1:13 we could still hear all three under the lead. The Beatles Bible describes harmony overdubs, so four simultaneous notes needn’t mean four singers. The names on the score are our working assignments."
+    },
+    {
+      "type": "score",
+      "song": "this-boy",
+      "from": 60.3,
+      "to": 68.42,
+      "caption": "Compare the backing across the gaps in John’s bridge lead."
+    }
+  ],
+  "settle": "A separate backing track could help us identify the three voices.",
+  "sources": [
+    {
+      "label": "The Beatles Bible recording account",
+      "url": "https://www.beatlesbible.com/songs/this-boy/"
+    }
+  ]
+}

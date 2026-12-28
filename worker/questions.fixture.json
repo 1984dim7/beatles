@@ -1,0 +1,7 @@
+[
+  {
+    "id": "fixture-song/verse/low",
+    "song": "fixture-song",
+    "options": [{ "id": "john" }, { "id": "paul" }, { "id": "cant-tell" }]
+  }
+]

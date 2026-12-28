@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "shes-a-woman",
+  "title": "She’s a Woman",
+  "album": "Past Masters, Volume One",
+  "album_id": "past-masters-1",
+  "disc": 1,
+  "track_number": 15,
+  "year": 1964,
+  "notes": "Compiled on 28 December 2026. Measured times were read from our line map of a CD copy of the 1987–88 release (stereo); other masters may differ slightly. One singer, double-tracked in places. Sources differ only on how much is doubled: Pollack says the bridges, MacDonald’s personnel list just says double-tracked.",
+  "sections": [
+    {
+      "id": "whole",
+      "name": "Whole song",
+      "time_basis": "measured",
+      "start": 11.1,
+      "end": 179.2,
+      "source_mix": "stereo-original",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "vocal_mode": "double-tracked",
+          "probabilities": { "john": 0.004, "paul": 0.988, "george": 0.004, "ringo": 0.004 },
+          "status": "consensus",
+          "evidence": [
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: Paul sings solo throughout, loosely double-tracked in the bridges.",
+              "supports": "paul",
+              "source": "Alan W. Pollack, “Notes on ‘She’s A Woman’”",
+              "source_url": "https://awpnoteson.info/notes/saw.html"
+            },
+            {
+              "id": "wikipedia-paul",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Wikipedia’s personnel list gives Paul a double-tracked vocal.",
+              "supports": "paul",
+              "source": "Wikipedia, song article, personnel list (after Ian MacDonald, Revolution in the Head)",
+              "source_url": "https://en.wikipedia.org/wiki/She%27s_a_Woman"
+            },
+            {
+              "id": "bb-paul",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible credits Paul with the vocal.",
+              "supports": "paul",
+              "source": "The Beatles Bible, song page",
+              "source_url": "https://www.beatlesbible.com/songs/shes-a-woman/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

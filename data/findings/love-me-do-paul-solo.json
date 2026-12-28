@@ -1,0 +1,41 @@
+{
+  "slug": "love-me-do-paul-solo",
+  "title": "Paul sings the verse ending and bridge solos in Love Me Do",
+  "date": "2026-12-28",
+  "songs": [
+    "love-me-do"
+  ],
+  "certainty": "sources",
+  "summary": "A viewer spotted two places where we’d credited John. Alan W. Pollack’s analysis and our voice comparison both pointed to Paul.",
+  "body": [
+    {
+      "type": "p",
+      "text": "Listen to the end of the verse as the duet gives way to one voice. In the bridge, Paul sings alone, then joins John an octave apart. Pollack identifies Paul on both solo passages."
+    },
+    {
+      "type": "p",
+      "text": "We changed both labels from John to Paul in our Please Please Me video. The duet was harder to judge. Our model picked Paul and George equally often for the upper line, and Pollack is less certain about the duet than the solos."
+    },
+    {
+      "type": "score",
+      "song": "love-me-do",
+      "from": 27.2,
+      "to": 33.6,
+      "caption": "Paul sings alone at the end of the verse."
+    },
+    {
+      "type": "score",
+      "song": "love-me-do",
+      "from": 55.7,
+      "to": 65.6,
+      "caption": "Paul’s solo phrases alternate with John and Paul singing an octave apart."
+    }
+  ],
+  "settle": "Separate vocal tracks could confirm the handoffs between the duet and Paul’s solos.",
+  "sources": [
+    {
+      "label": "Alan W. Pollack’s notes on Love Me Do",
+      "url": "https://awpnoteson.info/notes/lmd.html"
+    }
+  ]
+}

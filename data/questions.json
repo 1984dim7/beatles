@@ -1,0 +1,839 @@
+[
+  {
+    "id": "i-dont-want-to-spoil-the-party/verse-first-half/lower",
+    "song": "i-dont-want-to-spoil-the-party",
+    "section": "verse-first-half",
+    "part": "lower",
+    "question": "Who sings the low verse part in I Don’t Want to Spoil the Party?",
+    "short": "Who sings the low verse part?",
+    "mark": "the low verse part",
+    "from": 9.5,
+    "to": 19.2,
+    "options": [
+      {
+        "id": "george",
+        "label": "George",
+        "members": [
+          "george"
+        ]
+      },
+      {
+        "id": "john",
+        "label": "John, singing a second part",
+        "members": [
+          "john"
+        ]
+      },
+      {
+        "id": "paul",
+        "label": "Paul",
+        "members": [
+          "paul"
+        ]
+      },
+      {
+        "id": "cant-tell",
+        "label": "Can’t tell",
+        "members": []
+      }
+    ],
+    "featured": true
+  },
+  {
+    "id": "a-day-in-the-life/vocalise/vocalise",
+    "song": "a-day-in-the-life",
+    "section": "vocalise",
+    "part": "vocalise",
+    "question": "Who sings the wordless passage after the bridge?",
+    "mark": "the wordless passage",
+    "from": 169,
+    "to": 176,
+    "options": [
+      {
+        "id": "john",
+        "label": "John",
+        "members": [
+          "john"
+        ]
+      },
+      {
+        "id": "paul",
+        "label": "Paul",
+        "members": [
+          "paul"
+        ]
+      },
+      {
+        "id": "all-four",
+        "label": "All four",
+        "members": [
+          "john",
+          "paul",
+          "george",
+          "ringo"
+        ]
+      },
+      {
+        "id": "cant-tell",
+        "label": "Can’t tell",
+        "members": []
+      }
+    ]
+  },
+  {
+    "id": "all-you-need-is-love/fade/quoted-refrain",
+    "song": "all-you-need-is-love",
+    "section": "fade",
+    "part": "quoted-refrain",
+    "question": "Who sings the refrain from She Loves You in the fade?",
+    "mark": "the refrain from She Loves You",
+    "from": 203,
+    "to": 211,
+    "options": [
+      {
+        "id": "paul",
+        "label": "Paul",
+        "members": [
+          "paul"
+        ]
+      },
+      {
+        "id": "john",
+        "label": "John",
+        "members": [
+          "john"
+        ]
+      },
+      {
+        "id": "john-and-paul",
+        "label": "John and Paul",
+        "members": [
+          "john",
+          "paul"
+        ]
+      },
+      {
+        "id": "cant-tell",
+        "label": "Can’t tell",
+        "members": []
+      }
+    ]
+  },
+  {
+    "id": "come-together/choruses/harmony",
+    "song": "come-together",
+    "section": "choruses",
+    "part": "harmony",
+    "question": "Who sings the chorus harmony?",
+    "mark": "the chorus harmony",
+    "from": 70,
+    "to": 74,
+    "options": [
+      {
+        "id": "paul",
+        "label": "Paul",
+        "members": [
+          "paul"
+        ]
+      },
+      {
+        "id": "john",
+        "label": "John, overdubbed",
+        "members": [
+          "john"
+        ]
+      },
+      {
+        "id": "cant-tell",
+        "label": "Can’t tell",
+        "members": []
+      }
+    ]
+  },
+  {
+    "id": "girl/bridge/backing",
+    "song": "girl",
+    "section": "bridge",
+    "part": "backing",
+    "question": "Who sings the repeated backing part in the bridge?",
+    "mark": "the repeated backing part",
+    "from": 69,
+    "to": 78,
+    "options": [
+      {
+        "id": "paul-and-george",
+        "label": "Paul and George",
+        "members": [
+          "paul",
+          "george"
+        ]
+      },
+      {
+        "id": "john-and-paul",
+        "label": "John and Paul",
+        "members": [
+          "john",
+          "paul"
+        ]
+      },
+      {
+        "id": "cant-tell",
+        "label": "Can’t tell",
+        "members": []
+      }
+    ]
+  },
+  {
+    "id": "ill-be-back/verses/top",
+    "song": "ill-be-back",
+    "section": "verses",
+    "part": "top",
+    "question": "Does George sing the sustained high note in the verse?",
+    "mark": "the sustained high note",
+    "from": 7.46,
+    "to": 13.7,
+    "options": [
+      {
+        "id": "george",
+        "label": "Yes, George",
+        "members": [
+          "george"
+        ]
+      },
+      {
+        "id": "john-or-paul",
+        "label": "No, John or Paul",
+        "members": [
+          "john",
+          "paul"
+        ]
+      },
+      {
+        "id": "cant-tell",
+        "label": "Can’t tell",
+        "members": []
+      }
+    ]
+  },
+  {
+    "id": "little-child/whole-song/lead",
+    "song": "little-child",
+    "section": "whole-song",
+    "part": "lead",
+    "question": "Who sings the verse lead?",
+    "mark": "the verse lead",
+    "from": 9.2,
+    "to": 16.1,
+    "options": [
+      {
+        "id": "john",
+        "label": "John, double-tracked",
+        "members": [
+          "john"
+        ]
+      },
+      {
+        "id": "john-and-paul",
+        "label": "John and Paul",
+        "members": [
+          "john",
+          "paul"
+        ]
+      },
+      {
+        "id": "cant-tell",
+        "label": "Can’t tell",
+        "members": []
+      }
+    ]
+  },
+  {
+    "id": "lovely-rita/backing/backing",
+    "song": "lovely-rita",
+    "section": "backing",
+    "part": "backing",
+    "question": "Who sings backing vocals on the recording?",
+    "mark": "backing vocals",
+    "from": 11,
+    "to": 15,
+    "options": [
+      {
+        "id": "john-and-george",
+        "label": "John and George",
+        "members": [
+          "john",
+          "george"
+        ]
+      },
+      {
+        "id": "john-paul-george",
+        "label": "John, Paul and George",
+        "members": [
+          "john",
+          "paul",
+          "george"
+        ]
+      },
+      {
+        "id": "outside-singers",
+        "label": "Outside singers too",
+        "members": []
+      },
+      {
+        "id": "cant-tell",
+        "label": "Can’t tell",
+        "members": []
+      }
+    ]
+  },
+  {
+    "id": "tell-me-why/bridge-falsetto/falsetto",
+    "song": "tell-me-why",
+    "section": "bridge-falsetto",
+    "part": "falsetto",
+    "question": "Who sings the falsetto in the bridge?",
+    "mark": "the falsetto",
+    "from": 92.9,
+    "to": 96.2,
+    "options": [
+      {
+        "id": "john",
+        "label": "John alone",
+        "members": [
+          "john"
+        ]
+      },
+      {
+        "id": "john-and-paul",
+        "label": "John and Paul",
+        "members": [
+          "john",
+          "paul"
+        ]
+      },
+      {
+        "id": "cant-tell",
+        "label": "Can’t tell",
+        "members": []
+      }
+    ]
+  },
+  {
+    "id": "youre-going-to-lose-that-girl/whole-song/backing",
+    "song": "youre-going-to-lose-that-girl",
+    "section": "whole-song",
+    "part": "backing",
+    "question": "Who sings the opening replies?",
+    "mark": "the opening replies",
+    "from": 0.3,
+    "to": 4.5,
+    "options": [
+      {
+        "id": "john-and-paul",
+        "label": "John and Paul",
+        "members": [
+          "john",
+          "paul"
+        ]
+      },
+      {
+        "id": "paul-and-george",
+        "label": "Paul and George",
+        "members": [
+          "paul",
+          "george"
+        ]
+      },
+      {
+        "id": "cant-tell",
+        "label": "Can’t tell",
+        "members": []
+      }
+    ]
+  },
+  {
+    "id": "mr-moonlight/chorus/lower",
+    "song": "mr-moonlight",
+    "section": "chorus",
+    "part": "lower",
+    "question": "Who sings the lower chorus line in Mr. Moonlight?",
+    "short": "Who sings the lower chorus line?",
+    "mark": "the lower chorus line",
+    "from": 9,
+    "to": 15,
+    "options": [
+      {
+        "id": "john",
+        "label": "John",
+        "members": [
+          "john"
+        ]
+      },
+      {
+        "id": "george",
+        "label": "George",
+        "members": [
+          "george"
+        ]
+      },
+      {
+        "id": "paul",
+        "label": "Paul",
+        "members": [
+          "paul"
+        ]
+      },
+      {
+        "id": "john-and-george",
+        "label": "John and George together",
+        "members": [
+          "john",
+          "george"
+        ]
+      },
+      {
+        "id": "cant-tell",
+        "label": "Can’t tell",
+        "members": []
+      }
+    ]
+  },
+  {
+    "id": "eight-days-a-week/whole-song/lead",
+    "song": "eight-days-a-week",
+    "section": "whole-song",
+    "part": "lead",
+    "question": "Who sings the opening verse melody?",
+    "mark": "the opening verse melody",
+    "from": 7.1,
+    "to": 13.6,
+    "options": [
+      {
+        "id": "john-doubled",
+        "label": "John, double-tracked",
+        "members": [
+          "john"
+        ]
+      },
+      {
+        "id": "john-and-paul",
+        "label": "John and Paul, one take each",
+        "members": [
+          "john",
+          "paul"
+        ]
+      },
+      {
+        "id": "john-doubled-and-paul",
+        "label": "Two takes of John plus Paul",
+        "members": [
+          "john",
+          "paul"
+        ]
+      },
+      {
+        "id": "cant-tell",
+        "label": "Can’t tell",
+        "members": []
+      }
+    ]
+  },
+  {
+    "id": "tell-me-why/choruses/middle",
+    "song": "tell-me-why",
+    "section": "choruses",
+    "part": "middle",
+    "question": "Who sings the middle line in the chorus?",
+    "mark": "the middle line",
+    "from": 5.7,
+    "to": 14.7,
+    "options": [
+      {
+        "id": "paul",
+        "label": "Paul",
+        "members": [
+          "paul"
+        ]
+      },
+      {
+        "id": "george",
+        "label": "George",
+        "members": [
+          "george"
+        ]
+      },
+      {
+        "id": "john",
+        "label": "John",
+        "members": [
+          "john"
+        ]
+      },
+      {
+        "id": "cant-tell",
+        "label": "Can’t tell",
+        "members": []
+      }
+    ]
+  },
+  {
+    "id": "help/intro/shouts",
+    "song": "help",
+    "section": "intro",
+    "part": "shouts",
+    "question": "Which voices do you hear on the high and low opening shouts?",
+    "mark": "the high and low opening shouts",
+    "from": 0.8,
+    "to": 10,
+    "options": [
+      {
+        "id": "paul-high-george-low",
+        "label": "Paul high, George low",
+        "members": [
+          "paul",
+          "george"
+        ]
+      },
+      {
+        "id": "john-high-george-low",
+        "label": "John high, George low",
+        "members": [
+          "john",
+          "george"
+        ]
+      },
+      {
+        "id": "george-high-john-low",
+        "label": "George high, John low",
+        "members": [
+          "george",
+          "john"
+        ]
+      },
+      {
+        "id": "other",
+        "label": "Another pairing",
+        "members": []
+      },
+      {
+        "id": "cant-tell",
+        "label": "Can’t tell",
+        "members": []
+      }
+    ]
+  },
+  {
+    "id": "help/refrain/upper",
+    "song": "help",
+    "section": "refrain",
+    "part": "upper",
+    "question": "Who sings the highest line in the refrain?",
+    "mark": "the highest line",
+    "from": 40.9,
+    "to": 45.5,
+    "options": [
+      {
+        "id": "paul",
+        "label": "Paul",
+        "members": [
+          "paul"
+        ]
+      },
+      {
+        "id": "george",
+        "label": "George",
+        "members": [
+          "george"
+        ]
+      },
+      {
+        "id": "john",
+        "label": "John",
+        "members": [
+          "john"
+        ]
+      },
+      {
+        "id": "cant-tell",
+        "label": "Can’t tell",
+        "members": []
+      }
+    ]
+  },
+  {
+    "id": "with-a-little-help-from-my-friends/refrain/upper-backing",
+    "song": "with-a-little-help-from-my-friends",
+    "section": "refrain",
+    "part": "upper-backing",
+    "question": "Whose voice do you hear on the high backing line?",
+    "mark": "the high backing line",
+    "from": 34.87,
+    "to": 38.2,
+    "options": [
+      {
+        "id": "paul",
+        "label": "Paul",
+        "members": [
+          "paul"
+        ]
+      },
+      {
+        "id": "george",
+        "label": "George",
+        "members": [
+          "george"
+        ]
+      },
+      {
+        "id": "john",
+        "label": "John",
+        "members": [
+          "john"
+        ]
+      },
+      {
+        "id": "two-voices",
+        "label": "Two voices sharing the line",
+        "members": []
+      },
+      {
+        "id": "cant-tell",
+        "label": "Can’t tell",
+        "members": []
+      }
+    ]
+  },
+  {
+    "id": "yellow-submarine/last-verse/closing-shout",
+    "song": "yellow-submarine",
+    "section": "last-verse",
+    "part": "closing-shout",
+    "question": "Who gives the short shout around 2:02, just after the last reply?",
+    "mark": "the short shout",
+    "from": 117.68,
+    "to": 122.54,
+    "options": [
+      {
+        "id": "john",
+        "label": "John",
+        "members": [
+          "john"
+        ]
+      },
+      {
+        "id": "paul",
+        "label": "Paul",
+        "members": [
+          "paul"
+        ]
+      },
+      {
+        "id": "george",
+        "label": "George",
+        "members": [
+          "george"
+        ]
+      },
+      {
+        "id": "ringo",
+        "label": "Ringo",
+        "members": [
+          "ringo"
+        ]
+      },
+      {
+        "id": "another-voice",
+        "label": "Another voice",
+        "members": []
+      },
+      {
+        "id": "cant-tell",
+        "label": "Can’t tell",
+        "members": []
+      }
+    ]
+  },
+  {
+    "id": "words-of-love/verse-1/upper",
+    "song": "words-of-love",
+    "section": "verse-1",
+    "part": "upper",
+    "question": "Who sings the higher note in the first verse of Words of Love?",
+    "short": "Who sings the higher note in the first verse?",
+    "mark": "the higher note",
+    "from": 18.5,
+    "to": 26,
+    "options": [
+      {
+        "id": "paul",
+        "label": "Paul",
+        "members": [
+          "paul"
+        ]
+      },
+      {
+        "id": "george",
+        "label": "George",
+        "members": [
+          "george"
+        ]
+      },
+      {
+        "id": "john",
+        "label": "John",
+        "members": [
+          "john"
+        ]
+      },
+      {
+        "id": "two-voices",
+        "label": "Two voices sharing the line",
+        "members": []
+      },
+      {
+        "id": "cant-tell",
+        "label": "Can’t tell",
+        "members": []
+      }
+    ]
+  },
+  {
+    "id": "this-boy/bridge/lower-backing",
+    "song": "this-boy",
+    "section": "bridge",
+    "part": "lower-backing",
+    "question": "Who sings the lowest note in the gaps between the bridge phrases?",
+    "mark": "the lowest note",
+    "from": 60.3,
+    "to": 68.42,
+    "options": [
+      {
+        "id": "john",
+        "label": "John",
+        "members": [
+          "john"
+        ]
+      },
+      {
+        "id": "george",
+        "label": "George",
+        "members": [
+          "george"
+        ]
+      },
+      {
+        "id": "paul",
+        "label": "Paul",
+        "members": [
+          "paul"
+        ]
+      },
+      {
+        "id": "cant-tell",
+        "label": "Can’t tell",
+        "members": []
+      }
+    ]
+  },
+  {
+    "id": "ticket-to-ride/bridge/upper",
+    "song": "ticket-to-ride",
+    "section": "bridge",
+    "part": "upper",
+    "question": "Who sings the upper harmony in the bridge?",
+    "mark": "the upper harmony",
+    "from": 76.8,
+    "to": 84.9,
+    "options": [
+      {
+        "id": "paul",
+        "label": "Paul",
+        "members": [
+          "paul"
+        ]
+      },
+      {
+        "id": "john",
+        "label": "John",
+        "members": [
+          "john"
+        ]
+      },
+      {
+        "id": "george",
+        "label": "George",
+        "members": [
+          "george"
+        ]
+      },
+      {
+        "id": "cant-tell",
+        "label": "Can’t tell",
+        "members": []
+      }
+    ]
+  },
+  {
+    "id": "yes-it-is/harmony/lower",
+    "song": "yes-it-is",
+    "section": "harmony",
+    "part": "lower",
+    "question": "Where do you hear John in the verse harmony?",
+    "mark": "the verse harmony",
+    "from": 4.4,
+    "to": 10.4,
+    "options": [
+      {
+        "id": "john-low",
+        "label": "John on the lowest line",
+        "members": [
+          "john"
+        ]
+      },
+      {
+        "id": "john-middle",
+        "label": "John in the middle, George below",
+        "members": [
+          "john",
+          "george"
+        ]
+      },
+      {
+        "id": "cant-tell",
+        "label": "Can’t tell",
+        "members": []
+      }
+    ]
+  },
+  {
+    "id": "when-i-get-home/refrain/upper",
+    "song": "when-i-get-home",
+    "section": "refrain",
+    "part": "upper",
+    "question": "Who sings the sustained high note in the refrain?",
+    "mark": "the sustained high note",
+    "from": 0.25,
+    "to": 8.03,
+    "options": [
+      {
+        "id": "paul",
+        "label": "Paul",
+        "members": [
+          "paul"
+        ]
+      },
+      {
+        "id": "john",
+        "label": "John",
+        "members": [
+          "john"
+        ]
+      },
+      {
+        "id": "cant-tell",
+        "label": "Can’t tell",
+        "members": []
+      }
+    ]
+  }
+]
