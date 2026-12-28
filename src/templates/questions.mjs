@@ -76,18 +76,18 @@ function notes(q) {
   </form></details>`;
 }
 
-function card(cat,q,prefix) {
+export function card(cat,q,prefix) {
   const song = cat.songs.get(q.song);
   return html`<section class="question" id="${q.song}-${q.section}-${q.part}">
     <a class="question-head" href="${questionURL(prefix,q)}"><h2>${marked(shortQuestion(q,song),q.mark)}</h2>
       <span>${song.title}${q.from!=null ? ", "+clock(q.from) : ""} →</span></a>
-    ${excerpt(song,q.from,q.to,{keys:false})}
+    ${excerpt(song,q.from,q.to)}
     ${ballot(song,q)}</section>`;
 }
 
 export function questionsPage(cat,prefix) {
-  const first = cat.questions.find(q=>q.featured) ?? cat.questions[0];
+  const drawn = q => Number(excerpt(cat.songs.get(q.song),q.from,q.to) !== "");
   return html`<main id="main" class="questions">
-    <div class="band"><h1>Open questions</h1>${first ? card(cat,first,prefix) : ""}</div>
-    <div class="question-list">${cat.questions.filter(q=>q!==first).map(q=>card(cat,q,prefix))}</div></main>`;
+    <h1>Open questions</h1>
+    <div class="question-list">${[...cat.questions].sort((a,b)=>!!b.featured-!!a.featured || drawn(b)-drawn(a)).map(q=>card(cat,q,prefix))}</div></main>`;
 }

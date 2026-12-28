@@ -27,7 +27,7 @@ export const CSP = [
 ].join("; ");
 
 function mast(prefix, path) {
-  const nav = [["#discography","Songs"],["questions/","Open questions"],["findings/","Findings"],["method/","How we know"]];
+  const nav = [["songs/","Songs"],["questions/","Open questions"],["findings/","Findings"],["method/","How we know"]];
   return html`<header class="mast">
     <a href="${prefix}" class="brand"><img width="32" height="30" alt="" src="${prefix}${icon}">${BRAND}</a>
     <nav aria-label="Main">${nav.map(([url,label])=>html`<a href="${prefix}${url}" ${path===url ? html`aria-current="page"` : ""}>${label}</a>`)}</nav>
@@ -56,7 +56,7 @@ ${noindex ? html`<meta name="robots" content="noindex">` : ""}
 <meta property="og:description" content="${description}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE+ogImage}">
+<meta property="og:image" content="${SITE+ogImage}?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
