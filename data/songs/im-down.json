@@ -1,0 +1,116 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "im-down",
+  "title": "I’m Down",
+  "album": "Past Masters, Volume One",
+  "album_id": "past-masters-1",
+  "disc": 1,
+  "track_number": 18,
+  "year": 1965,
+  "notes": "Compiled on 28 December 2026. Our map of this song has not been checked by ear, so the parts are not placed in time. Sources agree on Paul’s lead. For the backing, Pollack hears George for certain and possibly Paul overdubbed, while the personnel lists name John and George.",
+  "sections": [
+    {
+      "id": "whole",
+      "name": "Whole song",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "probabilities": { "john": 0.036, "paul": 0.893, "george": 0.036, "ringo": 0.035 },
+          "status": "consensus",
+          "evidence": [
+            {
+              "id": "bb-paul",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible credits Paul with the vocal.",
+              "supports": "paul",
+              "source": "The Beatles Bible, song page",
+              "source_url": "https://www.beatlesbible.com/songs/im-down/"
+            },
+            {
+              "id": "wikipedia-paul",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Wikipedia’s personnel list gives the vocal to Paul.",
+              "supports": "paul",
+              "source": "Wikipedia, song article, personnel list (after Ian MacDonald, Revolution in the Head)",
+              "source_url": "https://en.wikipedia.org/wiki/I%27m_Down"
+            }
+          ]
+        },
+        {
+          "id": "low-answer",
+          "role": "low voice doubling the title phrase",
+          "probabilities": { "john": 0.927, "paul": 0.025, "george": 0.024, "ringo": 0.024 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "everett-john",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Wikipedia cites Walter Everett for John singing in a low register on the backing.",
+              "supports": "john",
+              "source": "Walter Everett (2001, 2006), as cited by Wikipedia",
+              "source_url": "https://en.wikipedia.org/wiki/I%27m_Down"
+            },
+            {
+              "id": "pollack-john-tentative",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack suggests, with a question mark, that the low voice on the title phrase is John.",
+              "supports": "john",
+              "source": "Alan W. Pollack, “Notes on ‘I’m Down’”",
+              "source_url": "https://awpnoteson.info/notes/id.html",
+              "weight": 0.4
+            }
+          ]
+        },
+        {
+          "id": "answers",
+          "role": "answering backing",
+          "probabilities": { "john": 0.27, "paul": 0.07, "george": 0.63, "ringo": 0.03 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "pollack-george-paul",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack: two singers answer Paul; one is definitely George and the other might even be Paul overdubbed.",
+              "supports": ["george", "paul"],
+              "source": "Alan W. Pollack, “Notes on ‘I’m Down’”",
+              "source_url": "https://awpnoteson.info/notes/id.html",
+              "weight": 0.4
+            },
+            {
+              "id": "bb-john-george",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible lists John and George on backing vocals.",
+              "supports": ["john", "george"],
+              "source": "The Beatles Bible, song page",
+              "source_url": "https://www.beatlesbible.com/songs/im-down/"
+            },
+            {
+              "id": "wikipedia-john-george",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Wikipedia’s personnel list names John and George on backing vocals.",
+              "supports": ["john", "george"],
+              "source": "Wikipedia, song article, personnel list (after Ian MacDonald, Revolution in the Head)",
+              "source_url": "https://en.wikipedia.org/wiki/I%27m_Down"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

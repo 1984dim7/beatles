@@ -1,0 +1,594 @@
+{
+  "a-taste-of-honey": {
+    "youtube": "MkQ1eOcl5ug",
+    "duration": 124,
+    "delta": -3.0,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.428,
+    "sync": "unverified"
+  },
+  "act-naturally": {
+    "youtube": "yjJd8rZPcAQ",
+    "duration": 151,
+    "delta": -2.173,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.413,
+    "sync": "unverified"
+  },
+  "all-ive-got-to-do": {
+    "youtube": "anMW41uvb_s",
+    "duration": 123,
+    "delta": -1.507,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.361,
+    "sync": "unverified"
+  },
+  "all-my-loving": {
+    "youtube": "TSpiwK5fig0",
+    "duration": 128,
+    "delta": -1.56,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.346,
+    "sync": "unverified"
+  },
+  "and-i-love-her": {
+    "youtube": "5tc0gLSSU1M",
+    "duration": 150,
+    "delta": -1.067,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.364,
+    "sync": "unverified"
+  },
+  "anna-go-to-him": {
+    "youtube": "b3zNKWyLfus",
+    "duration": 178,
+    "delta": -1.435,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.425,
+    "sync": "unverified"
+  },
+  "another-girl": {
+    "youtube": "EMBYNWr5R_U",
+    "duration": 126,
+    "delta": -2.0,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.412,
+    "sync": "unverified"
+  },
+  "any-time-at-all": {
+    "youtube": "WuB7F-gRdJo",
+    "duration": 132,
+    "delta": -1.4,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.39,
+    "sync": "unverified"
+  },
+  "ask-me-why": {
+    "youtube": "2ttGjtfQ7EA",
+    "duration": 147,
+    "delta": -2.52,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.463,
+    "sync": "unverified"
+  },
+  "baby-its-you": {
+    "youtube": "AWUTlM6hz0g",
+    "duration": 161,
+    "delta": 1.12,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.436,
+    "sync": "unverified"
+  },
+  "babys-in-black": {
+    "youtube": "TJFpUb7JGYo",
+    "duration": 125,
+    "delta": -2.573,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.402,
+    "sync": "unverified"
+  },
+  "bad-boy": {
+    "youtube": "u8hOfWs2Xmw",
+    "duration": 141,
+    "delta": -1.44,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.373,
+    "sync": "unverified"
+  },
+  "boys": {
+    "youtube": "Qr8OuW5JJgQ",
+    "duration": 147,
+    "delta": -2.52,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.418,
+    "sync": "unverified"
+  },
+  "cant-buy-me-love": {
+    "youtube": "TBSpmoA8V78",
+    "duration": 132,
+    "delta": -2.933,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.386,
+    "sync": "unverified"
+  },
+  "chains": {
+    "youtube": "rJOhavaeJYk",
+    "duration": 146,
+    "delta": -2.467,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.46,
+    "sync": "unverified"
+  },
+  "day-tripper": {
+    "youtube": "psyg1nPT0g8",
+    "duration": 170,
+    "delta": -1.32,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 1.031,
+    "sync": "unverified"
+  },
+  "devil-in-her-heart": {
+    "youtube": "IGe-jfFrxCk",
+    "duration": 147,
+    "delta": -0.667,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.354,
+    "sync": "unverified"
+  },
+  "do-you-want-to-know-a-secret": {
+    "youtube": "uRQ7ecvU56k",
+    "duration": 118,
+    "delta": -3.253,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.47,
+    "sync": "unverified"
+  },
+  "dont-bother-me": {
+    "youtube": "k03IQbaTcxc",
+    "duration": 149,
+    "delta": -0.373,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.39,
+    "sync": "unverified"
+  },
+  "every-little-thing": {
+    "youtube": "jrDikOz8YSU",
+    "duration": 124,
+    "delta": -0.533,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.397,
+    "sync": "unverified"
+  },
+  "from-me-to-you": {
+    "youtube": "GN-iTB-CEC4",
+    "duration": 118,
+    "delta": -1.373,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.427,
+    "sync": "unverified"
+  },
+  "hold-me-tight": {
+    "youtube": "H42Ou13za30",
+    "duration": 152,
+    "delta": -0.533,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.325,
+    "sync": "unverified"
+  },
+  "honey-dont": {
+    "youtube": "XIc-VCw5r0A",
+    "duration": 178,
+    "delta": -1.6,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.402,
+    "sync": "unverified"
+  },
+  "i-call-your-name": {
+    "youtube": "r5mzQHQxoSg",
+    "duration": 129,
+    "delta": -1.947,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.405,
+    "sync": "unverified"
+  },
+  "i-dont-want-to-spoil-the-party": {
+    "youtube": "zqVDvLDLsjI",
+    "duration": 155,
+    "delta": -1.16,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.413,
+    "sync": "unverified"
+  },
+  "i-need-you": {
+    "youtube": "6t24nX_sak8",
+    "duration": 149,
+    "delta": -2.493,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.417,
+    "sync": "unverified"
+  },
+  "i-saw-her-standing-there": {
+    "youtube": "oxwAB3SECtc",
+    "duration": 174,
+    "delta": -3.502,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 1.071,
+    "sync": "unverified"
+  },
+  "i-should-have-known-better": {
+    "youtube": "5en2JMLA8Z0",
+    "duration": 164,
+    "delta": -0.107,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.403,
+    "sync": "unverified"
+  },
+  "i-wanna-be-your-man": {
+    "youtube": "mnct7Qf3SUQ",
+    "duration": 120,
+    "delta": 1.027,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.347,
+    "sync": "unverified"
+  },
+  "i-want-to-hold-your-hand": {
+    "youtube": "KjSy6hNwFno",
+    "duration": 147,
+    "delta": -1.52,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.408,
+    "sync": "unverified"
+  },
+  "if-i-fell": {
+    "youtube": "F_80s6S_7Vw",
+    "duration": 140,
+    "delta": -2.027,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.379,
+    "sync": "unverified"
+  },
+  "ill-cry-instead": {
+    "youtube": "zfnkMBOSIUQ",
+    "duration": 106,
+    "delta": -1.733,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.393,
+    "sync": "unverified"
+  },
+  "ill-follow-the-sun": {
+    "youtube": "28d_A_NuJ7A",
+    "duration": 109,
+    "delta": -2.027,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.407,
+    "sync": "unverified"
+  },
+  "ill-get-you": {
+    "youtube": "nFEHqFUONHY",
+    "duration": 127,
+    "delta": -0.933,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.403,
+    "sync": "unverified"
+  },
+  "im-a-loser": {
+    "youtube": "f70Z3cvrQd0",
+    "duration": 151,
+    "delta": -2.493,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.407,
+    "sync": "unverified"
+  },
+  "im-happy-just-to-dance-with-you": {
+    "youtube": "B7X1oUfa8uE",
+    "duration": 117,
+    "delta": -1.707,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.36,
+    "sync": "unverified"
+  },
+  "it-wont-be-long": {
+    "youtube": "UVKU6SevefY",
+    "duration": 134,
+    "delta": -0.76,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 1.992,
+    "sync": "unverified"
+  },
+  "its-only-love": {
+    "youtube": "OPiKDHYCkjs",
+    "duration": 117,
+    "delta": -1.8,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.399,
+    "sync": "unverified"
+  },
+  "ive-just-seen-a-face": {
+    "youtube": "m8LbJfC0SYM",
+    "duration": 126,
+    "delta": -1.173,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.378,
+    "sync": "unverified"
+  },
+  "komm-gib-mir-deine-hand": {
+    "youtube": "6qAazPVLONM",
+    "duration": 146,
+    "delta": -2.493,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.412,
+    "sync": "unverified"
+  },
+  "little-child": {
+    "youtube": "DVMfLIoejTc",
+    "duration": 107,
+    "delta": -1.0,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.386,
+    "sync": "unverified"
+  },
+  "long-tall-sally": {
+    "youtube": "w-iA9-D_Mbw",
+    "duration": 123,
+    "delta": -2.147,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.393,
+    "sync": "unverified"
+  },
+  "love-me-do": {
+    "youtube": "0pGOFX1D_jg",
+    "duration": 142,
+    "delta": -2.707,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.424,
+    "sync": "unverified"
+  },
+  "love-me-do-original-single": {
+    "youtube": "7uQuX1sOYk4",
+    "duration": 146,
+    "delta": 0.173,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 1.036,
+    "sync": "unverified"
+  },
+  "matchbox": {
+    "youtube": "Brd2v1NcYWg",
+    "duration": 119,
+    "delta": -1.987,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.396,
+    "sync": "unverified"
+  },
+  "misery": {
+    "youtube": "qhbcN3ew9z0",
+    "duration": 109,
+    "delta": -3.039,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.435,
+    "sync": "unverified"
+  },
+  "no-reply": {
+    "youtube": "YgFo9STa70E",
+    "duration": 137,
+    "delta": -0.84,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 1.039,
+    "sync": "unverified"
+  },
+  "not-a-second-time": {
+    "youtube": "Gi8dTDuRCOk",
+    "duration": 127,
+    "delta": -1.36,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.365,
+    "sync": "unverified"
+  },
+  "p-s-i-love-you": {
+    "youtube": "MA5DkiVKSlM",
+    "duration": 125,
+    "delta": -2.68,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.44,
+    "sync": "unverified"
+  },
+  "please-mister-postman": {
+    "youtube": "v2Kk5IG2b8E",
+    "duration": 155,
+    "delta": -1.773,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.388,
+    "sync": "unverified"
+  },
+  "please-please-me": {
+    "youtube": "czw8eqepir8",
+    "duration": 121,
+    "delta": -4.373,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.432,
+    "sync": "unverified"
+  },
+  "rock-and-roll-music": {
+    "youtube": "IRF6nmqcbxo",
+    "duration": 152,
+    "delta": -1.733,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.431,
+    "sync": "unverified"
+  },
+  "roll-over-beethoven": {
+    "youtube": "Hz5jXwOXgKQ",
+    "duration": 166,
+    "delta": -1.667,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.369,
+    "sync": "unverified"
+  },
+  "she-loves-you": {
+    "youtube": "nGbWU8S3vzs",
+    "duration": 142,
+    "delta": -0.987,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.393,
+    "sync": "unverified"
+  },
+  "shes-a-woman": {
+    "youtube": "lQomFaLyQ5I",
+    "duration": 183,
+    "delta": -2.4,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.408,
+    "sync": "unverified"
+  },
+  "sie-liebt-dich": {
+    "youtube": "YmjnK4zTBhM",
+    "duration": 140,
+    "delta": -1.653,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.377,
+    "sync": "unverified"
+  },
+  "slow-down": {
+    "youtube": "HbsyDHxca7Y",
+    "duration": 177,
+    "delta": -1.04,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.39,
+    "sync": "unverified"
+  },
+  "tell-me-what-you-see": {
+    "youtube": "bztiAcsATyI",
+    "duration": 158,
+    "delta": -1.693,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.427,
+    "sync": "unverified"
+  },
+  "tell-me-why": {
+    "youtube": "GVub1QCUCGc",
+    "duration": 129,
+    "delta": -1.067,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.404,
+    "sync": "unverified"
+  },
+  "thank-you-girl": {
+    "youtube": "cGka0tXQYAI",
+    "duration": 124,
+    "delta": -2.053,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.381,
+    "sync": "unverified"
+  },
+  "the-night-before": {
+    "youtube": "7tD40D7jk-Q",
+    "duration": 155,
+    "delta": -1.693,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.407,
+    "sync": "unverified"
+  },
+  "theres-a-place": {
+    "youtube": "vTsbYbN8VVI",
+    "duration": 111,
+    "delta": -3.587,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.447,
+    "sync": "unverified"
+  },
+  "things-we-said-today": {
+    "youtube": "NItAlTsPuQg",
+    "duration": 156,
+    "delta": -2.827,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.376,
+    "sync": "unverified"
+  },
+  "this-boy": {
+    "youtube": "VhuU8KDLdO4",
+    "duration": 137,
+    "delta": -1.2,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.404,
+    "sync": "unverified"
+  },
+  "till-there-was-you": {
+    "youtube": "SHAqAO7w8M8",
+    "duration": 134,
+    "delta": -2.693,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.395,
+    "sync": "unverified"
+  },
+  "what-youre-doing": {
+    "youtube": "7Sba2LbhkVY",
+    "duration": 151,
+    "delta": -3.707,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.401,
+    "sync": "unverified"
+  },
+  "when-i-get-home": {
+    "youtube": "TN8odbpRgnU",
+    "duration": 137,
+    "delta": -1.373,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.407,
+    "sync": "unverified"
+  },
+  "yes-it-is": {
+    "youtube": "acWj7M0-9rY",
+    "duration": 163,
+    "delta": -1.453,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.419,
+    "sync": "unverified"
+  },
+  "yesterday": {
+    "youtube": "NrgmdOz227I",
+    "duration": 126,
+    "delta": -1.427,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.428,
+    "sync": "unverified"
+  },
+  "you-cant-do-that": {
+    "youtube": "6PK21u7YzmI",
+    "duration": 155,
+    "delta": -2.627,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.39,
+    "sync": "unverified"
+  },
+  "you-like-me-too-much": {
+    "youtube": "ZqCf3D26YlA",
+    "duration": 157,
+    "delta": -1.8,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.43,
+    "sync": "unverified"
+  },
+  "you-really-got-a-hold-on-me": {
+    "youtube": "9rokS8Ao4nQ",
+    "duration": 182,
+    "delta": -0.893,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.365,
+    "sync": "unverified"
+  },
+  "youre-going-to-lose-that-girl": {
+    "youtube": "vqpEZuv29qE",
+    "duration": 139,
+    "delta": -1.44,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.429,
+    "sync": "unverified"
+  },
+  "youve-got-to-hide-your-love-away": {
+    "youtube": "V8nLraecPRY",
+    "duration": 130,
+    "delta": -1.44,
+    "channel": "The Beatles - Topic",
+    "lead_silence": 0.406,
+    "sync": "unverified"
+  }
+}

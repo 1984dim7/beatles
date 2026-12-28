@@ -32,6 +32,8 @@ jobs:
         run: npm run check
       - name: Build (resolves Spotify cover URLs, renders OGP images)
         run: npm run build
+        env:
+          WTB_API_BASE: https://beatles-votes-api.ormant-orge.workers.dev
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

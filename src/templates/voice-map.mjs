@@ -1,168 +1,171 @@
-// Voice maps: measured counts drawn as SVG. Sizes are SVG attributes, so the CSP needs no inline style.
-// Colour never says who sings a note here: it is the credited lead on the career band, and the
-// evidence-based estimate on the section markers of a song.
+// One coordinate system for static excerpts and the scrollable full score.
+// Times run left to right. Pitches in the source are tenths of a MIDI note.
 import { html } from "../lib/html.mjs";
-import { MEMBERS, MEMBER_NAME, MEMBER_INITIAL, albumYear, clock, creditLabel, ranked } from "../lib/data.mjs";
-import { resample, runsAtLeast } from "../lib/voicemap.mjs";
+import { MEMBERS, MEMBER_NAME, MEMBER_INITIAL, clock, percent, sectionTime } from "../lib/data.mjs";
+import { runsAtLeast, resample } from "../lib/voicemap.mjs";
 
-const pct = (x) => `${Math.round(x * 1000) / 10}%`;
-const whole = (x) => `${Math.round(x * 100)}%`;
-const num = (x) => String(Math.round(x * 100) / 100);
-const ordinal = (n) => {
-  const t = n % 100;
-  return `${n}${t > 10 && t < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] ?? "th"}`;
-};
+export const name = (m) => MEMBER_NAME[m] ?? (m === "unison" ? "Unison" : "Unknown");
+export const initial = (m) => MEMBER_INITIAL[m] ?? "?";
+export const key = (m) => html`<span class="key ${m}">${name(m)}</span>`;
+export const note = (n) => ["C","C♯","D","E♭","E","F","F♯","G","A♭","A","B♭","B"][n % 12] + (Math.floor(n / 12) - 1);
+const pct = (v) => Number((v * 100).toFixed(3)) + "%";
+const end = (l, step) => l.t + l.p.length * step;
+const voices = (line) => line.m ?? [line.s];
+const list = (lines) => [...MEMBERS, "unknown"].filter(m => lines.some(l => voices(l).includes(m)));
 
-function summary(map) {
-  const lines = [`Sung for ${clock(map.sung)} of ${clock(map.duration)}.`];
-  if (map.share[3] >= 0.1) {
-    const rank = map.rank3 && map.rank3 <= 20 ? `, ${map.rank3 === 1 ? "the highest" : `the ${ordinal(map.rank3)} highest`} share measured here` : "";
-    lines.push(`Three or more notes sound together for ${whole(map.share[3])} of that${rank}.`);
-  } else if (map.share[2] + map.share[3] >= 0.1) lines.push(`Two notes or more sound together for ${whole(map.share[2] + map.share[3])} of that.`);
-  else lines.push("Almost all of it is one note at a time.");
-  if (map.place) lines.push(`The voice ${map.place}.`);
-  return lines.join(" ");
-}
-
-const LANE = 32;
-
-// Overlapping sections stack in lanes so every marker stays readable.
-function lanes(sections, duration) {
-  const ends = [];
-  return sections
-    .filter((s) => s.start != null && s.end != null && s.start < duration)
-    .sort((a, b) => a.start - b.start)
-    .map((s) => {
-      let lane = ends.findIndex((e) => e <= s.start);
-      if (lane < 0) lane = ends.length;
-      ends[lane] = s.end;
-      return { s, lane };
-    });
-}
-
-function markers(song, map) {
-  if (!song.data) return "";
-  const placed = lanes(song.data.sections, map.duration);
-  if (!placed.length) return "";
-  const rows = Math.max(...placed.map((p) => p.lane)) + 1;
-  return html`<span class="vmap__label">Cited</span>
-    <svg class="vmap__marks" width="100%" height="${rows * LANE}">${placed.map(({ s, lane }) => {
-      const x = s.start / map.duration;
-      const w = Math.min(1, s.end / map.duration) - x;
-      const y = lane * LANE;
-      const members = MEMBERS.filter((m) => s.parts.some((p) => p.status !== "open" && ranked(p.probabilities)[0] === m));
-      const disputed = s.parts.some((p) => p.status === "disputed");
-      const label = `${s.name}: ${disputed ? "disputed" : members.map((m) => MEMBER_NAME[m]).join(", ") || "no evidence yet"}`;
-      return html`<a href="#sec-${s.id}" aria-label="${label}"><title>${label}</title>
-        <rect class="vmap__hit" x="${pct(x)}" y="${y}" width="${pct(w)}" height="${LANE - 2}"></rect>
-        ${disputed
-          ? html`<rect class="vmap__bar vmap__bar--disputed" x="${pct(x)}" y="${y + 16}" width="${pct(w)}" height="4"></rect>`
-          : members.map((m, i) => html`<rect class="fill--${m}" x="${pct(x)}" y="${y + 16 + i * 4}" width="${pct(w)}" height="3"></rect>`)}
-        <text x="${pct(x)}" y="${y + 12}">${disputed ? `‡ ${s.name}` : members.map((m) => MEMBER_INITIAL[m]).join(" ")}</text></a>`;
-    })}</svg>`;
-}
-
-export function songMap(song) {
-  const map = song.map;
-  if (!map) return "";
-  const n = map.voices.length;
-  // Bars start at the first step; the last partial step of the recording has no bar.
-  const scale = (n * map.step) / map.duration;
-  const tier = (level) => runsAtLeast(map.voices, level).map(([a, len]) => `M${a} ${3.5 - level}h${len}`).join("");
-  let pan = "";
-  for (let i = 0; i < n; ) {
-    let j = i;
-    while (j < n && map.pan[j] === map.pan[i]) j++;
-    if (map.pan[i] !== "-") pan += `M${i} ${Number(map.pan[i]) + 0.5}h${j - i}`;
-    i = j;
+// The index strip is a piano roll: one level bar per held stretch. Neighbouring
+// notes of one singer merge when the gap is under 1.2% of the width and the
+// pitch stays close, so a song's shape still reads at index size.
+function strands(mini) {
+  const open = [];
+  for (const [singer, a, b, pitch, checked] of [...mini].sort((x,y) => x[1]-y[1])) {
+    const cls = singer + (checked === 0 && singer !== "unknown" ? " unlocked" : "");
+    const near = open.find(s => s.cls === cls && a - s.end >= -3 && a - s.end < 12 && Math.abs(s.sum/s.size-pitch) <= 12);
+    const size = Math.max(1,b-a);
+    if (near) { near.end = Math.max(b,near.end); near.sum += pitch*size; near.size += size; }
+    else open.push({ cls, start:a, end:b, sum:pitch*size, size });
   }
-  const every = map.duration > 270 ? 60 : 30;
-  const ticks = [];
-  for (let t = 0; t < map.duration - every * 0.35; t += every) ticks.push(t);
-  return html`<section class="vmap surface-card" aria-labelledby="vmap-h" data-vmap data-voices="${map.voices}" data-pan="${map.pan}" data-step="${map.step}" data-duration="${map.duration}">
-  <header class="vmap__head">
-    <h2 class="vmap__title" id="vmap-h">Voice map</h2>
-    <p class="vmap__summary">${summary(map)}</p>
-  </header>
-  <div class="vmap__plot" data-vmap-plot>
-    ${markers(song, map)}
-    <span class="vmap__label vmap__label--notes" aria-hidden="true"><span>3+</span><span>2</span><span>1</span></span>
-    <svg class="vmap__notes" width="100%" height="96" role="img" aria-label="Notes sung at once, over time"><svg width="${pct(scale)}" height="100%" viewBox="0 0 ${n} 3" preserveAspectRatio="none">
-      ${[1, 2, 3].map((k) => html`<path class="vmap__tier vmap__tier--${k}" d="${tier(k)}"></path>`)}
-    </svg></svg>
-    <span class="vmap__label vmap__label--pan" aria-hidden="true"><span>Left</span><span>Right</span></span>
-    <svg class="vmap__pan" width="100%" height="45" role="img" aria-label="Stereo position of the voice, left at the top, over time"><line class="vmap__centre" x1="0" x2="100%" y1="50%" y2="50%"></line><svg width="${pct(scale)}" height="100%" viewBox="0 0 ${n} 9" preserveAspectRatio="none"><path class="vmap__trace" d="${pan}"></path></svg></svg>
-    <span class="vmap__label"></span>
-    <svg class="vmap__axis" width="100%" height="18" aria-hidden="true">${ticks.map((t, i) => html`<text ${i % 2 ? html`class="vmap__odd"` : ""} x="${pct(t / map.duration)}" y="13">${clock(t)}</text>`)}</svg>
-    <span class="vmap__cursor" data-vmap-cursor hidden></span>
-  </div>
-  <p class="vmap__read mono" data-vmap-read hidden>Point at the map to read a moment.</p>
-  <p class="vmap__note">Counted every half second on a vocal separated by machine from the CD recording. Two people on the same note count as one, and a leaked instrument can add one. The map shows how many notes there are, not who sings them.</p>
-</section>`;
+  return open.filter(s => s.end-s.start >= 6).map(({cls,start,end,sum,size}) =>
+    ({ cls, d:`M${start} ${Math.round(100-sum/size)}H${end}` }));
 }
 
-// Thin strip for a track list row.
-export function mapStrip(map) {
+// Mini heights increase upwards.
+export function strip(song) {
+  const mini = song.stats?.mini;
+  if (!mini?.length) return density(song.map, true);
+  const groups = new Map();
+  for (const s of strands(mini)) groups.set(s.cls, (groups.get(s.cls) ?? "") + s.d);
+  return html`<svg class="strip" viewBox="0 -6 1000 112" preserveAspectRatio="none" role="img" aria-label="Pitch map, ${[...new Set(mini.map(l=>name(l[0])))].join(", ")}">${[...groups].map(([m,d]) => html`<path class="${m}" d="${d}"/>`)}</svg>`;
+}
+
+function density(map, short = false) {
   if (!map) return "";
-  const size = 120;
-  const v = resample(map.voices, size);
-  return html`<svg class="strip" viewBox="0 0 ${size} 3" preserveAspectRatio="none" aria-hidden="true">${[1, 2, 3].map(
-    (k) => html`<path class="vmap__tier vmap__tier--${k}" d="${runsAtLeast(v, k).map(([a, len]) => `M${a} ${3.5 - k}h${len}`).join("")}"></path>`,
-  )}</svg>`;
+  const v = short ? resample(map.voices, 86) : map.voices;
+  return html`<svg class="density strip" viewBox="0 0 ${v.length} 3" preserveAspectRatio="none" role="img" aria-label="Number of simultaneous pitches">${[1,2,3].map(k => html`<path d="${runsAtLeast(v,k).map(([a,n]) => `M${a} ${3.5-k}h${n}`).join("")}"/>`)}</svg>`;
 }
 
-const ROWS = 120;
-const GAP = 1.6;
+function countMap(song) {
+  const m = song.map;
+  if (!m) return "";
+  return html`<figure class="count-map"><figcaption class="line"><h2 id="vmap-h">Voices together</h2></figcaption>
+    <div class="count-graph"><span>3+<br>2<br>1</span>${density(m)}</div>
+    <div class="line small"><span>0:00</span>${[.25,.5,.75,1].map(f => html`<span>${clock(f*m.duration)}</span>`)}</div>
+    <p class="small">Two or more pitches sound together for ${percent(m.share[2]+m.share[3])} of the singing. Voices on the same note count as one.</p></figure>`;
+}
 
-export function careerBand(cat, prefix) {
-  const { albums, songs } = cat;
-  const groups = [];
-  for (const album of albums) {
-    const list = album.tracks.map((t) => songs.get(t.song_id)).filter((s) => s.map && s.home.album.id === album.id);
-    if (list.length) groups.push({ album, list });
+// Round corners between samples after filtering out small fluctuations. Retain
+// actual endpoints and rests, including the short attacks before a long note.
+function curve(l, step, x, y) {
+  const points = [];
+  const last = l.p.length - 1;
+  for (let i = 0; i <= last; i++) {
+    const v = l.p[i];
+    const p = i && i < last ? (l.p[i-1] + 2*v + l.p[i+1])/4 : v;
+    const a = points.at(-1);
+    if (a && i < last && Math.abs(a[1]-p) < 2 && Math.abs(l.p[i+1]-p) < 3) continue;
+    points.push([x(l.t + i * step), p]);
   }
-  const total = groups.reduce((n, g) => n + g.list.length, 0);
-  if (!total) return "";
-  const width = total + GAP * (groups.length - 1);
-  let x = 0;
-  let first = true;
-  let lastYear = null;
-  const labels = [];
-  const columns = groups.map(({ album, list }) => {
-    const singles = album.category === "singles-compilation";
-    const text = singles ? "Singles" : String(albumYear(album));
-    if (text !== lastYear) labels.push({ x: x / width, text });
-    lastYear = text;
-    const out = list.map((song) => {
-      const v = resample(song.map.voices, ROWS);
-      const lead = song.home.track.credited_lead?.lead ?? [];
-      const tone = lead.length === 1 ? lead[0] : "shared";
-      const cx = num(x + 0.5);
-      const d = (level) => runsAtLeast(v, level).filter(([a]) => v[a]).map(([a, len]) => `M${cx} ${a}v${len}`).join("");
-      const col = html`<a href="${prefix}songs/${song.id}/" tabindex="${first ? 0 : -1}" aria-label="${song.title}" data-x="${num(x)}" data-title="${song.title}" data-from="${album.title} · ${song.home.track.year}" data-lead="${creditLabel(song.home.track.credited_lead) ?? "not credited"}" data-tone="${tone}" data-notes="${[1, 2, 3].map((k) => Math.round(song.map.share[k] * 100)).join(",")}"><rect x="${num(x)}" width="1" height="${ROWS}"></rect><g class="tone--${tone}">${[1, 2, 3].map((k) => html`<path d="${d(k)}"></path>`)}</g></a>`;
-      first = false;
-      x += 1;
-      return col;
-    });
-    x += GAP;
-    return out;
-  });
+  points.push([x(end(l,step)), l.p[last]]);
+  const pts = points.map(([a,b]) => [a,y(b)]);
+  let d = "M" + pts[0];
+  for (let i=1; i<pts.length-1; i++) {
+    const [a,b] = pts[i], [c,e] = pts[i+1];
+    d += `Q${a} ${b} ${Math.round((a+c)/2)} ${Math.round((b+e)/2)}`;
+  }
+  return d + "L" + pts.at(-1);
+}
 
-  return html`<figure class="career" data-career>
-  <figcaption class="career__cap">
-    <p class="career__lead">Each column is a song, read from the first second at the top to the last at the bottom. Dark gaps have no singing.</p>
-    <ul class="career__key">
-      ${MEMBERS.map((m) => html`<li><span class="career__swatch tone--${m}" aria-hidden="true"></span>${MEMBER_NAME[m]}</li>`)}
-      <li><span class="career__swatch tone--shared" aria-hidden="true"></span>Shared lead</li>
-      <li class="career__steps"><span class="career__swatch career__swatch--1" aria-hidden="true"></span><span class="career__swatch career__swatch--2" aria-hidden="true"></span><span class="career__swatch career__swatch--3" aria-hidden="true"></span>1, 2, 3+ notes at once</li>
-    </ul>
-  </figcaption>
-  <svg class="career__band" viewBox="0 0 ${num(width)} ${ROWS}" preserveAspectRatio="none" role="group" aria-label="${total} songs in release order. Use the arrow keys to move between songs." data-career-band>${columns}<rect class="career__cursor" width="1" height="${ROWS}" data-career-cursor visibility="hidden"></rect></svg>
-  <svg class="career__years" width="100%" height="20" aria-hidden="true">${labels.map((l) => html`<text class="career__long" x="${pct(l.x)}" y="14">${l.text}</text><text class="career__short" x="${pct(l.x)}" y="14">${l.text.replace(/^19/, "’")}</text>`)}</svg>
-  <p class="career__read" data-career-read aria-live="polite">
-    <a class="career__song" href="#discography" data-career-link>${total} songs measured</a>
-    <span class="career__from" data-career-from>${cat.stats.charted} with cited evidence · ${cat.stats.disputedParts} disputed parts</span>
-    <span class="career__notes" data-career-notes>Colour is the credited lead, not a measurement.</span>
-  </p>
-</figure>`;
+function chart(song, from, to, full) {
+  const { step, lines } = song.score;
+  const shown = lines.filter(l => end(l,step) > from && l.t < to);
+  if (!shown.length) return "";
+  const span = to-from;
+  const at = t => (t-from)/span;
+  const x = t => Math.round((t-from)*100);
+  const p = shown.flatMap(l => l.p);
+  const low = Math.floor(Math.min(...p)/10) - 2;
+  const high = Math.ceil(Math.max(...p)/10) + 2;
+  const y = v => Math.round(1000 * (high-v/10)/(high-low));
+  const guides = [];
+  for (let n=low+1;n<high;n++) {
+    if ([0,7].includes(n%12)) guides.push({ note: note(n), pos: pct(y(n*10)/1000) });
+  }
+  const strokes = new Map(), labels = [], ends = new Map();
+  for (const l of shown) {
+    const d = curve(l,step,x,y);
+    voices(l).forEach((m,i) => {
+      const offset = l.m ? (i ? "down" : "up") : "";
+      const group = [m, offset, !l.c && m !== "unknown" ? "unlocked" : ""].join(" ").trim();
+      strokes.set(group, (strokes.get(group) ?? "") + d);
+      const gap = l.t - (ends.get(m) ?? -Infinity);
+      ends.set(m, Math.max(ends.get(m) ?? 0,end(l,step)));
+      if (at(l.t) > .98 || (full ? gap < 1.2 : labels.some(a => a.m === m))) return;
+      const pos = Math.max(0, at(l.t)), pitch = y(l.p[Math.max(0, Math.floor((from-l.t)/step))] ?? l.p[0])/1000;
+      const below = offset === "down" || (!offset && (m === "unknown" || pitch > .58 || pitch < .10));
+      const taken = labels.some(a => Math.abs(a.pos-pos) < (full ? .006 : .07) && Math.abs(a.pitch-pitch) < .12 && (!full || a.below === below));
+      // In an excerpt, don't print an initial on top of another voice's stroke.
+      const struck = !full && shown.some(o => o !== l && !voices(o).includes(m) && o.t <= l.t && end(o,step) > l.t-span*.03
+        && Math.abs(y(o.p[Math.min(o.p.length-1,Math.floor((l.t-o.t)/step))])/1000-pitch) < .08);
+      if (taken || struck) return;
+      labels.push({m,pos,pitch,below});
+    });
+  }
+  // Never colour alone: a singer whose every entry was crowded still gets one.
+  if (!full) for (const m of list(shown)) {
+    if (labels.some(a => a.m === m)) continue;
+    const l = shown.filter(l => voices(l).includes(m)).sort((a,b) => b.p.length-a.p.length)[0];
+    const mid = Math.floor(l.p.length/2), t = l.t + mid*step;
+    labels.push({ m, pos:Math.min(.98,Math.max(.03,at(t))), pitch:y(l.p[mid])/1000, below:true, under:true });
+  }
+  const ticks = (every, cls) => {
+    const times = [];
+    for (let t=Math.ceil(from/every)*every;t<to;t+=every) times.push(t);
+    return html`<g class="${cls}">${times.map((t,i) => html`<text x="${pct(at(t))}" y="100%" dy="-6" class="${i%2 ? "odd" : ""}">${clock(t)}</text>`)}</g>`;
+  };
+  const timed = full ? song.data?.sections.filter(s => sectionTime(s) && s.start < to) ?? [] : [];
+  return html`<div class="bed">
+    <svg class="axis" aria-hidden="true">${guides.map(g => html`<text x="6" y="${g.pos}" dy="5">${g.note}</text>`)}</svg>
+    <div class="window" ${full ? html`data-window` : ""}>
+    <div class="rail">
+    <svg class="traces" role="img" aria-label="${song.title}, ${clock(from)} to ${clock(to)}. Pitch by time. ${list(shown).map(name).join(", ")}.">
+      ${guides.map(g => html`<line x2="100%" y1="${g.pos}" y2="${g.pos}"/>`)}
+      <svg width="100%" height="100%" viewBox="0 0 ${x(to)} 1000" preserveAspectRatio="none">${[...strokes].map(([cls,d]) => html`<path class="${cls}" d="${d}"/>`)}</svg>
+      <g class="initials">${labels.map(({m,pos,pitch,below,under}) => under ? html`<text x="${pct(pos)}" y="${pct(pitch)}" dy="24" text-anchor="middle" class="${m}">${initial(m)}</text>` : html`<text x="${pct(pos)}" y="${pct(pitch)}" dx="${pos < .018 ? 2 : -6}" text-anchor="${pos < .018 ? "start" : "end"}" dy="${pos < .018 ? (below ? 22 : -11) : 5}" class="${m}">${initial(m)}</text>`)}</g>
+      ${full ? html`<line class="head" data-head y2="100%"/>` : ""}
+    </svg>
+    ${timed.length ? html`<svg class="sections" aria-hidden="true">${timed.map(s=>html`<text x="${pct(at(s.start))}" y="18" data-end="${pct(at(s.end))}">${s.time_basis==="approximate"?"≈ ":""}${s.name}</text>`)}</svg>` : ""}
+    <svg class="times" aria-hidden="true">${full ? [ticks(span>240 ? 60 : 30,"far"), ticks(2,"near")] : ticks(Math.max(1,Math.ceil(span/6)),"")}</svg>
+    </div></div>${full && song.playback ? html`<div class="player" hidden><button type="button" data-close>Close video</button><div></div></div>` : ""}</div>`;
+}
+
+export function excerpt(song, from, to, {keys = true, link = ""} = {}) {
+  if (!song?.score || from == null || !(to > from)) return "";
+  const plot = chart(song,from,to,false);
+  if (!plot) return "";
+  const shown = song.score.lines.filter(l => end(l,song.score.step)>from && l.t<to);
+  return html`<div class="excerpt">${plot}${keys || link ? html`<div class="excerpt-foot">${keys ? html`<div class="keys">${list(shown).map(key)}</div>` : ""}${link}</div>` : ""}</div>`;
+}
+
+export function songMap(song, prefix) {
+  const {score, playback} = song;
+  if (!score?.lines.length) return countMap(song);
+  const members = list(score.lines);
+  // One singer has no parts to tell apart, so the whole song fits one screen.
+  // A stray unnamed note or two doesn't count as a second voice.
+  const length = l => l.p.length;
+  const unnamed = score.lines.filter(l => l.s === "unknown").reduce((n,l) => n+length(l), 0);
+  const single = members.filter(m => m !== "unknown").length === 1 && unnamed < score.lines.reduce((n,l) => n+length(l), 0)*.05;
+  const coverage = score.partial ? html`Mapped: ${score.partial.map(([a,b],i)=>html`${i?", ":""}<a href="#vmap-h" data-seek="${a}">${clock(a)}–${clock(b)}</a>`)}` : html`<a href="${prefix}method/#reading">${score.checked < .005 ? "Not checked by ear yet" : percent(score.checked)+" checked by ear"}</a>`;
+  return html`<figure class="score" id="vmap-h" data-score="${prefix}${song.scoreUrl}" data-duration="${score.duration}" ${single ? html`data-single` : ""} ${playback ? html`data-video="${playback.youtube}" data-offset="${playback.offset ?? 0}"` : ""}>
+    <div class="toolbar">
+      <div class="keys">${members.map(m=>html`<button type="button" data-voice="${m}" aria-pressed="true">${key(m)}</button>`)}</div>
+      <div class="zoom enhance"><button data-zoom="all" aria-pressed="false">Whole song</button><button data-zoom="detail" aria-pressed="true">20 s</button></div>
+    </div>
+    ${chart(song,0,score.duration,true)}
+    <div class="transport enhance">
+      ${playback ? html`<button type="button" class="play" data-play aria-label="Play on YouTube">Play</button>` : ""}
+      <div class="read"><b data-clock>0:00</b><span data-moment></span></div>
+    </div>
+    <figcaption class="small coverage">${coverage} · ${score.recording}${score.lines.some(l => !l.c && l.s!=="unknown") ? " · Thin lines are unconfirmed." : ""}</figcaption>
+  </figure>`;
 }

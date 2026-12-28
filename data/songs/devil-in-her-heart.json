@@ -1,0 +1,80 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "devil-in-her-heart",
+  "title": "Devil in Her Heart",
+  "album": "With the Beatles",
+  "album_id": "with-the-beatles",
+  "disc": 1,
+  "side": "B",
+  "track_number": 5,
+  "year": 1963,
+  "notes": "Compiled on 28 December 2026. Measured times were read from our line map of a CD copy of the 1987–88 release (mono); other masters may differ slightly. The lead and the backing answer each other. Sources name John and Paul as backing singers but not who is higher. Pollack describes the exchange without naming the backers.",
+  "sections": [
+    {
+      "id": "whole",
+      "name": "Whole song",
+      "time_basis": "measured",
+      "start": 7.3,
+      "end": 139,
+      "source_mix": "mono-original",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "probabilities": { "john": 0.036, "paul": 0.036, "george": 0.893, "ringo": 0.035 },
+          "status": "consensus",
+          "evidence": [
+            {
+              "id": "bb-george",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible says George sang the lead.",
+              "supports": "george",
+              "source": "The Beatles Bible, song page",
+              "source_url": "https://www.beatlesbible.com/songs/devil-in-her-heart/"
+            },
+            {
+              "id": "wikipedia-george",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Wikipedia’s personnel list gives George a double-tracked lead vocal.",
+              "supports": "george",
+              "source": "Wikipedia, song article, personnel list (after Ian MacDonald, Revolution in the Head)",
+              "source_url": "https://en.wikipedia.org/wiki/Devil_in_His_Heart"
+            }
+          ]
+        },
+        {
+          "id": "backing",
+          "role": "backing vocals",
+          "probabilities": { "john": 0.45, "paul": 0.45, "george": 0.05, "ringo": 0.05 },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "bb-john-paul",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible lists John and Paul on backing vocals.",
+              "supports": ["john", "paul"],
+              "source": "The Beatles Bible, song page",
+              "source_url": "https://www.beatlesbible.com/songs/devil-in-her-heart/"
+            },
+            {
+              "id": "wikipedia-john-paul",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Wikipedia’s personnel list also names John and Paul on backing vocals.",
+              "supports": ["john", "paul"],
+              "source": "Wikipedia, song article, personnel list (after Ian MacDonald, Revolution in the Head)",
+              "source_url": "https://en.wikipedia.org/wiki/Devil_in_His_Heart"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

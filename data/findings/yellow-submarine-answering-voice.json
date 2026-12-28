@@ -1,0 +1,38 @@
+{
+  "slug": "yellow-submarine-answering-voice",
+  "title": "John answers Ringo in the last verse of Yellow Submarine",
+  "date": "2026-12-28",
+  "songs": [
+    "yellow-submarine"
+  ],
+  "certainty": "sources",
+  "summary": "The Beatles Bible identifies John as the voice repeating Ringo’s phrases. We still don’t know who gives the short shout that follows.",
+  "body": [
+    {
+      "type": "p",
+      "text": "Listen for the second voice trailing Ringo. The Beatles Bible describes John repeating the lines through a microphone plugged into a guitar amp."
+    },
+    {
+      "type": "p",
+      "text": "The last reply ends just before 2:02. Our earlier video kept John’s frame lit through the shout that follows. We couldn’t trace a pitch for the shout, and the recording account doesn’t name its singer."
+    },
+    {
+      "type": "score",
+      "song": "yellow-submarine",
+      "from": 109,
+      "to": 122,
+      "caption": "Follow Ringo and John up to the pause before the shout."
+    }
+  ],
+  "settle": "A separate effects track or a session note identifying the shout could tell us whether it was John too.",
+  "sources": [
+    {
+      "label": "The Beatles Bible recording session notes",
+      "url": "https://www.beatlesbible.com/1966/06/01/recording-yellow-submarine-2/"
+    },
+    {
+      "label": "The Beatles Bible song page and guitar-amp account",
+      "url": "https://www.beatlesbible.com/songs/yellow-submarine/"
+    }
+  ]
+}

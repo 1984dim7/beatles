@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "long-tall-sally",
+  "title": "Long Tall Sally",
+  "album": "Past Masters, Volume One",
+  "album_id": "past-masters-1",
+  "disc": 1,
+  "track_number": 10,
+  "year": 1964,
+  "notes": "Compiled on 28 December 2026. Measured times were read from our line map of a CD copy of the 1987–88 release (stereo); other masters may differ slightly. One singer throughout.",
+  "sections": [
+    {
+      "id": "whole",
+      "name": "Whole song",
+      "time_basis": "measured",
+      "start": 0.4,
+      "end": 116.5,
+      "source_mix": "stereo-original",
+      "parts": [
+        {
+          "id": "lead",
+          "role": "lead",
+          "vocal_mode": "single",
+          "probabilities": { "john": 0.001, "paul": 0.997, "george": 0.001, "ringo": 0.001 },
+          "status": "consensus",
+          "evidence": [
+            {
+              "id": "paul-anthology",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "primary",
+              "summary": "Paul, objecting to a film that gave the song to John, said that he always sang it.",
+              "supports": "paul",
+              "source": "Paul McCartney, Anthology, as quoted by The Beatles Bible",
+              "source_url": "https://www.beatlesbible.com/songs/long-tall-sally/"
+            },
+            {
+              "id": "pollack-paul",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "Pollack describes the vocal as Paul’s imitation of Little Richard.",
+              "supports": "paul",
+              "source": "Alan W. Pollack, “Notes on ‘Long Tall Sally’ (the “Long Tall Sally” EP)”",
+              "source_url": "https://awpnoteson.info/notes/ltsep.html#q1"
+            },
+            {
+              "id": "wikipedia-paul",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Wikipedia, citing Ian MacDonald, says Paul sang the lead on the Beatles’ version.",
+              "supports": "paul",
+              "source": "Ian MacDonald, Revolution in the Head, as cited by Wikipedia",
+              "source_url": "https://en.wikipedia.org/wiki/Long_Tall_Sally"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

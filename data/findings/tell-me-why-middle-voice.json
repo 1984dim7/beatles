@@ -1,0 +1,34 @@
+{
+  "slug": "tell-me-why-middle-voice",
+  "title": "The middle line in Tell Me Why enters late",
+  "date": "2026-12-28",
+  "songs": [
+    "tell-me-why"
+  ],
+  "certainty": "open",
+  "summary": "We hear two notes before a third slips in between them. Paul may drop down from the top, though the middle voice sounds like George to us.",
+  "body": [
+    {
+      "type": "p",
+      "text": "Listen for the gap between the high and low voices at the start of the chorus. We hear John and Paul together on top. If Paul then moves down, that would explain the new middle note."
+    },
+    {
+      "type": "p",
+      "text": "We compared six phrases from the first two choruses with solo voices, knowing whose voices we were hearing. Both the middle and low parts sounded like George. He’d need two takes to sing them together, and we found no evidence for that overdub. The Beatles Bible credits Paul and George on harmony without assigning the parts."
+    },
+    {
+      "type": "score",
+      "song": "tell-me-why",
+      "from": 5.7,
+      "to": 14.7,
+      "caption": "The middle line joins after the chorus entrance."
+    }
+  ],
+  "settle": "A take that lets us hear the top voices separately could reveal who moves to the middle.",
+  "sources": [
+    {
+      "label": "The Beatles Bible personnel credits",
+      "url": "https://www.beatlesbible.com/songs/tell-me-why/"
+    }
+  ]
+}

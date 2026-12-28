@@ -1,0 +1,38 @@
+{
+  "slug": "lose-that-girl-backing",
+  "title": "George may sing the low answer in You’re Going to Lose That Girl",
+  "date": "2026-12-28",
+  "songs": [
+    "youre-going-to-lose-that-girl"
+  ],
+  "certainty": "open",
+  "summary": "The Beatles Bible credits Paul and George with the replies to John. Our tests favored George below, with the clearest support for Paul above in the bridge.",
+  "body": [
+    {
+      "type": "p",
+      "text": "Listen for the two notes in the first answer. Both versions of our model favored George on the lower part overall. Both favored Paul on the upper part in the bridge, but the verse and chorus results were mixed. One version even mistook nine of John’s 26 lead phrases for George."
+    },
+    {
+      "type": "p",
+      "text": "The Beatles Bible describes Paul and George answering John’s double-tracked lead. Alan W. Pollack names Paul and John when discussing the arrangement, then Paul and George when describing the film. Sharing a microphone on screen doesn’t establish who sang on the record."
+    },
+    {
+      "type": "score",
+      "song": "youre-going-to-lose-that-girl",
+      "from": 0.3,
+      "to": 4.5,
+      "caption": "Follow the two unnamed lines as they answer John."
+    }
+  ],
+  "settle": "A backing track with the two voices audible separately could identify the pair and their parts.",
+  "sources": [
+    {
+      "label": "The Beatles Bible recording account",
+      "url": "https://www.beatlesbible.com/songs/youre-going-to-lose-that-girl/"
+    },
+    {
+      "label": "Alan W. Pollack’s arrangement and film notes",
+      "url": "https://awpnoteson.info/notes/ygtltg.html"
+    }
+  ]
+}

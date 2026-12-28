@@ -1,0 +1,30 @@
+{
+  "slug": "voice-model-confuses-george-with-john",
+  "title": "Our voice model often mistakes George for John in harmony",
+  "date": "2026-12-28",
+  "songs": [
+    "tell-me-why",
+    "mr-moonlight"
+  ],
+  "certainty": "measured",
+  "summary": "In two pitch ranges, the model called about half of George’s harmony parts John. A separate test matched 63% of our labels in passages with three or more parts.",
+  "body": [
+    {
+      "type": "p",
+      "text": "Take the low chorus line in Mr. Moonlight. It sounds like John to us, but a vote for John from the model adds little. Of the harmonies we’d labeled George, the model called 122 of 233 John in one pitch range and 148 of 286 in another."
+    },
+    {
+      "type": "p",
+      "text": "In a separate test, the model matched about 63% of 1,494 pitch lines we’d checked by ear in passages with at least three parts. We kept each test recording out of training. The benchmark was our own listening, which can be wrong too."
+    },
+    {
+      "type": "score",
+      "song": "tell-me-why",
+      "from": 5.7,
+      "to": 14.7,
+      "caption": "The model couldn’t settle who sings the middle line in Tell Me Why."
+    }
+  ],
+  "settle": "Isolated harmony tracks with independently confirmed singers would give us a firmer benchmark.",
+  "sources": []
+}

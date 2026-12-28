@@ -1,0 +1,34 @@
+{
+  "slug": "because-three-parts",
+  "title": "Each of the three parts in Because was sung three times",
+  "date": "2026-12-28",
+  "songs": [
+    "because"
+  ],
+  "certainty": "sources",
+  "summary": "Wikipedia credits Paul with the high part, John with the middle and George with the low. Our voice test couldn’t confirm that order.",
+  "body": [
+    {
+      "type": "p",
+      "text": "Listen for three notes moving together. Each one carries three performances by the same singer, according to Wikipedia’s personnel list, which cites Ian MacDonald."
+    },
+    {
+      "type": "p",
+      "text": "We separated the parts by pitch. Our model narrowly favored Paul on top, split between John and George in the middle and picked John more often than George on the bottom. Many phrases repeat, and we haven’t tested the model’s accuracy on triple-tracked voices."
+    },
+    {
+      "type": "score",
+      "song": "because",
+      "from": 42.2,
+      "to": 53.4,
+      "caption": "Follow three sustained pitch lines in the first verse."
+    }
+  ],
+  "settle": "An early take with the three voices audible separately could confirm who sang each line.",
+  "sources": [
+    {
+      "label": "Wikipedia personnel entry, citing Ian MacDonald",
+      "url": "https://en.wikipedia.org/wiki/Because_(Beatles_song)"
+    }
+  ]
+}

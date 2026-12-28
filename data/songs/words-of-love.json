@@ -1,0 +1,285 @@
+{
+  "$schema": "../../schema/song.schema.json",
+  "id": "words-of-love",
+  "title": "Words of Love",
+  "album": "Beatles for Sale",
+  "album_id": "beatles-for-sale",
+  "disc": 1,
+  "side": "B",
+  "track_number": 2,
+  "year": 1964,
+  "notes": "Compiled on 28 December 2026. Measured times were read from our line map of a CD copy of the 1987–88 release (mono); other masters may differ slightly. We mostly find two pitches; someone could be doubling one. Near the fade we cannot tell whether the upper voice changes or the lower one leaks into it.",
+  "sections": [
+    {
+      "id": "verse-1",
+      "name": "Verse 1",
+      "time_basis": "measured",
+      "start": 16,
+      "end": 25.7,
+      "source_mix": "mono-original",
+      "parts": [
+        {
+          "id": "upper",
+          "role": "upper harmony",
+          "probabilities": {
+            "john": 0.013,
+            "paul": 0.846,
+            "george": 0.129,
+            "ringo": 0.012
+          },
+          "status": "disputed",
+          "question": "Is the second voice Paul or George?",
+          "accounts": [
+            {
+              "label": "John and Paul",
+              "members": [
+                "john",
+                "paul"
+              ],
+              "evidence": [
+                "bb-shared",
+                "wikipedia-shared",
+                "owner-ear-paul"
+              ]
+            },
+            {
+              "label": "John and George",
+              "members": [
+                "john",
+                "george"
+              ],
+              "evidence": [
+                "macdonald-george"
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "id": "bb-shared",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible says John and Paul shared the vocals on this recording. Its personnel list also gives George a vocal credit. It does not say who is higher; with John on the lower note by our ear, that leaves Paul above.",
+              "supports": "paul",
+              "source": "The Beatles Bible, song page",
+              "source_url": "https://www.beatlesbible.com/songs/words-of-love/"
+            },
+            {
+              "id": "wikipedia-shared",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Wikipedia says John and Paul shared the vocals, and lists them as lead vocalists (after MacDonald and Womack). It does not say who is higher; with John on the lower note by our ear, that leaves Paul above.",
+              "supports": "paul",
+              "source": "Wikipedia, song article",
+              "source_url": "https://en.wikipedia.org/wiki/Words_of_Love"
+            },
+            {
+              "id": "macdonald-george",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "A Wikipedia footnote says MacDonald hears George, not Paul, on the recording. This conflicts with the article’s own personnel list. It does not say who is higher; with John on the lower note by our ear, that leaves George above.",
+              "supports": "george",
+              "source": "Ian MacDonald, Revolution in the Head, as cited in a Wikipedia footnote",
+              "source_url": "https://en.wikipedia.org/wiki/Words_of_Love"
+            },
+            {
+              "id": "owner-ear-paul",
+              "created_at": "2026-12-28",
+              "kind": "listening",
+              "tier": "community",
+              "summary": "By ear we favour Paul on the upper note. The two notes share an overtone, which makes each voice hard to hear alone.",
+              "supports": "paul",
+              "source": "Who’s That Beatle?, our own listening (28 December 2026)"
+            }
+          ]
+        },
+        {
+          "id": "lower",
+          "role": "lower harmony",
+          "probabilities": {
+            "john": 0.819,
+            "paul": 0.061,
+            "george": 0.06,
+            "ringo": 0.06
+          },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "bb-shared",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible says John and Paul shared the vocals on this recording. Its personnel list also gives George a vocal credit. It does not say who is higher; our ear puts John on the lower note.",
+              "supports": "john",
+              "source": "The Beatles Bible, song page",
+              "source_url": "https://www.beatlesbible.com/songs/words-of-love/"
+            },
+            {
+              "id": "wikipedia-shared",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Wikipedia says John and Paul shared the vocals, and lists them as lead vocalists (after MacDonald and Womack). It names John but does not say who is higher, so it is not counted here.",
+              "source": "Wikipedia, song article",
+              "source_url": "https://en.wikipedia.org/wiki/Words_of_Love"
+            },
+            {
+              "id": "macdonald-george",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "A Wikipedia footnote says MacDonald hears George, not Paul, on the recording. This conflicts with the article’s own personnel list. It names John but does not say who is higher, so it is not counted here.",
+              "source": "Ian MacDonald, Revolution in the Head, as cited in a Wikipedia footnote",
+              "source_url": "https://en.wikipedia.org/wiki/Words_of_Love"
+            },
+            {
+              "id": "owner-ear-john",
+              "created_at": "2026-12-28",
+              "kind": "listening",
+              "tier": "community",
+              "summary": "By ear we favour John on the lower note. The two notes share an overtone, which makes each voice hard to hear alone.",
+              "supports": "john",
+              "source": "Who’s That Beatle?, our own listening (28 December 2026)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rest",
+      "name": "Later verses, humming and fade",
+      "time_basis": "unmeasured",
+      "parts": [
+        {
+          "id": "upper",
+          "role": "upper harmony",
+          "probabilities": {
+            "john": 0.013,
+            "paul": 0.846,
+            "george": 0.129,
+            "ringo": 0.012
+          },
+          "status": "disputed",
+          "question": "Is the second voice Paul or George?",
+          "accounts": [
+            {
+              "label": "John and Paul",
+              "members": [
+                "john",
+                "paul"
+              ],
+              "evidence": [
+                "bb-shared",
+                "wikipedia-shared",
+                "owner-ear-paul"
+              ]
+            },
+            {
+              "label": "John and George",
+              "members": [
+                "john",
+                "george"
+              ],
+              "evidence": [
+                "macdonald-george"
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "id": "bb-shared",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible says John and Paul shared the vocals on this recording. Its personnel list also gives George a vocal credit. It does not say who is higher; with John on the lower note by our ear, that leaves Paul above.",
+              "supports": "paul",
+              "source": "The Beatles Bible, song page",
+              "source_url": "https://www.beatlesbible.com/songs/words-of-love/"
+            },
+            {
+              "id": "wikipedia-shared",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Wikipedia says John and Paul shared the vocals, and lists them as lead vocalists (after MacDonald and Womack). It does not say who is higher; with John on the lower note by our ear, that leaves Paul above.",
+              "supports": "paul",
+              "source": "Wikipedia, song article",
+              "source_url": "https://en.wikipedia.org/wiki/Words_of_Love"
+            },
+            {
+              "id": "macdonald-george",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "A Wikipedia footnote says MacDonald hears George, not Paul, on the recording. This conflicts with the article’s own personnel list. It does not say who is higher; with John on the lower note by our ear, that leaves George above.",
+              "supports": "george",
+              "source": "Ian MacDonald, Revolution in the Head, as cited in a Wikipedia footnote",
+              "source_url": "https://en.wikipedia.org/wiki/Words_of_Love"
+            },
+            {
+              "id": "owner-ear-paul",
+              "created_at": "2026-12-28",
+              "kind": "listening",
+              "tier": "community",
+              "summary": "By ear we favour Paul on the upper note. The two notes share an overtone, which makes each voice hard to hear alone.",
+              "supports": "paul",
+              "source": "Who’s That Beatle?, our own listening (28 December 2026)"
+            }
+          ]
+        },
+        {
+          "id": "lower",
+          "role": "lower harmony",
+          "probabilities": {
+            "john": 0.819,
+            "paul": 0.061,
+            "george": 0.06,
+            "ringo": 0.06
+          },
+          "status": "leaning",
+          "evidence": [
+            {
+              "id": "bb-shared",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "The Beatles Bible says John and Paul shared the vocals on this recording. Its personnel list also gives George a vocal credit. It does not say who is higher; our ear puts John on the lower note.",
+              "supports": "john",
+              "source": "The Beatles Bible, song page",
+              "source_url": "https://www.beatlesbible.com/songs/words-of-love/"
+            },
+            {
+              "id": "wikipedia-shared",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "secondary",
+              "summary": "Wikipedia says John and Paul shared the vocals, and lists them as lead vocalists (after MacDonald and Womack). It names John but does not say who is higher, so it is not counted here.",
+              "source": "Wikipedia, song article",
+              "source_url": "https://en.wikipedia.org/wiki/Words_of_Love"
+            },
+            {
+              "id": "macdonald-george",
+              "created_at": "2026-12-28",
+              "kind": "documentary",
+              "tier": "reference",
+              "summary": "A Wikipedia footnote says MacDonald hears George, not Paul, on the recording. This conflicts with the article’s own personnel list. It names John but does not say who is higher, so it is not counted here.",
+              "source": "Ian MacDonald, Revolution in the Head, as cited in a Wikipedia footnote",
+              "source_url": "https://en.wikipedia.org/wiki/Words_of_Love"
+            },
+            {
+              "id": "owner-ear-john",
+              "created_at": "2026-12-28",
+              "kind": "listening",
+              "tier": "community",
+              "summary": "By ear we favour John on the lower note. The two notes share an overtone, which makes each voice hard to hear alone.",
+              "supports": "john",
+              "source": "Who’s That Beatle?, our own listening (28 December 2026)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

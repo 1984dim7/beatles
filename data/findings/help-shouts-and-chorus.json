@@ -1,0 +1,41 @@
+{
+  "slug": "help-shouts-and-chorus",
+  "title": "We hear two pitches in the opening shouts of Help!",
+  "date": "2026-12-28",
+  "songs": [
+    "help"
+  ],
+  "certainty": "measured",
+  "summary": "Two harmonies also rise above John in the refrain. The score puts Paul on top and George in the middle, but our voice test favored Paul in the middle.",
+  "body": [
+    {
+      "type": "p",
+      "text": "Listen to the short shouts between John’s solo phrases. The Beatles Bible credits Paul and George on backing vocals. With examples we’d checked by ear, our model picked Paul for all four high shouts and George for three of the four low ones. Without those examples it split evenly between John and George on each part."
+    },
+    {
+      "type": "p",
+      "text": "In the refrain, both tests picked Paul for all six middle phrases and disagreed about the top line. We can’t tell whether Paul sang both parts on separate takes. The phrases repeat, and the model often confuses singers in three-part harmony."
+    },
+    {
+      "type": "score",
+      "song": "help",
+      "from": 0.8,
+      "to": 10,
+      "caption": "Listen for two notes in each shout."
+    },
+    {
+      "type": "score",
+      "song": "help",
+      "from": 40.9,
+      "to": 45.5,
+      "caption": "Two harmony lines sit above John in the refrain."
+    }
+  ],
+  "settle": "Separate vocal tracks or session notes naming the singers on each line could settle both passages.",
+  "sources": [
+    {
+      "label": "The Beatles Bible personnel and recording notes",
+      "url": "https://www.beatlesbible.com/songs/help/"
+    }
+  ]
+}

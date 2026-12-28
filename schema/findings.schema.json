@@ -1,0 +1,122 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://dim7.jp/beatles/schema/findings.schema.json",
+  "title": "Vocal research finding",
+  "type": "object",
+  "required": ["slug", "title", "date", "songs", "certainty", "summary", "body", "settle", "sources"],
+  "additionalProperties": false,
+  "properties": {
+    "slug": { "$ref": "#/definitions/slug" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "date": { "type": "string", "format": "date" },
+    "songs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/definitions/slug" }
+    },
+    "certainty": { "enum": ["sources", "ear", "measured", "open"] },
+    "summary": { "$ref": "#/definitions/text" },
+    "body": {
+      "type": "array",
+      "minItems": 1,
+      "contains": { "$ref": "#/definitions/paragraph" },
+      "items": {
+        "oneOf": [
+          { "$ref": "#/definitions/paragraph" },
+          { "$ref": "#/definitions/score" },
+          { "$ref": "#/definitions/table" },
+          { "$ref": "#/definitions/claims" }
+        ]
+      }
+    },
+    "settle": { "$ref": "#/definitions/text" },
+    "sources": { "type": "array", "items": { "$ref": "#/definitions/source" } }
+  },
+  "definitions": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "text": { "type": "string", "minLength": 1 },
+    "url": { "type": "string", "format": "uri", "pattern": "^https://[^\\s]+$" },
+    "members": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["john", "paul", "george", "ringo"] }
+    },
+    "paragraph": {
+      "type": "object",
+      "required": ["type", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "p" },
+        "text": { "$ref": "#/definitions/text" }
+      }
+    },
+    "score": {
+      "description": "Excerpt in seconds on the analyzed recording. The end follows the start.",
+      "type": "object",
+      "required": ["type", "song", "from", "to", "caption"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "score" },
+        "song": { "$ref": "#/definitions/slug" },
+        "from": { "type": "number", "minimum": 0 },
+        "to": { "type": "number", "exclusiveMinimum": 0 },
+        "caption": { "$ref": "#/definitions/text" }
+      }
+    },
+    "table": {
+      "type": "object",
+      "required": ["type", "head", "rows"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "table" },
+        "head": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/text" }
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "anyOf": [{ "type": "string" }, { "type": "number" }] }
+          }
+        }
+      }
+    },
+    "claims": {
+      "type": "object",
+      "required": ["type", "rows"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "claims" },
+        "rows": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["answer", "members", "who", "basis", "url"],
+            "additionalProperties": false,
+            "properties": {
+              "answer": { "$ref": "#/definitions/text" },
+              "members": { "$ref": "#/definitions/members" },
+              "who": { "$ref": "#/definitions/text" },
+              "basis": { "$ref": "#/definitions/text" },
+              "url": { "$ref": "#/definitions/url" }
+            }
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["label", "url"],
+      "additionalProperties": false,
+      "properties": {
+        "label": { "$ref": "#/definitions/text" },
+        "url": { "$ref": "#/definitions/url" }
+      }
+    }
+  }
+}

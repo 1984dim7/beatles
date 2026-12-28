@@ -1,0 +1,41 @@
+{
+  "slug": "eight-days-a-week-one-pitch",
+  "title": "We can’t tell who doubles John in the first verse of Eight Days a Week",
+  "date": "2026-12-28",
+  "songs": [
+    "eight-days-a-week"
+  ],
+  "certainty": "measured",
+  "summary": "Our score shows John and Paul together. The single pitch line also fits John singing twice.",
+  "body": [
+    {
+      "type": "p",
+      "text": "Follow the single line at the start of the verse, then listen around 0:32. There the voices move to different notes and we can trace them separately."
+    },
+    {
+      "type": "p",
+      "text": "Alan W. Pollack describes John double-tracking the lead on the released recording. His description of Paul singing the same notes as John refers to an alternate take. Our unison label on the released version is a listening judgment."
+    },
+    {
+      "type": "score",
+      "song": "eight-days-a-week",
+      "from": 7.1,
+      "to": 13.6,
+      "caption": "The opening melody follows a single pitch line."
+    },
+    {
+      "type": "score",
+      "song": "eight-days-a-week",
+      "from": 30.58,
+      "to": 34.4,
+      "caption": "Two distinct pitches are easier to follow in this later verse phrase."
+    }
+  ],
+  "settle": "Separate vocal tracks from the released take could tell us whether Paul joins John on those notes.",
+  "sources": [
+    {
+      "label": "Alan W. Pollack’s notes on the released version and alternate take",
+      "url": "https://awpnoteson.info/notes/edaw.html"
+    }
+  ]
+}

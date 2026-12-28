@@ -1,0 +1,11 @@
+name = "beatles-votes-api"
+main = "src/index.mjs"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "beatles-votes"
+database_id = "72b35c65-75d5-4269-8f2b-81358ee7b444"
+
+[triggers]
+crons = ["5 0 * * *"]
